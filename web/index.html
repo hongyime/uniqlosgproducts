@@ -6,67 +6,91 @@
 <title>UniQlo SG Products — catalogue tracker</title>
 <meta name="description" content="Daily snapshot of the UniQlo Singapore catalogue: packshot photos, prices and per-variant stock. Unofficial tracker, refreshed daily." />
 <style>
-  /* Design tokens: UniQlo-theory principles (white canvas, rationed red signal,
-     price-forward tabular type, hard corners, whitespace as divider).
-     Original implementation; no UniQlo assets, logo, fonts, or imagery. */
+  /* Design tokens: UniQlo-theory principles, original implementation.
+     No UniQlo logo, fonts, imagery or copy. See DESIGN.md. */
   :root {
     --canvas: #fff; --surface: #f5f5f5; --ink: #1a1a1a; --body: #333;
     --muted: #666; --faint: #999; --line: #e0e0e0; --border: #ccc;
     --signal: #d32820; --success: #1a8917;
     --font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --t-fast: 150ms; --t-mid: 250ms; --t-slow: 350ms;
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: var(--font); background: var(--canvas); color: var(--ink); }
-  header {
-    position: sticky; top: 0; z-index: 10; background: var(--canvas);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar {
-    max-width: 1280px; margin: 0 auto; padding: 16px;
-    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :where(button, input, select, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--line); }
+  .bar { max-width: 1280px; margin: 0 auto; padding: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   h1 { font-size: 20px; line-height: 1.2; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
   .meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .filters {
-    max-width: 1280px; margin: 0 auto; padding: 0 16px 16px;
-    display: flex; gap: 8px; flex-wrap: wrap;
+
+  .tools, .filters { max-width: 1280px; margin: 0 auto; padding: 0 16px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .tools { padding-bottom: 8px; }
+  .tools input[type="search"], .tools select {
+    font: inherit; font-size: 14px; color: var(--ink); background: var(--canvas);
+    border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 12px;
   }
-  .chip {
-    font: inherit; font-size: 13px; font-weight: 600; color: var(--ink);
-    background: var(--canvas); border: 1px solid var(--border); border-radius: 2px;
-    min-height: 44px; padding: 8px 16px; cursor: pointer;
-    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
+  .tools input[type="search"] { flex: 1 1 240px; min-width: 0; }
+  .tools select { flex: 0 0 auto; }
+  .tools .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+
+  .chip { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--canvas); border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 16px; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
   .chip:hover { border-color: var(--ink); }
   .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-  .chip:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+
   main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
   .grid { display: grid; gap: 24px 16px; grid-template-columns: repeat(2, 1fr); }
   @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   @media (min-width: 1024px) {
     .grid { grid-template-columns: repeat(4, 1fr); }
-    .bar, .filters, main { padding-left: 24px; padding-right: 24px; }
+    .bar, .tools, .filters, main { padding-left: 24px; padding-right: 24px; }
   }
-  .card { margin: 0; }
-  .card img {
-    display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover;
-    background: var(--surface);
-  }
+
+  .card { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; appearance: none; }
+  .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); transition: opacity var(--t-fast) var(--ease); }
+  .card:hover img { opacity: .9; }
   .card .body { padding-top: 8px; }
-  .name { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; }
-  .category { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 0; }
-  .price { font-size: 18px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+  .name { display: block; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+  .category { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 0; overflow-wrap: anywhere; }
+  .price { display: block; font-size: 18px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
   .price .was { color: var(--faint); font-weight: 400; font-size: 14px; text-decoration: line-through; margin-right: 6px; }
   .price .sale { color: var(--signal); }
-  .stock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+  .stock { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 4px 0 0; }
   .stock.in { color: var(--success); }
   .status { color: var(--body); font-size: 14px; padding: 24px 0; }
-  footer {
-    border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
-    max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px;
-  }
+  .status button { font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 16px; cursor: pointer; margin-left: 8px; }
+
+  dialog { width: min(92vw, 640px); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--canvas); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+  dialog::backdrop { background: rgba(0,0,0,.5); }
+  .detail-inner { padding: 20px 24px 28px; max-height: 88vh; overflow: auto; }
+  .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .close { flex: 0 0 auto; width: 44px; height: 44px; font: inherit; font-size: 22px; line-height: 1; color: var(--ink); background: var(--canvas); border: 1px solid var(--border); border-radius: 2px; cursor: pointer; }
+  .detail-img { display: block; width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); margin: 16px 0; }
+  .detail-name { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  .detail-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 0; }
+  .detail-price { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 10px 0 0; }
+  .table-wrap { overflow-x: auto; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  td.num { font-variant-numeric: tabular-nums; }
+  td.sku { color: var(--muted); font-size: 11px; }
+  td.in { color: var(--success); }
+  .table-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+  details.stores { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 8px; }
+  details.stores summary { cursor: pointer; font-weight: 700; font-size: 14px; min-height: 44px; display: flex; align-items: center; list-style: none; }
+  details.stores summary::-webkit-details-marker { display: none; }
+  .store-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .store-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .store-name { display: block; font-weight: 600; font-size: 14px; }
+  .store-addr { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px; }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0ms !important; }
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
@@ -75,6 +99,18 @@
   <div class="bar">
     <h1>UniQlo SG Products</h1>
     <div class="meta" id="meta">loading data/latest.json …</div>
+  </div>
+  <div class="tools" id="tools" hidden>
+    <label class="vh" for="search">Search products by name</label>
+    <input type="search" id="search" placeholder="Search products by name…" autocomplete="off" />
+    <span class="sep" aria-hidden="true"></span>
+    <label class="vh" for="sort">Sort products</label>
+    <select id="sort">
+      <option value="featured">Featured order</option>
+      <option value="price-asc">Price: low to high</option>
+      <option value="price-desc">Price: high to low</option>
+      <option value="name">Name: A–Z</option>
+    </select>
   </div>
   <nav class="filters" id="filters" aria-label="Category filters" hidden>
     <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
@@ -88,18 +124,35 @@
 <main>
   <p class="status" id="status">Loading catalogue…</p>
   <div class="grid" id="grid"></div>
+  <details class="stores" id="stores" hidden>
+    <summary id="stores-summary">Stores</summary>
+    <ul class="store-list" id="store-list"></ul>
+  </details>
 </main>
 <footer>
   Unofficial daily catalogue tracker built from the public UniQlo SG store. Not affiliated with Fast Retailing or UniQlo.
   Prices include GST. Photos are packshots (no models).
 </footer>
+
+<dialog id="detail" aria-labelledby="detail-name">
+  <div class="detail-inner" id="detail-inner"></div>
+</dialog>
+
 <script>
   const fmt = (n) => n == null ? "—" : "$" + Number(n).toFixed(2);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let products = [];
+  let byId = new Map();
   let category = "all";
   let inStockOnly = false;
+  let searchTerm = "";
+  let sortMode = "featured";
+  let lastTrigger = null;
+  let searchTimer = null;
+
+  const detail = document.getElementById("detail");
+  const detailInner = document.getElementById("detail-inner");
 
   function priceOf(p) {
     const withPrice = p.variants.find((v) => v.price != null);
@@ -107,32 +160,108 @@
     return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo ? withPrice.price : null };
   }
 
+  function priceHTML(now, was) {
+    return was != null
+      ? `<span class="was">${fmt(was)}</span><span class="sale">${fmt(now)}</span>`
+      : fmt(now);
+  }
+
+  function visibleProducts() {
+    const q = searchTerm.trim().toLowerCase();
+    const list = products.filter((p) =>
+      (category === "all" || p.category === category) &&
+      (!inStockOnly || p.variants.some((v) => v.statusCode === "IN_STOCK")) &&
+      (!q || String(p.name ?? "").toLowerCase().includes(q)));
+    if (sortMode === "featured") return list;
+    const val = (p) => priceOf(p).now;
+    return list.slice().sort((a, b) => {
+      if (sortMode === "name") return String(a.name ?? "").localeCompare(String(b.name ?? ""));
+      const av = val(a), bv = val(b);
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return sortMode === "price-desc" ? bv - av : av - bv;
+    });
+  }
+
   function render() {
     const grid = document.getElementById("grid");
-    grid.replaceChildren();
-    const visible = products.filter((p) =>
-      (category === "all" || p.category === category) &&
-      (!inStockOnly || p.variants.some((v) => v.statusCode === "IN_STOCK")));
-    document.getElementById("status").textContent =
-      visible.length === products.length
-        ? ""
-        : `Showing ${visible.length} of ${products.length} products`;
+    const visible = visibleProducts();
+    const status = document.getElementById("status");
+    if (visible.length === 0 && products.length > 0) {
+      status.innerHTML = `No products match. <button type="button" id="clear-filters">Clear filters</button>`;
+    } else {
+      status.textContent = visible.length === products.length ? "" : `Showing ${visible.length} of ${products.length} products`;
+    }
+    const frag = document.createDocumentFragment();
     for (const p of visible) {
       const inStock = p.variants.filter((v) => v.statusCode === "IN_STOCK").length;
       const { now, was } = priceOf(p);
-      const card = document.createElement("article");
+      const name = p.name ?? p.productId;
+      const card = document.createElement("button");
+      card.type = "button";
       card.className = "card";
+      card.dataset.id = p.productId;
+      card.setAttribute("aria-label", `View details: ${name}, ${fmt(now)}`);
       card.innerHTML = `
-        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(p.name ?? p.productId)}">` : ""}
-        <div class="body">
-          <p class="name">${esc(p.name ?? p.productId)}</p>
-          <p class="category">${esc(p.category)}</p>
-          <p class="price">${was != null ? `<span class="was">${fmt(was)}</span><span class="sale">${fmt(now)}</span>` : fmt(now)}</p>
-          <p class="stock ${inStock ? "in" : ""}">${inStock ? `${inStock} variant${inStock === 1 ? "" : "s"} in stock` : "Out of stock"}</p>
-        </div>`;
-      grid.appendChild(card);
+        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(name)}">` : ""}
+        <span class="body">
+          <span class="name">${esc(name)}</span>
+          <span class="category">${esc(p.category)}</span>
+          <span class="price">${priceHTML(now, was)}</span>
+          <span class="stock ${inStock ? "in" : ""}">${inStock ? `${inStock} variant${inStock === 1 ? "" : "s"} in stock` : "Out of stock"}</span>
+        </span>`;
+      frag.appendChild(card);
     }
+    grid.replaceChildren(frag);
   }
+
+  function openDetail(p, trigger) {
+    lastTrigger = trigger;
+    const { now, was } = priceOf(p);
+    const name = p.name ?? p.productId;
+    const rows = p.variants.map((v) => {
+      const inStock = v.statusCode === "IN_STOCK";
+      const status = inStock ? "In stock" : String(v.statusCode ?? "Unavailable").replace(/_/g, " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
+      const qty = v.quantity != null ? ` (${esc(v.quantity)})` : "";
+      return `<tr>
+        <td>${esc(v.color)}</td>
+        <td>${esc(v.size)}</td>
+        <td class="num">${v.promo != null ? `<span class="was">${fmt(v.price)}</span><span class="sale">${fmt(v.promo)}</span>` : fmt(v.price)}</td>
+        <td class="${inStock ? "in" : ""}">${esc(status)}${qty}</td>
+        <td class="sku">${esc(v.l2Id)}</td>
+      </tr>`;
+    }).join("");
+    detailInner.innerHTML = `
+      <div class="detail-top">
+        <h2 class="detail-name" id="detail-name">${esc(name)}</h2>
+        <button type="button" class="close" id="detail-close" aria-label="Close details">×</button>
+      </div>
+      <p class="detail-cat">${esc(p.category)}</p>
+      <p class="detail-price">${priceHTML(now, was)}</p>
+      ${p.photo ? `<img class="detail-img" src="${esc(p.photo)}" alt="${esc(name)}">` : ""}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Colour</th><th>Size</th><th>Price</th><th>Stock</th><th>SKU (l2Id)</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="table-note">${p.variants.length} variant${p.variants.length === 1 ? "" : "s"}. Prices include GST.</p>`;
+    detail.showModal();
+  }
+
+  document.getElementById("grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const p = byId.get(card.dataset.id);
+    if (p) openDetail(p, card);
+  });
+
+  detail.addEventListener("click", (e) => { if (e.target === detail) detail.close(); });
+  detail.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
+  detailInner.addEventListener("click", (e) => {
+    if (e.target.closest("#detail-close")) detail.close();
+  });
 
   document.getElementById("filters").addEventListener("click", (e) => {
     const chip = e.target.closest("button");
@@ -148,15 +277,47 @@
     render();
   });
 
+  document.getElementById("search").addEventListener("input", (e) => {
+    clearTimeout(searchTimer);
+    const value = e.target.value;
+    searchTimer = setTimeout(() => { searchTerm = value; render(); }, 120);
+  });
+
+  document.getElementById("sort").addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    render();
+  });
+
+  document.getElementById("status").addEventListener("click", (e) => {
+    if (!e.target.closest("#clear-filters")) return;
+    searchTerm = ""; category = "all"; inStockOnly = false; sortMode = "featured";
+    document.getElementById("search").value = "";
+    document.getElementById("sort").value = "featured";
+    document.getElementById("instock-toggle").setAttribute("aria-pressed", "false");
+    document.querySelectorAll("[data-category]").forEach((c) =>
+      c.setAttribute("aria-pressed", String(c.dataset.category === "all")));
+    render();
+  });
+
   fetch("../data/latest.json")
     .then((r) => r.json())
     .then((data) => {
-      products = data.products;
+      products = data.products || [];
+      byId = new Map(products.map((p) => [p.productId, p]));
       const updated = new Date(data.generated_at);
       document.getElementById("meta").textContent =
-        `${data.products.length} products · updated ${updated.toLocaleString("en-SG")} SGT`;
+        `${products.length} products · updated ${updated.toLocaleString("en-SG")} SGT`;
       document.getElementById("filters").hidden = false;
+      document.getElementById("tools").hidden = false;
       document.getElementById("status").textContent = "";
+
+      const stores = data.stores || [];
+      document.getElementById("stores-summary").textContent = `Stores (${stores.length})`;
+      // shortcut: cap at 30, raise if the store-locator limit changes.
+      document.getElementById("store-list").innerHTML = stores.slice(0, 30).map((s) =>
+        `<li><span class="store-name">${esc(s.name ?? "Unnamed store")}</span><span class="store-addr">${esc(s.address ?? "")}</span></li>`).join("");
+      document.getElementById("stores").hidden = false;
+
       render();
     })
     .catch((e) => {
