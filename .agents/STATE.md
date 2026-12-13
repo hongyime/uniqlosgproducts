@@ -46,3 +46,13 @@
   still the 20-product smoke file); Vercel project `uniqlosgproducts` +
   domains `uniqlosgproducts.vercel.app` / `uniqlosgproducts.hong-yi.me`
   (DNS CNAME already points at Vercel; cert issues once project claims it).
+
+## 2026-12-13 - Akamai fingerprint fix (from research)
+- Removed manual UA/Accept/Referer headers: `impersonate="chrome"` owns a
+  self-consistent fingerprint+header set (currently macOS Chrome 154 profile);
+  hardcoded Windows Chrome/140 UA was a browser-version mismatch Akamai scores.
+  HEADERS now only `x-fr-clientid`. Pinned `curl-cffi==0.17.1` (was unpinned).
+- Delay raised 0.15s -> 0.7s+jitter; backoff now full-jitter capped 60s with
+  `Retry-After` as floor. First baseline dispatch (49074276966, old headers)
+  cancelled before redispatch; its checkpoint design made cancel lossless.
+- Next: viewer UniQlo-theory redesign + Vercel deploy, then redispatch baseline.

@@ -30,20 +30,17 @@ from curl_cffi import requests
 
 API = "https://www.uniqlo.com/sg/api/commerce/v5/en/products"
 STORES_URL = "https://map.uniqlo.com/sg/api/storelocator/v1/en/stores"
-HEADERS = {
-    "x-fr-clientid": "uq.sg.web-spa",
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
-    ),
-    "Accept": "application/json, text/plain, */*",
-    "Referer": "https://www.uniqlo.com/sg/en/",
-}
+# Only the API client-id header is set manually. curl_cffi's impersonate
+# target supplies a self-consistent fingerprint + header set (UA, Accept,
+# Sec-Fetch-*, ordering); overriding any of them desyncs UA from the TLS/H2
+# fingerprint, which Akamai scores as a browser-version mismatch. Never
+# hardcode a User-Agent here. One fixed target for the whole run; never
+# randomize fingerprints per request.
+HEADERS = {"x-fr-clientid": "uq.sg.web-spa"}
 CATEGORIES = {"women": 5855, "men": 5856, "kids": 5857, "baby": 5858}
 PAGE_SIZE = 100
 MAX_ATTEMPTS = 4
-BACKOFF_BASE_SECONDS = 2.0
-REQUEST_DELAY_SECONDS = 0.15
+REQUEST_DELAY_SECONDS = 0.7
 
 
 def get_result(session: requests.Session, url: str) -> dict:
@@ -56,8 +53,12 @@ def get_result(session: requests.Session, url: str) -> dict:
     """
     last_exc: Exception | None = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
+        retry_after = 0.0
         try:
             resp = session.get(url, headers=HEADERS, timeout=30)
+            raw_retry_after = (resp.headers or {}).get("Retry-After")
+            if raw_retry_after:
+                retry_after = float(raw_retry_after)
             resp.raise_for_status()
             payload = resp.json()
         except Exception as exc:  # transient transport/HTTP refusal: retry below
@@ -70,7 +71,8 @@ def get_result(session: requests.Session, url: str) -> dict:
                 f"API refusal for {url}: {json.dumps(payload.get('error'))[:300]}"
             )
         if attempt < MAX_ATTEMPTS:
-            time.sleep(BACKOFF_BASE_SECONDS ** attempt + random.uniform(0, 1))
+            # Retry-After is a floor; otherwise full-jitter exponential backoff, capped.
+            time.sleep(max(retry_after, random.uniform(0, min(60.0, 2.0 ** attempt))))
     raise RuntimeError(f"API failed after {MAX_ATTEMPTS} attempts: {url}") from last_exc
 
 

@@ -15,9 +15,10 @@ import scrape_uniqlo as sq
 
 
 class FakeResponse:
-    def __init__(self, payload, error=None):
+    def __init__(self, payload, error=None, headers=None):
         self._payload = payload
         self._error = error
+        self.headers = headers or {}
 
     def raise_for_status(self):
         if self._error:
@@ -40,6 +41,13 @@ class PagedSession:
 
 def listing_page(items, total):
     return FakeResponse({"status": "ok", "result": {"items": items, "pagination": {"total": total}}})
+
+
+class HeaderTests(unittest.TestCase):
+    def test_only_client_id_header_is_manual(self):
+        # curl_cffi impersonation owns UA/Accept/ordering; a manual UA desyncs
+        # from the TLS fingerprint and Akamai scores the mismatch.
+        self.assertEqual(sq.HEADERS, {"x-fr-clientid": "uq.sg.web-spa"})
 
 
 class PackshotTests(unittest.TestCase):
