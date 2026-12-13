@@ -98,6 +98,14 @@ def product_key(item: dict) -> tuple[str, str]:
     return (str(item.get("productId")), str(item.get("priceGroup")))
 
 
+def catalogue_key(category: object, item: dict) -> tuple[str, str, str]:
+    # Catalogue identity includes department: the same (productId, priceGroup)
+    # can be listed under both women and men (308 shared listings measured
+    # 2026-12-13); keying without category silently drops the later copies.
+    pid, pg = product_key(item)
+    return (str(category), pid, pg)
+
+
 def dedupe_listing(items: list[dict]) -> list[dict]:
     """Drop repeated (productId, priceGroup) listings (pagination shifts can repeat rows)."""
     seen: set[tuple[str, str]] = set()
@@ -170,19 +178,19 @@ def checkpoint_path(data_dir: Path, *, smoke: bool) -> Path:
     return data_dir / f"checkpoint-{date.today().isoformat()}{suffix}.jsonl"
 
 
-def load_checkpoint(path: Path) -> dict[tuple[str, str], dict]:
+def load_checkpoint(path: Path) -> dict[tuple[str, str, str], dict]:
     """Load finished products from a previous interrupted run.
 
     A trailing partial line (crash mid-append) is skipped, never fatal.
     """
-    done: dict[tuple[str, str], dict] = {}
+    done: dict[tuple[str, str, str], dict] = {}
     if not path.exists():
         return done
     for line in path.read_text(encoding="utf-8").splitlines():
         try:
             record = json.loads(line)
-            done[product_key(record)] = record
-        except (json.JSONDecodeError, KeyError, TypeError):
+            done[catalogue_key(record.get("category"), record)] = record
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
             continue
     return done
 
@@ -233,32 +241,32 @@ def main() -> None:
 
     smoke = args.max_products is not None
     ckpt = checkpoint_path(args.data_dir, smoke=smoke)
-    done: dict[tuple[str, str], dict] = {} if smoke else load_checkpoint(ckpt)
+    done: dict[tuple[str, str, str], dict] = {} if smoke else load_checkpoint(ckpt)
     if done:
         print(f"resuming: {len(done)} products already checkpointed")
 
     session = requests.Session(impersonate="chrome")
-    kept: dict[tuple[str, str], dict] = {}
+    kept: dict[tuple[str, str, str], dict] = {}
     totals: dict[str, int] = {}
     category_order = {name: i for i, name in enumerate(CATEGORIES)}
     for category, path_id in CATEGORIES.items():
         items, total = fetch_listing(session, path_id, args.max_products)
         totals[category] = total
         for item in dedupe_listing(items):
-            key = product_key(item)
+            key = catalogue_key(category, item)
             if key in kept:
                 continue
             if key in done:
                 kept[key] = done[key]
                 continue
             product = {
-                "productId": key[0],
-                "priceGroup": key[1],
+                "productId": key[1],
+                "priceGroup": key[2],
                 "name": item.get("name"),
                 "category": category,
                 "photo": packshot(item),
                 "storeStockOnly": item.get("storeStockOnly"),
-                "variants": fetch_variants(session, key[0], key[1]),
+                "variants": fetch_variants(session, key[1], key[2]),
             }
             kept[key] = product
             append_checkpoint(ckpt, product)
@@ -272,6 +280,7 @@ def main() -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "counts": counts,
+        "listing_totals": totals,
         "stores": stores,
         "products": products,
     }

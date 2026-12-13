@@ -15,7 +15,9 @@ from collections import Counter
 from pathlib import Path
 
 CATEGORIES = {"women", "men", "kids", "baby"}
-MIN_PACKSHOT_COVERAGE = 0.90
+# Baseline 2026-12-13 measured 1692/1699 = 0.9959 packshot coverage; 0.98
+# leaves headroom for daily catalogue churn while still catching collapse.
+MIN_PACKSHOT_COVERAGE = 0.98
 MAX_EMPTY_VARIANT_RATE = 0.05
 
 
@@ -31,9 +33,12 @@ def validate(payload: dict) -> list[str]:
         errors.append(f"sum(counts)={sum(counts.values())} != len(products)={len(products)}")
     if Counter(str(p.get("category")) for p in products) != Counter(counts):
         errors.append("per-category product counts do not match counts map")
-    keys = [(str(p.get("productId")), str(p.get("priceGroup"))) for p in products]
+    listing_totals = payload.get("listing_totals")
+    if listing_totals and Counter(counts) != Counter(listing_totals):
+        errors.append(f"counts {dict(counts)} do not reconcile with listing_totals (catalogue loss?)" )
+    keys = [(str(p.get("category")), str(p.get("productId")), str(p.get("priceGroup"))) for p in products]
     if len(set(keys)) != len(keys):
-        errors.append("duplicate (productId, priceGroup) keys present")
+        errors.append("duplicate (category, productId, priceGroup) keys present")
     if any(not p.get("productId") or not p.get("name") for p in products):
         errors.append("products with missing productId or name")
     with_photo = sum(1 for p in products if p.get("photo"))

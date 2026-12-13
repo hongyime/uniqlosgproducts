@@ -128,12 +128,13 @@ class CheckpointTests(unittest.TestCase):
     def test_roundtrip_and_corrupt_tail_tolerated(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "checkpoint.jsonl"
-            sq.append_checkpoint(path, {"productId": "E1", "priceGroup": "00", "name": "a"})
-            sq.append_checkpoint(path, {"productId": "E2", "priceGroup": "01", "name": "b"})
+            sq.append_checkpoint(path, {"category": "women", "productId": "E1", "priceGroup": "00", "name": "a"})
+            sq.append_checkpoint(path, {"category": "men", "productId": "E1", "priceGroup": "00", "name": "b"})
             with path.open("a", encoding="utf-8") as fh:  # simulate crash mid-append
                 fh.write('{"productId": "E3", "price')
             done = sq.load_checkpoint(path)
-            self.assertEqual(sorted(done), [("E1", "00"), ("E2", "01")])
+            # Same (productId, priceGroup) in two departments both survive resume.
+            self.assertEqual(sorted(done), [("men", "E1", "00"), ("women", "E1", "00")])
 
     def test_missing_checkpoint_is_empty(self):
         self.assertEqual(sq.load_checkpoint(Path("/nonexistent/ckpt.jsonl")), {})

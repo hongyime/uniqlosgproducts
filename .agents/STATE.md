@@ -114,3 +114,18 @@
   port + vercel.json exception, T7 face_backstop (eval run by lead).
 - Next: redispatch full baseline via fixed daily_scrape; T1 reconcile on
   completion; owner sets valid GH_PAT -> restore data_sync cron + T5 cutover.
+
+## 2026-12-13 - T1 first baseline + cross-category dedupe bug
+- Run 49082793764 SUCCESS (58m): 1,699 products, latest.json 5.6 MB, history
+  1,679 entries, packshot 1692/1699 (0.9959), 0 empty variants, 27,004 SKUs.
+  BUT men 468 vs listing_total 776 — reconciliation caught 308 lost listings:
+  women∩men share 308 (productId, priceGroup) keys and the global dedupe key
+  dropped the men copies. Same deficit in the earlier failed-commit run.
+- Fix: catalogue key is now (category, productId, priceGroup) in scraper loop,
+  checkpoint load, validate dup-check, and history deltas (entries carry
+  category). Payload now stores listing_totals; validator asserts counts
+  reconcile with them. Packshot floor tuned 0.90 -> 0.98 (baseline 0.9959).
+  Regression tests added (checkpoint cross-category, history cross-category,
+  validator totals + duplicate semantics). 58 tests total.
+- Next: rerun full baseline on fixed scraper; T1 numbers final on that run.
+  Live site still serves the 1,699-product (men-truncated) snapshot until then.

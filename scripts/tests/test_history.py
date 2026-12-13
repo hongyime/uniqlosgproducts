@@ -19,8 +19,9 @@ def variant(l2_id, price=39.9, promo=None, status="IN_STOCK"):
     return {"l2Id": l2_id, "price": price, "promo": promo, "statusCode": status}
 
 
-def product(pid, variants=None, pg="00"):
-    return {"productId": pid, "priceGroup": pg, "variants": variants if variants is not None else []}
+def product(pid, variants=None, pg="00", category=""):
+    return {"category": category, "productId": pid, "priceGroup": pg,
+            "variants": variants if variants is not None else []}
 
 
 def payload(*products):
@@ -36,7 +37,7 @@ class DeltaTests(unittest.TestCase):
         before = payload(product("E1", [variant("L1", price=39.9)]))
         after = payload(product("E1", [variant("L1", price=29.9)]))
         self.assertEqual(h.compute_deltas(before, after, DATE), [
-            {"date": DATE, "productId": "E1", "priceGroup": "00", "l2Id": "L1",
+            {"date": DATE, "category": "", "productId": "E1", "priceGroup": "00", "l2Id": "L1",
              "field": "price", "from": 39.9, "to": 29.9},
         ])
 
@@ -44,11 +45,11 @@ class DeltaTests(unittest.TestCase):
         plain = payload(product("E1", [variant("L1", promo=None)]))
         on_sale = payload(product("E1", [variant("L1", promo=19.9)]))
         self.assertEqual(h.compute_deltas(plain, on_sale, DATE), [
-            {"date": DATE, "productId": "E1", "priceGroup": "00", "l2Id": "L1",
+            {"date": DATE, "category": "", "productId": "E1", "priceGroup": "00", "l2Id": "L1",
              "field": "promo", "from": None, "to": 19.9},
         ])
         self.assertEqual(h.compute_deltas(on_sale, plain, DATE), [
-            {"date": DATE, "productId": "E1", "priceGroup": "00", "l2Id": "L1",
+            {"date": DATE, "category": "", "productId": "E1", "priceGroup": "00", "l2Id": "L1",
              "field": "promo", "from": 19.9, "to": None},
         ])
 
@@ -56,7 +57,7 @@ class DeltaTests(unittest.TestCase):
         before = payload(product("E1", [variant("L1", status="IN_STOCK")]))
         after = payload(product("E1", [variant("L1", status="STOCK_OUT")]))
         self.assertEqual(h.compute_deltas(before, after, DATE), [
-            {"date": DATE, "productId": "E1", "priceGroup": "00", "l2Id": "L1",
+            {"date": DATE, "category": "", "productId": "E1", "priceGroup": "00", "l2Id": "L1",
              "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"},
         ])
 
@@ -64,14 +65,31 @@ class DeltaTests(unittest.TestCase):
         before = payload(product("E1", [variant("L1")]))
         after = payload(product("E1", [variant("L1")]), product("E2", [variant("L2")]))
         self.assertEqual(h.compute_deltas(before, after, DATE), [
-            {"date": DATE, "productId": "E2", "priceGroup": "00", "field": "product_added"},
+            {"date": DATE, "category": "", "productId": "E2", "priceGroup": "00", "field": "product_added"},
         ])
 
     def test_removed_product(self):
         before = payload(product("E1", [variant("L1")]), product("E2", [variant("L2")]))
         after = payload(product("E1", [variant("L1")]))
         self.assertEqual(h.compute_deltas(before, after, DATE), [
-            {"date": DATE, "productId": "E2", "priceGroup": "00", "field": "product_removed"},
+            {"date": DATE, "category": "", "productId": "E2", "priceGroup": "00", "field": "product_removed"},
+        ])
+
+
+    def test_same_product_in_two_categories_tracked_separately(self):
+        # Regression (2026-12-13): 308 listings exist under both women and men;
+        # a price change in men must not touch the women copy.
+        before = payload(
+            product("E1", [variant("L1", price=39.9)], category="women"),
+            product("E1", [variant("L1", price=39.9)], category="men"),
+        )
+        after = payload(
+            product("E1", [variant("L1", price=39.9)], category="women"),
+            product("E1", [variant("L1", price=29.9)], category="men"),
+        )
+        self.assertEqual(h.compute_deltas(before, after, DATE), [
+            {"date": DATE, "category": "men", "productId": "E1", "priceGroup": "00",
+             "l2Id": "L1", "field": "price", "from": 39.9, "to": 29.9},
         ])
 
 
@@ -97,11 +115,11 @@ class StoreTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "history.jsonl"
             h.append_history(path, [older], "2026-12-12")
-            h.append_history(path, [{"date": DATE, "productId": "E1", "priceGroup": "00",
+            h.append_history(path, [{"date": DATE, "category": "", "productId": "E1", "priceGroup": "00",
                                      "field": "product_added"}], DATE)
             self.assertEqual([e["date"] for e in h.load_history(path)], ["2026-12-12", DATE])
             # Re-append a different delta for DATE: the old DATE entry is replaced.
-            h.append_history(path, [{"date": DATE, "productId": "E2", "priceGroup": "00",
+            h.append_history(path, [{"date": DATE, "category": "", "productId": "E2", "priceGroup": "00",
                                      "field": "product_removed"}], DATE)
             self.assertEqual([(e["date"], e["productId"]) for e in h.load_history(path)],
                              [("2026-12-12", "E1"), (DATE, "E2")])
