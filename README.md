@@ -36,7 +36,7 @@ python scripts/scrape_uniqlo.py --max-products 5  # smoke run, 5 per category
 - Online stock + prices: live-probed 2026-12-13 (women 875 / men 776 / kids 220 / baby 138).
 - **Per-store pickup stock: endpoint not yet isolated** — PDP has a "Find in store" UI but
   `storeId` is rejected on `l2s`; capture a store selection in a real browser next.
-  Research notes live in theprawnresearch `docs/research/04-uniqlo-sg-product-tracker.md`
-  (gitignored there; copy manually between machines).
+  Full probe notes: `docs/research/04-uniqlo-sg-product-tracker.md` in this repo;
+  product spec: `SPEC.md`.
 
 Daily volume is deliberately courtesy-level: serial requests, one pass per day.

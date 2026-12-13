@@ -12,3 +12,13 @@
   "Find in store" data source not isolated). ML face-detection backstop not yet wired.
 - Next: first full daily pass in Actions; deploy `web/`; capture store-stock request via
   interactive browser session.
+
+## 2026-12-13 - template alignment + spec
+- Aligned to hongyime/theprawntemplate: AGENTS.md, SECURITY.md, STANDARDS.md, CONTRIBUTING.md,
+  NOTICE, .gitattributes, githooks, .agents/STATE.template.md, dependabot/labeler/issue
+  templates, security workflows (codeql/bandit/semgrep/dependency-review/trufflehog/
+  greetings/labeler/lfs-guard/scorecard/summary/auto-merge-bots), Apache-2.0 LICENSE
+  (replaces initial MIT). Python CI at .github/workflows/ci.yml (template ci.yml is JS-only).
+- Added SPEC.md (product spec) and docs/research/04-uniqlo-sg-product-tracker.md
+  (full probe notes) in-repo for takeover agents.
+- Enable hooks per clone: `git config core.hooksPath githooks`.
