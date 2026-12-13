@@ -130,6 +130,25 @@
 - Next: rerun full baseline on fixed scraper; T1 numbers final on that run.
   Live site still serves the 1,699-product (men-truncated) snapshot until then.
 
+## 2026-12-13 - T1 baseline FINAL + closeout (T12)
+- Run 49124341330 SUCCESS (68m41s): 2,005 products — women 872, men 776, kids 219,
+  baby 138 — counts == listing_totals every category (validator-enforced now),
+  packshot 1996/2005 (99.55%), 32,849 variants, latest.json 6.8 MB, history
+  431 entries today (308 product_added = recovered men, 121 statusCode, 2 removed).
+  Bot commit 8018f1e on main; both live domains serve the full snapshot.
+- Supabase mirror SET UP (owner-supplied project): keys verified valid via REST
+  (404 = auth OK, tables absent). Schema at supabase/migrations/20261213_*.sql,
+  sync script scripts/sync_supabase.py (stdlib REST upserts), GH Actions secrets
+  SUPABASE_URL + SUPABASE_SECRET_KEY set, daily_scrape gained guarded sync step
+  (continue-on-error until first verified sync). NOT yet applied: direct PG host
+  is IPv6-only from here and no tested pooler region hosts the tenant — owner
+  must run the migration SQL once in the Supabase dashboard SQL editor, then the
+  next daily run (or a manual sync_supabase.py run by lead) backfills. Frontend
+  unchanged: still serves static JSON (images remain UniQlo CDN hotlinks).
+- Remaining blocked on owner: valid GH_PAT (PR pipeline cutover T5 + protection),
+  Supabase migration paste (sync backfill), rotate pasted GH/Supabase secrets.
+- T8 (per-store stock) deferred last per owner directive; everything else in plan done.
+
 ## 2026-12-13 - rerun race lost push, rebase guard added
 - Corrected run 49116765480: scrape+validate PERFECT (2,005 products, counts ==
   listing_totals all categories, packshot 1996/2005) but push rejected

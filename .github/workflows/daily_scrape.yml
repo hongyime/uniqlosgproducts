@@ -57,4 +57,15 @@ jobs:
             git commit -m "data: checkpoint progress from failed run"
             git pull --rebase origin main
             git push
+      - name: Sync catalogue to Supabase (optional, if configured)
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "supabase secrets not configured; skipping"
+            exit 0
+          fi
+          python scripts/sync_supabase.py
           fi

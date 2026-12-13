@@ -38,8 +38,8 @@ so price changes and sell-outs are visible over time.
 
 ## Tasks
 
-- T1: Scraper (listing + l2s + stores, packshot rule, `--max-products` smoke mode) — `scripts/scrape_uniqlo.py` (done; proof: 20 products, 20/20 packshots, 30 stores)
-- T2: Daily cron + tracked data output — `.github/workflows/daily_scrape.yml` (done)
+- T1: Scraper (listing + l2s + stores, packshot rule, `--max-products` smoke mode) — `scripts/scrape_uniqlo.py` (done; full baseline 2026-12-13: 2,005 products, counts == API listing totals per category, packshot 1996/2005, 32,849 variants, 30 stores)
+- T2: Daily cron + tracked data output — `.github/workflows/daily_scrape.yml` (done; baseline committed 2026-12-13 in run 49124341330; PR-pipeline cutover via `data_sync.yml` + branch protection pending owner-set valid `GH_PAT` secret — see `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`)
 - T3: Static web viewer — `web/index.html` (done; deployed 2026-12-13 to Vercel project `uniqlosgproducts` — `uniqlosgproducts.vercel.app` + `uniqlosgproducts.hong-yi.me` both live; phase-2 design/features specced in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`)
 - T4: Isolate per-store pickup stock endpoint (browser capture of PDP store picker; `storeId` is rejected on `l2s`) — probe notes in research doc §7 (open)
 - T5: ML face/person backstop over kept packshots (open)
@@ -58,4 +58,4 @@ so price changes and sell-outs are visible over time.
 - Akamai fingerprint drift breaks curl_cffi access suddenly: symptom is 403/`status:nok` storms — mitigated by V4 backoff and the browser-tier fallback documented in the research doc.
 - robots.txt disallows filter/search crawling; we use the public API at daily courtesy volume — accept and monitor.
 - Store-stock endpoint may not exist for SG (third-party wrappers serve only US/JP/KR): T4 may conclude "online only" — tracker is designed to ship without it.
-- Listing totals count price-group listings, not distinct products: dedupe by (`productId`, `priceGroup`) (scraper does).
+- Listing totals count price-group listings, not distinct products: dedupe by (`category`, `productId`, `priceGroup`) — 308 listings exist under both women and men with identical (productId, priceGroup); keying without category silently drops the men copies (measured 2026-12-13, men 468 vs API total 776). The validator asserts counts reconcile with the payload's `listing_totals`.
