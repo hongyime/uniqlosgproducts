@@ -12,12 +12,16 @@ on:
       - "**.py"
       - "requirements.txt"
       - ".github/workflows/ci.yml"
+      - ".github/scripts/**"
+      - ".github/branch-heartbeat.json"
   push:
     branches: [main]
     paths:
       - "**.py"
       - "requirements.txt"
       - ".github/workflows/ci.yml"
+      - ".github/scripts/**"
+      - ".github/branch-heartbeat.json"
 
 jobs:
   check:
@@ -32,4 +36,6 @@ jobs:
       - run: python -m py_compile scripts/scrape_uniqlo.py scripts/validate_latest.py
       - run: python -m unittest discover -s scripts/tests
       - run: python scripts/validate_latest.py data/latest.json
+      - run: python3 .github/scripts/branch-heartbeat.py --validate-config .github/branch-heartbeat.json
+      - run: python3 -m compileall -q .github/scripts
       - run: python scripts/scrape_uniqlo.py --help

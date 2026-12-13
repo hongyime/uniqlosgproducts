@@ -1,3 +1,8 @@
 {
-  "rewrites": [{ "source": "/", "destination": "/web/index.html" }]
+  "rewrites": [{ "source": "/", "destination": "/web/index.html" }],
+  "git": {
+    "deploymentEnabled": {
+      "automation/heartbeat": false
+    }
+  }
 }
