@@ -39,6 +39,7 @@ jobs:
             echo "no changes"
           else
             git commit -m "data: daily uniqlo sg snapshot"
+            git pull --rebase origin main
             git push
           fi
       # On scrape/validate failure, persist only the checkpoint so the next
@@ -54,5 +55,6 @@ jobs:
             echo "no checkpoint to save"
           else
             git commit -m "data: checkpoint progress from failed run"
+            git pull --rebase origin main
             git push
           fi

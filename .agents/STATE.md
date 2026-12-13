@@ -129,3 +129,14 @@
   validator totals + duplicate semantics). 58 tests total.
 - Next: rerun full baseline on fixed scraper; T1 numbers final on that run.
   Live site still serves the 1,699-product (men-truncated) snapshot until then.
+
+## 2026-12-13 - rerun race lost push, rebase guard added
+- Corrected run 49116765480: scrape+validate PERFECT (2,005 products, counts ==
+  listing_totals all categories, packshot 1996/2005) but push rejected
+  (fetch-first) because a human favicon commit landed on main mid-run.
+- Fix: bot commit steps now `git pull --rebase origin main` before push.
+  Rule until PR pipeline cutover: NO human pushes to main while a daily
+  scrape run is in flight. Rerun dispatched after this fix; numbers from
+  the lost run recorded here as expected baseline shape (women drifted
+  874->873->872 during the day; totals are a moving target, reconcile
+  against each run's own listing_totals).
