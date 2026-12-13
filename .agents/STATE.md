@@ -70,3 +70,16 @@
   white header, reduced-motion support. Phase 2 (DESIGN.md, search/detail/history)
   is ticket T8 in the maturity plan.
 - Next: redispatch FULL baseline in Actions; write specced ticket plan for owner review.
+
+## 2026-12-13 - baseline dispatched + maturity plan specced
+- Full baseline redispatched on fixed headers: Actions run 49074595383
+  (workflow_dispatch, GitHub-hosted). Background watcher assigned to reconcile
+  kept counts vs that run's `listing_totals`, file size, packshot coverage and
+  validate exit when it completes (est. 30-90 min at 0.7s+jitter).
+- Specced plan for owner review: `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`
+  — tickets T1 (baseline reconciliation/tuning) through T12 (closeout), B-pipeline
+  (data-sync PR + checked merge + branch protection LAST at cutover) as default,
+  A-collapse preserved as review decision D1. Owner actions O1-O4 listed there
+  (O2 = owner-created GH_PAT secret for PR-triggered checks; never shared in chat).
+- Open (owner actions): O1 approve plan, O2 GH_PAT secret (T2+), O3 T4 browser slot,
+  O4 confirm Vercel check context name (T5).
