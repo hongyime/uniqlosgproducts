@@ -1,0 +1,1 @@
+- 2026-12-13: Scaffold created from theprawnresearch research deliverable 04. Decided: API-first scraping via curl_cffi (Akamai TLS gate), packshot-by-`model[]`-absence photo rule with ML backstop planned, daily snapshots mirroring smucourses. Store-pickup stock left as documented open probe item rather than guessed.

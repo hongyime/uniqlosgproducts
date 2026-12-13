@@ -1,0 +1,4906 @@
+{
+ "generated_at": "2026-12-13T05:00:11.412733+00:00",
+ "counts": {
+  "women": 5,
+  "men": 5,
+  "kids": 5,
+  "baby": 5
+ },
+ "stores": [
+  {
+   "id": "11302035",
+   "latitude": "1.3694264",
+   "longitude": "103.847269",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 62529588",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "123808",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "51@AMK",
+   "address": "51 Ang Mo Kio Ave 3, #02-01, Singapore 569922",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300015",
+   "latitude": "1.325053",
+   "longitude": "103.93927",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6844 9513",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "106525",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Bedok Mall",
+   "address": "311 New Changi Road, #B1-26 to 28, Bedok Mall, Singapore 467360",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300007",
+   "latitude": "1.299629",
+   "longitude": "103.854302",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "+65 6509 1128",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "102683",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Bugis+",
+   "address": "201 Victoria Street, #01-15 #02-15/16/17, Bugis+, Singapore 188067",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300005",
+   "latitude": "1.435855",
+   "longitude": "103.786222",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6894 0137",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "101578",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:30",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Causeway Point",
+   "address": "1 Woodlands Square, #02-21 to 24, Causeway Point, Singapore 738099",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300016",
+   "latitude": "1.362159",
+   "longitude": "103.990051",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6542 0245",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [],
+   "locationId": "106863",
+   "wdOpenAt": "06:00",
+   "wdCloseAt": "00:00",
+   "weHolOpenAt": "06:00",
+   "weHolCloseAt": "00:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": false,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": false,
+   "clickAndCollectFlag": false,
+   "distance": "",
+   "name": "Changi Airport Terminal 1 Transit",
+   "address": "Departure/Transit Lounge West, Unit No. 02-23, Terminal 1 Changi Airport, Singapore 819642",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302047",
+   "latitude": "1.3388",
+   "longitude": "103.9839",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "69964952",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [],
+   "locationId": "133377",
+   "wdOpenAt": "06:00",
+   "wdCloseAt": "00:00",
+   "weHolOpenAt": "06:00",
+   "weHolCloseAt": "00:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": false,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": false,
+   "clickAndCollectFlag": false,
+   "distance": "",
+   "name": "Changi Airport Terminal 4 Transit",
+   "address": "Changi Airport Terminal 4 Departure / Transit area - 10 Airport Boulevard, #02-60/61, Singapore 819665",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300010",
+   "latitude": "1.311387",
+   "longitude": "103.856609",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6636 7630",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "104543",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "City Square Mall",
+   "address": "180 Kitchener Road, #02-41/49, City Square Mall, Singapore 208539",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302029",
+   "latitude": "1.294349",
+   "longitude": "103.832077",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6365 1800",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "115626",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Great World",
+   "address": "1 Kim Seng Promenade, #01-160 Great World Singapore 237994",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300002",
+   "latitude": "1.3041694",
+   "longitude": "103.8317222",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6509 0586",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [
+    {
+     "type": "UT_ME",
+     "name": "UTme!"
+    }
+   ],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "101518",
+   "wdOpenAt": "10:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "ION Orchard",
+   "address": "2 Orchard Turn,#B3-51/52,ION Orchard, Singapore 238801",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300011",
+   "latitude": "1.333066",
+   "longitude": "103.743657",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "+65 6339 2037",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "104483",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Jem",
+   "address": "50 Jurong Gateway Road, #02-27 to 31 #03-30/31, Jem, Singapore 608549",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302032",
+   "latitude": "1.3603",
+   "longitude": "103.9897",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "+65 6214 9591",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [
+    {
+     "type": "UT_ME",
+     "name": "UTme!"
+    }
+   ],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "116806",
+   "wdOpenAt": "10:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Jewel Changi Airport (Shopping Mall)",
+   "address": "78 Airport Boulevard, #B1-212 to 216, Jewel Changi Airport, Singapore 819666",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302038",
+   "latitude": "1.3510972",
+   "longitude": "103.849937",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "68023689",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "125988",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Junction 8",
+   "address": "9 Bishan Place #02-03, Junction 8, Singapore 579837",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302043",
+   "latitude": "1.3398492590290616",
+   "longitude": "103.70511867249145",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "65571077",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "129368",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Jurong Point",
+   "address": "63 Jurong West Central 3 #03-17/18 Jurong Point Singapore 648331",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302041",
+   "latitude": "1.3852086",
+   "longitude": "103.7449371",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 62354360",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "127910",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Lot One",
+   "address": "21 Choa Chu Kang Ave 4, #02-01 to 06, Lot One Shoppers, Singapore 689812",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300019",
+   "latitude": "1.3506853",
+   "longitude": "103.8719911",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6509 5531",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "108284",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "NEX",
+   "address": "23 Serangoon Central, #01-01/02/03/04/05/06, Nex, Singapore 556083",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300029",
+   "latitude": "1.4295657",
+   "longitude": "103.83612960000005",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6266 0301",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "114229",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Northpoint City",
+   "address": "Northpoint City, 1 Northpoint Drive, #01-142 to 146, Singapore 768019",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300028",
+   "latitude": "1.3006313",
+   "longitude": "103.8397382",
+   "storeType": "FLAGSHIP_STORE",
+   "storeTypeName": "FLAGSHIP STORES",
+   "phone": "+65 6835 7297",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    },
+    {
+     "type": "MATERNITY",
+     "name": "MATERNITY"
+    },
+    {
+     "type": "UNIQLO_FLOWER",
+     "name": "UNIQLO FLOWER"
+    }
+   ],
+   "storeServiceFlags": [
+    {
+     "type": "UT_ME",
+     "name": "UTme!"
+    },
+    {
+     "type": "RE_UNIQLO_STUDIO",
+     "name": "RE.UNIQLO STUDIO"
+    }
+   ],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "112206",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:30",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Orchard Central",
+   "address": "181 Orchard Road, #01-01-04/23-25, #02-02-06/26-33/K1-K5, #03-02-05/27-33/K1,K2,, Orchard Central, Singapore 238896",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302040",
+   "latitude": "1.3014702",
+   "longitude": "103.9051552",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 62854088",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "125915",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Parkway Parade",
+   "address": "80 Marine Parade Rd, #01-83 to 87, Parkway Parade, Singapore 449269",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302042",
+   "latitude": "1.3720625908842905",
+   "longitude": "103.94894492327883",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 68038290",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [],
+   "locationId": "129248",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": false,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Pasir Ris Mall",
+   "address": "7 Pasir Ris Central #02-33 Pasir Ris Mall,Singapore 519612",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302046",
+   "latitude": "1.31735",
+   "longitude": "103.8941",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 6924 8472",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [],
+   "locationId": "132616",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": false,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Paya Lebar Quarter",
+   "address": "EastSingapore10, Paya Lebar Road, #01-01/02, PLQ Mall, Singapore 409057PLQ Mall",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300008",
+   "latitude": "1.300614",
+   "longitude": "103.845104",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "+65 6255 1682",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "120266",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Plaza Singapura",
+   "address": "68 Orchard Road, #02-16-20 and #03-11/30/32, Plaza Singapura, Singapore 238839",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302037",
+   "latitude": "1.2935476636444012",
+   "longitude": "103.85280253555453",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 69904548",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "125589",
+   "wdOpenAt": "10:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Raffles City",
+   "address": "252 North Bridge Rd, #02-41/42, Raffles City, Singapore 179103",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302039",
+   "latitude": "1.3818605",
+   "longitude": "103.8927256",
+   "storeType": "SMALL_STORE",
+   "storeTypeName": "SMALL STORES",
+   "phone": "66100531",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "126248",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Sengkang Grand Mall",
+   "address": "70 Compassvale Bow, #01-53/54/55, Sengkang Grand Mall, Singapore 544692",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300012",
+   "latitude": "1.295751",
+   "longitude": "103.858876",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "+65 6238 8174",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    },
+    {
+     "type": "UNIQLO_FLOWER",
+     "name": "UNIQLO FLOWER"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "104323",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Suntec City",
+   "address": "3 Temasek Boulevard,#01-382/383, #01-K4, Suntec City, Singapore 038983",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302034",
+   "latitude": "1.3528656518110045",
+   "longitude": "103.94484597283567",
+   "storeType": "LARGE_STORE",
+   "storeTypeName": "LARGE-SCALE STORES",
+   "phone": "69691745",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "121308",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Tampines Mall",
+   "address": "4 Tampines Central 5 #02-25/26 & #03-24/25, Tampines Mall, Singapore 529510",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302036",
+   "latitude": "1.3149234",
+   "longitude": "103.7621202",
+   "storeType": "STANDARD_STORE",
+   "storeTypeName": "STANDARD STORES",
+   "phone": "+65 63343885",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "124648",
+   "wdOpenAt": "10:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "The Clementi Mall",
+   "address": "3155 Commonwealth Ave West, #03-24/25/26, The Clementi Mall, Singapore 129588",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300025",
+   "latitude": "1.2864777",
+   "longitude": "103.8271874",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6250 9861",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "112079",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Tiong Bahru Plaza",
+   "address": "302 Tiong Bahru Road, #01-113/114/119/120/121/122, Tiong Bahru Plaza, Singapore 168732",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11302045",
+   "latitude": "1.3199572",
+   "longitude": "103.8439076",
+   "storeType": "SMALL_STORE",
+   "storeTypeName": "SMALL STORES",
+   "phone": "656312 8819",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [],
+   "locationId": "131177",
+   "wdOpenAt": "10:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": false,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Velocity",
+   "address": "238 Thomson Rd #01-01/02/03/04, Velocity @ Novena Square, Singapore 307683",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300004",
+   "latitude": "1.264894",
+   "longitude": "103.821675",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6376 8350",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [
+    {
+     "type": "UT_ME",
+     "name": "UTme!"
+    }
+   ],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "101579",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "VivoCity",
+   "address": "1 Harbourfront Walk, #01-41/42, VivoCity, Singapore 098585",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  },
+  {
+   "id": "11300024",
+   "latitude": "1.4052945",
+   "longitude": "103.9020717",
+   "storeType": "NONE",
+   "storeTypeName": "NONE",
+   "phone": "+65 6385 8246",
+   "productTypeList": [
+    {
+     "type": "WOMEN",
+     "name": "WOMEN"
+    },
+    {
+     "type": "MEN",
+     "name": "MEN"
+    },
+    {
+     "type": "KIDS",
+     "name": "KIDS"
+    },
+    {
+     "type": "BABY",
+     "name": "BABY"
+    }
+   ],
+   "storeServiceFlags": [],
+   "accessibilityFlags": [
+    {
+     "type": "PARKING",
+     "name": "Parking Available"
+    }
+   ],
+   "locationId": "111386",
+   "wdOpenAt": "11:00",
+   "wdCloseAt": "22:00",
+   "weHolOpenAt": "10:00",
+   "weHolCloseAt": "22:00",
+   "recruitFlag": false,
+   "recruitLinkUrl": "",
+   "regionalRecruitFlag": false,
+   "regionalRecruitLinkUrl": "",
+   "parkingFlag": true,
+   "irregularOpenTimeComment": "",
+   "irregularOpenTimeShortComment": "",
+   "payAtStoreFlag": true,
+   "clickAndCollectFlag": true,
+   "distance": "",
+   "name": "Waterway Point",
+   "address": "83 Punggol Central, #01-21, Waterway Point, Singapore 828761",
+   "announcement": "",
+   "temporaryCloseDateComment": "",
+   "pickupLocation": "",
+   "businessStatusShortComment": "",
+   "parkingFlagName": "Parking Available",
+   "clickAndCollectFlagName": "Click & Collect",
+   "payAtStoreFlagName": "Pay In Store",
+   "businessStatus": "OPEN"
+  }
+ ],
+ "products": [
+  {
+   "productId": "E492482-000",
+   "priceGroup": "00",
+   "name": "Pile Lined Fleece Cropped Vest",
+   "category": "women",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/492482/sub/goods_492482_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09877970",
+     "color": "08",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877971",
+     "color": "08",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877972",
+     "color": "08",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877973",
+     "color": "08",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877974",
+     "color": "08",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877975",
+     "color": "08",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09887410",
+     "color": "08",
+     "size": "008",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877977",
+     "color": "09",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877978",
+     "color": "09",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877979",
+     "color": "09",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877980",
+     "color": "09",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877981",
+     "color": "09",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877982",
+     "color": "09",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09887417",
+     "color": "09",
+     "size": "008",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877984",
+     "color": "69",
+     "size": "002",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877985",
+     "color": "69",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877986",
+     "color": "69",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877987",
+     "color": "69",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877988",
+     "color": "69",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09877989",
+     "color": "69",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09887424",
+     "color": "69",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": null
+    }
+   ]
+  },
+  {
+   "productId": "E487883-000",
+   "priceGroup": "00",
+   "name": "Coated Blouson",
+   "category": "women",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487883/sub/goods_487883_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09468359",
+     "color": "08",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468360",
+     "color": "08",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468361",
+     "color": "08",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468362",
+     "color": "08",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468363",
+     "color": "08",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468364",
+     "color": "08",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468352",
+     "color": "39",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468353",
+     "color": "39",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468354",
+     "color": "39",
+     "size": "004",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468355",
+     "color": "39",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468356",
+     "color": "39",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09468357",
+     "color": "39",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E487427-000",
+   "priceGroup": "00",
+   "name": "Brushed Short Blouson",
+   "category": "women",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487427/sub/goods_487427_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09473000",
+     "color": "32",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473001",
+     "color": "32",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473002",
+     "color": "32",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 4,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473003",
+     "color": "32",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473004",
+     "color": "32",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 9,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473005",
+     "color": "32",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472992",
+     "color": "69",
+     "size": "002",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472993",
+     "color": "69",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 10,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472994",
+     "color": "69",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472995",
+     "color": "69",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472996",
+     "color": "69",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09472997",
+     "color": "69",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    }
+   ]
+  },
+  {
+   "productId": "E487427-001",
+   "priceGroup": "00",
+   "name": "Brushed Short Blouson",
+   "category": "women",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487427001/sub/goods_487427001_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09473008",
+     "color": "37",
+     "size": "002",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473009",
+     "color": "37",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473010",
+     "color": "37",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473011",
+     "color": "37",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473012",
+     "color": "37",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09473013",
+     "color": "37",
+     "size": "007",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    }
+   ]
+  },
+  {
+   "productId": "E487845-000",
+   "priceGroup": "00",
+   "name": "Padded Corduroy Vest",
+   "category": "women",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487845/sub/goods_487845_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09471727",
+     "color": "01",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471728",
+     "color": "01",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471729",
+     "color": "01",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471730",
+     "color": "01",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471731",
+     "color": "01",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471732",
+     "color": "01",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471734",
+     "color": "09",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471735",
+     "color": "09",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471736",
+     "color": "09",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471737",
+     "color": "09",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471738",
+     "color": "09",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471739",
+     "color": "09",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471748",
+     "color": "35",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471749",
+     "color": "35",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471750",
+     "color": "35",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471751",
+     "color": "35",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471752",
+     "color": "35",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09471753",
+     "color": "35",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E491292-000",
+   "priceGroup": "00",
+   "name": "MA-1 Blouson",
+   "category": "men",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/491292/sub/goods_491292_sub14_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09797325",
+     "color": "09",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797326",
+     "color": "09",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797327",
+     "color": "09",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797328",
+     "color": "09",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797329",
+     "color": "09",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797330",
+     "color": "09",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797331",
+     "color": "09",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797343",
+     "color": "39",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797344",
+     "color": "39",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797345",
+     "color": "39",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797346",
+     "color": "39",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797347",
+     "color": "39",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797348",
+     "color": "39",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797349",
+     "color": "39",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797361",
+     "color": "57",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797362",
+     "color": "57",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797363",
+     "color": "57",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797364",
+     "color": "57",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797365",
+     "color": "57",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797366",
+     "color": "57",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09797367",
+     "color": "57",
+     "size": "008",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E486167-000",
+   "priceGroup": "00",
+   "name": "Windproof Stand Blouson",
+   "category": "men",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486167/sub/goods_486167_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09927450",
+     "color": "02",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927451",
+     "color": "02",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927452",
+     "color": "02",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927453",
+     "color": "02",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927454",
+     "color": "02",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927455",
+     "color": "02",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927456",
+     "color": "02",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471123",
+     "color": "09",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471124",
+     "color": "09",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471125",
+     "color": "09",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471126",
+     "color": "09",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471127",
+     "color": "09",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471128",
+     "color": "09",
+     "size": "007",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471129",
+     "color": "09",
+     "size": "008",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927477",
+     "color": "47",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927478",
+     "color": "47",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927479",
+     "color": "47",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927480",
+     "color": "47",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927481",
+     "color": "47",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927482",
+     "color": "47",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927483",
+     "color": "47",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471168",
+     "color": "68",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471169",
+     "color": "68",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471170",
+     "color": "68",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 9,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471171",
+     "color": "68",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471172",
+     "color": "68",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471173",
+     "color": "68",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09471174",
+     "color": "68",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927504",
+     "color": "76",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927505",
+     "color": "76",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927506",
+     "color": "76",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927507",
+     "color": "76",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927508",
+     "color": "76",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927509",
+     "color": "76",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09927510",
+     "color": "76",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": false,
+     "price": 69.9,
+     "promo": null
+    }
+   ]
+  },
+  {
+   "productId": "E484249-000",
+   "priceGroup": "01",
+   "name": "Zip Up Blouson",
+   "category": "men",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/484249/sub/goods_484249_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09089243",
+     "color": "12",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089244",
+     "color": "12",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089245",
+     "color": "12",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089246",
+     "color": "12",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089247",
+     "color": "12",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089248",
+     "color": "12",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089249",
+     "color": "12",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089251",
+     "color": "32",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089252",
+     "color": "32",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089253",
+     "color": "32",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089254",
+     "color": "32",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089255",
+     "color": "32",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089256",
+     "color": "32",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089257",
+     "color": "32",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089267",
+     "color": "67",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089268",
+     "color": "67",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089269",
+     "color": "67",
+     "size": "004",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089270",
+     "color": "67",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089271",
+     "color": "67",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089272",
+     "color": "67",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    },
+    {
+     "l2Id": "09089273",
+     "color": "67",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 29.9,
+     "promo": 29.9
+    }
+   ]
+  },
+  {
+   "productId": "E486167-000",
+   "priceGroup": "01",
+   "name": "Windproof Stand Blouson",
+   "category": "men",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486167/sub/goods_486167_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09471132",
+     "color": "32",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471133",
+     "color": "32",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 10,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471134",
+     "color": "32",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471135",
+     "color": "32",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471136",
+     "color": "32",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471137",
+     "color": "32",
+     "size": "007",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471138",
+     "color": "32",
+     "size": "008",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471150",
+     "color": "55",
+     "size": "002",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471151",
+     "color": "55",
+     "size": "003",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471152",
+     "color": "55",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 10,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471153",
+     "color": "55",
+     "size": "005",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471154",
+     "color": "55",
+     "size": "006",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471155",
+     "color": "55",
+     "size": "007",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    },
+    {
+     "l2Id": "09471156",
+     "color": "55",
+     "size": "008",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 59.9,
+     "promo": 59.9
+    }
+   ]
+  },
+  {
+   "productId": "E484249-000",
+   "priceGroup": "00",
+   "name": "Zip Up Blouson",
+   "category": "men",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/484249/sub/goods_484249_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09089259",
+     "color": "57",
+     "size": "002",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089260",
+     "color": "57",
+     "size": "003",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089261",
+     "color": "57",
+     "size": "004",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089262",
+     "color": "57",
+     "size": "005",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089263",
+     "color": "57",
+     "size": "006",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089264",
+     "color": "57",
+     "size": "007",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09089265",
+     "color": "57",
+     "size": "008",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E491181-000",
+   "priceGroup": "00",
+   "name": "PUFFTECH Washable Parka",
+   "category": "kids",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/491181/sub/goods_491181_sub14_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09640814",
+     "color": "10",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640815",
+     "color": "10",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640816",
+     "color": "10",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640817",
+     "color": "10",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640818",
+     "color": "10",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640819",
+     "color": "10",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640820",
+     "color": "10",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640854",
+     "color": "61",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640855",
+     "color": "61",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640856",
+     "color": "61",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640857",
+     "color": "61",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640858",
+     "color": "61",
+     "size": "140",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640859",
+     "color": "61",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09640860",
+     "color": "61",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676154",
+     "color": "69",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676155",
+     "color": "69",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676156",
+     "color": "69",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676157",
+     "color": "69",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676158",
+     "color": "69",
+     "size": "140",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676159",
+     "color": "69",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676160",
+     "color": "69",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E478123-000",
+   "priceGroup": "00",
+   "name": "PUFFTECH Washable Parka",
+   "category": "kids",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/478123/sub/goods_478123_sub14_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09480748",
+     "color": "02",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480749",
+     "color": "02",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480750",
+     "color": "02",
+     "size": "120",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480751",
+     "color": "02",
+     "size": "130",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480752",
+     "color": "02",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480753",
+     "color": "02",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09480754",
+     "color": "02",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709033",
+     "color": "09",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709034",
+     "color": "09",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709035",
+     "color": "09",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709036",
+     "color": "09",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709037",
+     "color": "09",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709038",
+     "color": "09",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709039",
+     "color": "09",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697718",
+     "color": "57",
+     "size": "100",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697719",
+     "color": "57",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697720",
+     "color": "57",
+     "size": "120",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697721",
+     "color": "57",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697722",
+     "color": "57",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697723",
+     "color": "57",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09697724",
+     "color": "57",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709222",
+     "color": "69",
+     "size": "100",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709223",
+     "color": "69",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709224",
+     "color": "69",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709225",
+     "color": "69",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709226",
+     "color": "69",
+     "size": "140",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709227",
+     "color": "69",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 9,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709228",
+     "color": "69",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 49.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E478123-000",
+   "priceGroup": "01",
+   "name": "PUFFTECH Washable Parka",
+   "category": "kids",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/478123/sub/goods_478123_sub14_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "08709243",
+     "color": "71",
+     "size": "100",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709244",
+     "color": "71",
+     "size": "110",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709245",
+     "color": "71",
+     "size": "120",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709246",
+     "color": "71",
+     "size": "130",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709247",
+     "color": "71",
+     "size": "140",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709248",
+     "color": "71",
+     "size": "150",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "08709249",
+     "color": "71",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E490470-000",
+   "priceGroup": "00",
+   "name": "Padded Blouson",
+   "category": "kids",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/490470/sub/goods_490470_sub14_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09675584",
+     "color": "09",
+     "size": "100",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675585",
+     "color": "09",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675586",
+     "color": "09",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675587",
+     "color": "09",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675588",
+     "color": "09",
+     "size": "140",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675589",
+     "color": "09",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675590",
+     "color": "09",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676118",
+     "color": "10",
+     "size": "100",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676119",
+     "color": "10",
+     "size": "110",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676120",
+     "color": "10",
+     "size": "120",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676121",
+     "color": "10",
+     "size": "130",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676122",
+     "color": "10",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 4,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676123",
+     "color": "10",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676124",
+     "color": "10",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675602",
+     "color": "31",
+     "size": "100",
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675603",
+     "color": "31",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 9,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675604",
+     "color": "31",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 4,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675605",
+     "color": "31",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675606",
+     "color": "31",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675607",
+     "color": "31",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09675608",
+     "color": "31",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676136",
+     "color": "54",
+     "size": "100",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676137",
+     "color": "54",
+     "size": "110",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676138",
+     "color": "54",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676139",
+     "color": "54",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676140",
+     "color": "54",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676141",
+     "color": "54",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    },
+    {
+     "l2Id": "09676142",
+     "color": "54",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 39.9,
+     "promo": 39.9
+    }
+   ]
+  },
+  {
+   "productId": "E492130-000",
+   "priceGroup": "00",
+   "name": "GIRLS Fleece Jacket",
+   "category": "kids",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/492130/sub/goods_492130_sub11_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09888126",
+     "color": "07",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09888127",
+     "color": "07",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09888128",
+     "color": "07",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 9,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09888129",
+     "color": "07",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09888130",
+     "color": "07",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09888131",
+     "color": "07",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885619",
+     "color": "10",
+     "size": "110",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885620",
+     "color": "10",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885621",
+     "color": "10",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885622",
+     "color": "10",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885623",
+     "color": "10",
+     "size": "150",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885624",
+     "color": "10",
+     "size": "160",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885640",
+     "color": "69",
+     "size": "110",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885641",
+     "color": "69",
+     "size": "120",
+     "statusCode": "IN_STOCK",
+     "quantity": 4,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885642",
+     "color": "69",
+     "size": "130",
+     "statusCode": "IN_STOCK",
+     "quantity": 7,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885643",
+     "color": "69",
+     "size": "140",
+     "statusCode": "IN_STOCK",
+     "quantity": 5,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885644",
+     "color": "69",
+     "size": "150",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 19.9,
+     "promo": 19.9
+    },
+    {
+     "l2Id": "09885645",
+     "color": "69",
+     "size": "160",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 19.9,
+     "promo": 19.9
+    }
+   ]
+  },
+  {
+   "productId": "E486335-000",
+   "priceGroup": "00",
+   "name": "One Piece Outfit (Ribbed, Long Sleeve)",
+   "category": "baby",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486335/item/goods_41_486335_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09487542",
+     "color": "41",
+     "size": "050",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487543",
+     "color": "41",
+     "size": "060",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487544",
+     "color": "41",
+     "size": "070",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487545",
+     "color": "41",
+     "size": "080",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487559",
+     "color": "51",
+     "size": "050",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487560",
+     "color": "51",
+     "size": "060",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487561",
+     "color": "51",
+     "size": "070",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487562",
+     "color": "51",
+     "size": "080",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    }
+   ]
+  },
+  {
+   "productId": "E486336-000",
+   "priceGroup": "00",
+   "name": "One Piece Outfit (Ribbed, Long Sleeve)",
+   "category": "baby",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/486336/item/goods_69_486336_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09487695",
+     "color": "03",
+     "size": "050",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487696",
+     "color": "03",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487697",
+     "color": "03",
+     "size": "070",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487698",
+     "color": "03",
+     "size": "080",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487712",
+     "color": "69",
+     "size": "050",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487713",
+     "color": "69",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 6,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487714",
+     "color": "69",
+     "size": "070",
+     "statusCode": "IN_STOCK",
+     "quantity": 4,
+     "backInStock": false,
+     "price": 14.9,
+     "promo": 14.9
+    },
+    {
+     "l2Id": "09487715",
+     "color": "69",
+     "size": "080",
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
+     "price": 14.9,
+     "promo": 14.9
+    }
+   ]
+  },
+  {
+   "productId": "E490307-000",
+   "priceGroup": "00",
+   "name": "BABY Newborn One Piece Outfit Long Sleeve",
+   "category": "baby",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/490307/item/goods_31_490307_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09921809",
+     "color": "31",
+     "size": "070",
+     "statusCode": "IN_STOCK",
+     "quantity": 8,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921810",
+     "color": "31",
+     "size": "080",
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921839",
+     "color": "71",
+     "size": "070",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921840",
+     "color": "71",
+     "size": "080",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    }
+   ]
+  },
+  {
+   "productId": "E490307-001",
+   "priceGroup": "00",
+   "name": "BABY Newborn One Piece Outfit Long Sleeve",
+   "category": "baby",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/490307001/item/goods_31_490307001_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09921808",
+     "color": "31",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921838",
+     "color": "71",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    }
+   ]
+  },
+  {
+   "productId": "E490309-000",
+   "priceGroup": "00",
+   "name": "BABIES NEWBORN Salopette",
+   "category": "baby",
+   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/490309/item/goods_68_490309_3x4.jpg",
+   "storeStockOnly": false,
+   "variants": [
+    {
+     "l2Id": "09921883",
+     "color": "01",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921884",
+     "color": "01",
+     "size": "070",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921885",
+     "color": "01",
+     "size": "080",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921913",
+     "color": "68",
+     "size": "060",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921914",
+     "color": "68",
+     "size": "070",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    },
+    {
+     "l2Id": "09921915",
+     "color": "68",
+     "size": "080",
+     "statusCode": "IN_STOCK",
+     "quantity": 11,
+     "backInStock": false,
+     "price": 19.9,
+     "promo": null
+    }
+   ]
+  }
+ ]
+}
