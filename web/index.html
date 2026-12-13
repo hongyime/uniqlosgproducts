@@ -3,45 +3,165 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>UniQlo SG Products</title>
+<title>UniQlo SG Products — catalogue tracker</title>
+<meta name="description" content="Daily snapshot of the UniQlo Singapore catalogue: packshot photos, prices and per-variant stock. Unofficial tracker, refreshed daily." />
 <style>
-  body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #111; color: #eee; }
-  h1 { font-size: 1.25rem; } .meta { color: #999; margin-bottom: 1rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-  .card { background: #1c1c1c; border-radius: 8px; overflow: hidden; padding-bottom: .5rem; }
-  .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #222; }
-  .name { padding: .4rem .6rem 0; font-size: .9rem; }
-  .price { padding: 0 .6rem; color: #7dd3fc; }
-  .stock { padding: 0 .6rem; font-size: .8rem; color: #999; }
-  .stock.in { color: #86efac; }
+  /* Design tokens: UniQlo-theory principles (white canvas, rationed red signal,
+     price-forward tabular type, hard corners, whitespace as divider).
+     Original implementation; no UniQlo assets, logo, fonts, or imagery. */
+  :root {
+    --canvas: #fff; --surface: #f5f5f5; --ink: #1a1a1a; --body: #333;
+    --muted: #666; --faint: #999; --line: #e0e0e0; --border: #ccc;
+    --signal: #d32820; --success: #1a8917;
+    --font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font); background: var(--canvas); color: var(--ink); }
+  header {
+    position: sticky; top: 0; z-index: 10; background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    max-width: 1280px; margin: 0 auto; padding: 16px;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  h1 { font-size: 20px; line-height: 1.2; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .filters {
+    max-width: 1280px; margin: 0 auto; padding: 0 16px 16px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .chip {
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--ink);
+    background: var(--canvas); border: 1px solid var(--border); border-radius: 2px;
+    min-height: 44px; padding: 8px 16px; cursor: pointer;
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
+  .grid { display: grid; gap: 24px 16px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
+    .bar, .filters, main { padding-left: 24px; padding-right: 24px; }
+  }
+  .card { margin: 0; }
+  .card img {
+    display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover;
+    background: var(--surface);
+  }
+  .card .body { padding-top: 8px; }
+  .name { font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; }
+  .category { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 0; }
+  .price { font-size: 18px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+  .price .was { color: var(--faint); font-weight: 400; font-size: 14px; text-decoration: line-through; margin-right: 6px; }
+  .price .sale { color: var(--signal); }
+  .stock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+  .stock.in { color: var(--success); }
+  .status { color: var(--body); font-size: 14px; padding: 24px 0; }
+  footer {
+    border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+    max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0ms !important; }
+  }
 </style>
 </head>
 <body>
-<h1>UniQlo SG Products</h1>
-<div class="meta" id="meta">loading data/latest.json …</div>
-<div class="grid" id="grid"></div>
+<header>
+  <div class="bar">
+    <h1>UniQlo SG Products</h1>
+    <div class="meta" id="meta">loading data/latest.json …</div>
+  </div>
+  <nav class="filters" id="filters" aria-label="Category filters" hidden>
+    <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
+    <button type="button" class="chip" data-category="women" aria-pressed="false">Women</button>
+    <button type="button" class="chip" data-category="men" aria-pressed="false">Men</button>
+    <button type="button" class="chip" data-category="kids" aria-pressed="false">Kids</button>
+    <button type="button" class="chip" data-category="baby" aria-pressed="false">Baby</button>
+    <button type="button" class="chip" id="instock-toggle" aria-pressed="false">In stock only</button>
+  </nav>
+</header>
+<main>
+  <p class="status" id="status">Loading catalogue…</p>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Unofficial daily catalogue tracker built from the public UniQlo SG store. Not affiliated with Fast Retailing or UniQlo.
+  Prices include GST. Photos are packshots (no models).
+</footer>
 <script>
   const fmt = (n) => n == null ? "—" : "$" + Number(n).toFixed(2);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let products = [];
+  let category = "all";
+  let inStockOnly = false;
+
+  function priceOf(p) {
+    const withPrice = p.variants.find((v) => v.price != null);
+    if (!withPrice) return { now: null, was: null };
+    return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo ? withPrice.price : null };
+  }
+
+  function render() {
+    const grid = document.getElementById("grid");
+    grid.replaceChildren();
+    const visible = products.filter((p) =>
+      (category === "all" || p.category === category) &&
+      (!inStockOnly || p.variants.some((v) => v.statusCode === "IN_STOCK")));
+    document.getElementById("status").textContent =
+      visible.length === products.length
+        ? ""
+        : `Showing ${visible.length} of ${products.length} products`;
+    for (const p of visible) {
+      const inStock = p.variants.filter((v) => v.statusCode === "IN_STOCK").length;
+      const { now, was } = priceOf(p);
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(p.name ?? p.productId)}">` : ""}
+        <div class="body">
+          <p class="name">${esc(p.name ?? p.productId)}</p>
+          <p class="category">${esc(p.category)}</p>
+          <p class="price">${was != null ? `<span class="was">${fmt(was)}</span><span class="sale">${fmt(now)}</span>` : fmt(now)}</p>
+          <p class="stock ${inStock ? "in" : ""}">${inStock ? `${inStock} variant${inStock === 1 ? "" : "s"} in stock` : "Out of stock"}</p>
+        </div>`;
+      grid.appendChild(card);
+    }
+  }
+
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const chip = e.target.closest("button");
+    if (!chip) return;
+    if (chip.id === "instock-toggle") {
+      inStockOnly = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", String(inStockOnly));
+    } else {
+      category = chip.dataset.category;
+      document.querySelectorAll("[data-category]").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c === chip)));
+    }
+    render();
+  });
+
   fetch("../data/latest.json")
     .then((r) => r.json())
     .then((data) => {
+      products = data.products;
+      const updated = new Date(data.generated_at);
       document.getElementById("meta").textContent =
-        `${data.products.length} products · updated ${data.generated_at} · counts ${JSON.stringify(data.counts)}`;
-      const grid = document.getElementById("grid");
-      for (const p of data.products) {
-        const inStock = p.variants.some((v) => v.statusCode === "IN_STOCK");
-        const price = p.variants.find((v) => v.price != null)?.promo ?? p.variants.find((v) => v.price != null)?.price;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          ${p.photo ? `<img loading="lazy" src="${p.photo}" alt="">` : ""}
-          <div class="name">${p.name ?? p.productId}</div>
-          <div class="price">${fmt(price)}</div>
-          <div class="stock ${inStock ? "in" : ""}">${inStock ? "In stock" : "Out of stock"}</div>`;
-        grid.appendChild(card);
-      }
+        `${data.products.length} products · updated ${updated.toLocaleString("en-SG")} SGT`;
+      document.getElementById("filters").hidden = false;
+      document.getElementById("status").textContent = "";
+      render();
     })
-    .catch((e) => { document.getElementById("meta").textContent = "failed to load data: " + e; });
+    .catch((e) => {
+      document.getElementById("status").textContent = "failed to load data: " + e;
+    });
 </script>
 </body>
 </html>

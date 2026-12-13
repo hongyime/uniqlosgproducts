@@ -4,3 +4,6 @@ __pycache__/
 data/snapshots/
 data/checkpoint-*.smoke.jsonl
 *.tmp
+.vercel
+.env*
+.omo/

@@ -56,3 +56,17 @@
   `Retry-After` as floor. First baseline dispatch (49074276966, old headers)
   cancelled before redispatch; its checkpoint design made cancel lossless.
 - Next: viewer UniQlo-theory redesign + Vercel deploy, then redispatch baseline.
+
+## 2026-12-13 - Vercel deployed + viewer phase 1
+- Vercel project `uniqlosgproducts` created (prj_ct3jmiR67gmLSuZroDSziCJNcBy6,
+  theprawnvercel), Git-connected to hongyime/uniqlosgproducts (pushes auto-deploy),
+  production branch main, root = repo root + `vercel.json` rewrite `/` -> `/web/index.html`.
+- Domain `uniqlosgproducts.hong-yi.me` attached + verified against existing CNAME;
+  cert issued (expires 2027-03-13). Both `https://uniqlosgproducts.vercel.app` and
+  `https://uniqlosgproducts.hong-yi.me` HTTP 200 (smoke data until baseline lands).
+- Viewer phase 1 (UniQlo design-theory principles, original code, no brand assets):
+  white canvas, rationed red signal only for sale prices, price-forward tabular
+  type, hard corners, 2/3/4-up grid, category chips + in-stock filter, sticky
+  white header, reduced-motion support. Phase 2 (DESIGN.md, search/detail/history)
+  is ticket T8 in the maturity plan.
+- Next: redispatch FULL baseline in Actions; write specced ticket plan for owner review.

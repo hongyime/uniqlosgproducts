@@ -40,7 +40,7 @@ so price changes and sell-outs are visible over time.
 
 - T1: Scraper (listing + l2s + stores, packshot rule, `--max-products` smoke mode) — `scripts/scrape_uniqlo.py` (done; proof: 20 products, 20/20 packshots, 30 stores)
 - T2: Daily cron + tracked data output — `.github/workflows/daily_scrape.yml` (done)
-- T3: Static web viewer — `web/index.html` (done; deployment pending)
+- T3: Static web viewer — `web/index.html` (done; deployed 2026-12-13 to Vercel project `uniqlosgproducts` — `uniqlosgproducts.vercel.app` + `uniqlosgproducts.hong-yi.me` both live; phase-2 design/features specced in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`)
 - T4: Isolate per-store pickup stock endpoint (browser capture of PDP store picker; `storeId` is rejected on `l2s`) — probe notes in research doc §7 (open)
 - T5: ML face/person backstop over kept packshots (open)
 
