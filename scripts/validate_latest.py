@@ -49,9 +49,13 @@ def validate(payload: dict) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "data" / "latest.json")
+    parser.add_argument("--min-products", type=int, default=0,
+                        help="fail if fewer products than this (catastrophic-shrink guard for full runs)")
     args = parser.parse_args()
     payload = json.loads(args.path.read_text(encoding="utf-8"))
     errors = validate(payload)
+    if len(payload.get("products") or []) < args.min_products:
+        errors.append(f"products={len(payload.get('products') or [])} < --min-products {args.min_products}")
     products = payload.get("products") or []
     with_photo = sum(1 for p in products if p.get("photo"))
     print(

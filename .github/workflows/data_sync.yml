@@ -1,0 +1,93 @@
+name: Daily Data Sync
+
+# PR-based daily data pipeline (adapted from hongyime/smucourses data_sync.yml):
+# scrape on the default branch, validate, push a dated data-sync branch, open a
+# PR, and let checked-bot-merge merge it only when Build+Vercel pass on the
+# exact head. GITHUB_TOKEN-authored PRs do not trigger checks, so GH_PAT is
+# used when configured (owner-managed secret; see plan ticket T2/O2).
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: "Smoke dry-run (5 products/category, branch data-sync/smoke-<date>, never auto-merges)"
+        type: boolean
+        default: false
+
+# Shares the group with the legacy daily-scrape workflow so scheduled runs
+# never overlap during the cutover window. GitHub-hosted runners only.
+concurrency:
+  group: daily-scrape
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+      - name: Restore same-day checkpoint if a previous attempt preserved one
+        run: |
+          git fetch origin "data-sync/$(date +%Y-%m-%d)" 2>/dev/null || true
+          git checkout "origin/data-sync/$(date +%Y-%m-%d)" -- "data/checkpoint-$(date +%Y-%m-%d).jsonl" 2>/dev/null || true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Test pipeline helpers
+        run: python -m unittest discover -s scripts/tests
+      - name: Run scraper
+        run: |
+          if [ "${{ inputs.smoke }}" = "true" ]; then
+            python scripts/scrape_uniqlo.py --max-products 5
+          else
+            python scripts/scrape_uniqlo.py
+          fi
+      - name: Validate snapshot contract
+        run: |
+          if [ "${{ inputs.smoke }}" = "true" ]; then
+            python scripts/validate_latest.py data/latest.json
+          else
+            python scripts/validate_latest.py --min-products 1000 data/latest.json
+          fi
+      - name: Commit to data-sync branch and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+          SMOKE: ${{ inputs.smoke }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/latest.json data/stores.json data/history.jsonl data/checkpoint-*.jsonl 2>/dev/null || git add -A data/
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "data: daily uniqlo sg snapshot $(date +%Y-%m-%d)"
+          if [ "$SMOKE" = "true" ]; then
+            BRANCH="data-sync/smoke-$(date +%Y-%m-%d)"
+            TITLE="Auto-sync course data (smoke dry-run) $(date +%Y-%m-%d)"
+          else
+            BRANCH="data-sync/$(date +%Y-%m-%d)"
+            TITLE="Auto-sync UniQlo SG catalogue $(date +%Y-%m-%d)"
+          fi
+          git push --force origin HEAD:refs/heads/$BRANCH
+          gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]' \
+            || gh pr create --base main --head "$BRANCH" --title "$TITLE" \
+                 --body "Automated daily catalogue sync. Merges via checked-bot-merge when Build and Vercel checks pass on the exact head. Smoke dry-runs are refused by the minimum-size guard in the merge script."
+      - name: Preserve checkpoint on failure for same-day resume
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/checkpoint-*.jsonl 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no checkpoint to preserve"
+            exit 0
+          fi
+          git commit -m "data: checkpoint progress $(date +%Y-%m-%d)"
+          git push origin HEAD:refs/heads/data-sync/$(date +%Y-%m-%d)

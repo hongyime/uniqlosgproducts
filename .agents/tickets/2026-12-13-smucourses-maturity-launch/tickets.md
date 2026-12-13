@@ -1,6 +1,6 @@
 # Tickets: smucourses-maturity launch (baseline + deploy + hardening)
 
-Source: `SPEC.md` + `docs/research/04-uniqlo-sg-product-tracker.md` + smucourses inventory (`/home/bryan/Projects/smucourses`, `docs/scraper-pattern.md` there) · Created: 2026-12-13 · Status: **FOR OWNER REVIEW**
+Source: `SPEC.md` + `docs/research/04-uniqlo-sg-product-tracker.md` + smucourses inventory (`/home/bryan/Projects/smucourses`, `docs/scraper-pattern.md` there) · Created: 2026-12-13 · Status: **APPROVED by owner 2026-12-13, executing** · Owner directive: **T8 deferred to last and excluded from this completion pass** (all other tickets full-send)
 
 ## Locked decisions (owner, 2026-12-13)
 

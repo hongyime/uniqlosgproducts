@@ -83,3 +83,17 @@
   (O2 = owner-created GH_PAT secret for PR-triggered checks; never shared in chat).
 - Open (owner actions): O1 approve plan, O2 GH_PAT secret (T2+), O3 T4 browser slot,
   O4 confirm Vercel check context name (T5).
+
+## 2026-12-13 - plan approved, full-send execution started
+- Owner approved plan fully; T8 (per-store capture) deferred last/excluded.
+- ⚠️ Owner-pasted classic PAT was invalid (`Bad credentials`) — stored value
+  removed from Actions secrets; `GH_PAT` must be replaced by owner via GitHub
+  UI with a valid fine-grained PAT (Contents+PRs write, this repo only).
+  Until then PR creation falls back to GITHUB_TOKEN (PRs created but their
+  Actions checks may not trigger — dry-run will confirm).
+- T2–T4 built: `data_sync.yml` (smoke input, checkpoint restore/preserve),
+  `checked-bot-merge.py` (smu port + MIN_PRODUCTS=500 refusal guard),
+  `auto-merge-data-sync.yml`, CI job renamed `Build`. 27 unit tests pass.
+- Lanes running: T6 history, T9 webapp phase 2, T10/T11 ops+heartbeat, T7 ML eval.
+- Next: smoke dry-run dispatch -> observe PR check names -> dry-decision ->
+  retire direct-push daily_scrape -> enable branch protection (Build+Vercel).
