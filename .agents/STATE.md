@@ -97,3 +97,20 @@
 - Lanes running: T6 history, T9 webapp phase 2, T10/T11 ops+heartbeat, T7 ML eval.
 - Next: smoke dry-run dispatch -> observe PR check names -> dry-decision ->
   retire direct-push daily_scrape -> enable branch protection (Build+Vercel).
+
+## 2026-12-13 - lane integration + baseline failure diagnosis
+- Baseline run 49074595383 and smoke 49075409359 both FAILED on workflow git
+  mechanics, not scraping: full pass completed (~59 min) and validate passed,
+  then `git add … data/checkpoint-*.jsonl` died `pathspec did not match`
+  (checkpoint deleted on success). Smoke branch pushed OK but PR creation
+  refused: repo Actions-PR setting off AND org disables workflow write
+  permissions (409) — GITHUB_TOKEN can never create PRs here; GH_PAT mandatory.
+- Fixes: `git add -A data/` in daily_scrape + data_sync; data_sync schedule
+  disabled until valid GH_PAT (legacy daily_scrape remains scheduled path);
+  orphan smoke branch deleted. Branch protection NOT enabled (blocked on O2).
+- Lanes integrated (52 tests green): T6 history.py+hook, T9 DESIGN.md+viewer
+  phase 2 (JS syntax checked), T10 probe (bare urllib blackholed req #1;
+  curl_cffi load-bearing) + README runbook + dependabot pip, T11 heartbeat
+  port + vercel.json exception, T7 face_backstop (eval run by lead).
+- Next: redispatch full baseline via fixed daily_scrape; T1 reconcile on
+  completion; owner sets valid GH_PAT -> restore data_sync cron + T5 cutover.

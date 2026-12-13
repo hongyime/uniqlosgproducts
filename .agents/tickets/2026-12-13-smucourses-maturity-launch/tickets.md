@@ -76,6 +76,12 @@ Source: `SPEC.md` + `docs/research/04-uniqlo-sg-product-tracker.md` + smucourses
 - Do: First evaluate (record in JOURNAL): git-history-only vs append-only delta log vs dated snapshots in R2. Default: append-only `data/history.jsonl` recording per-run changes only (productId + l2Id, date, price/promo/statusCode from→to), same-date replace semantics for idempotent reruns. Backfill by replaying `latest.json` git history from baseline onward (idempotent script). Size guard: if churn projection exceeds ~5 MB/yr, stop and re-evaluate before committing history.
 - Acceptance: Backfill runs twice → identical file; spot-check one known price change against `git log -p` evidence; tests green; viewer chart (T8) can consume it.
 
+#### T6 evaluation (2026-12-13)
+
+- **Option chosen: append-only delta `data/history.jsonl`** (over git-history-only and full dated snapshots in R2). Git history already keeps a full `latest.json` per commit but is not queryable by the viewer and couples history to commit hygiene; dated snapshots duplicate ~7 MB/day. A delta log stores only what changed — `(date, productId, priceGroup, l2Id, field, from, to)` for `price`/`promo`/`statusCode`, plus `product_added`/`product_removed` — is append-only, and is directly consumable by the T8 chart.
+- **Size estimate:** ~2,000 products × ~5 variants ≈ 10k variants/day; ~130 B/entry. ~100 changed entries/day ≈ 13 KB/day ≈ **4.7 MB/yr** (just under the 5 MB guard); ~400/day ≈ 19 MB/yr (over guard → stop and re-evaluate before committing). First-day baseline (all products added) ≈ 200 KB one-off. Measure real churn once the baseline lands; if a month projects >5 MB/yr, re-evaluate per the ticket.
+- **Implementation note:** `scripts/history.py` is stdlib-only (no `curl_cffi` import); the scraper hook is one `record_history()` call after the full write, skipped for `--max-products` smoke runs, and treats a missing/corrupt previous `latest.json` as a fresh baseline. Same-date re-append replaces that date's entries, so reruns are byte-identical. No backfill from git history yet (baseline not landed): `history.backfill()` exists but is unrun.
+
 ### T7: ML backstop evaluation (SPEC T5)
 - Depends on: T1
 - Files: `scripts/face_backstop.py` (new, offline/manual), `docs/research/` addendum

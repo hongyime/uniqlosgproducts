@@ -6,8 +6,13 @@ name: Daily Data Sync
 # exact head. GITHUB_TOKEN-authored PRs do not trigger checks, so GH_PAT is
 # used when configured (owner-managed secret; see plan ticket T2/O2).
 on:
-  schedule:
-    - cron: "17 3 * * *"
+  # Schedule intentionally disabled until a valid GH_PAT secret is set (owner
+  # action O2 in the plan): without it, PRs created by GITHUB_TOKEN do not
+  # trigger CI checks and can never pass the checked-merge gate. The legacy
+  # daily-scrape direct-push workflow remains the scheduled freshness path
+  # until cutover. Restore the cron below when GH_PAT is valid:
+  #   schedule:
+  #     - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       smoke:
@@ -62,7 +67,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/latest.json data/stores.json data/history.jsonl data/checkpoint-*.jsonl 2>/dev/null || git add -A data/
+          git add -A data/
           if git diff --cached --quiet; then
             echo "no changes"
             exit 0
@@ -84,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A data/checkpoint-*.jsonl 2>/dev/null || true
+          git add -A data/
           if git diff --cached --quiet; then
             echo "no checkpoint to preserve"
             exit 0
