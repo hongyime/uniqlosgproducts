@@ -4,12 +4,25 @@
 Writes data/latest.json (tracked), data/stores.json (tracked) and a dated
 data/snapshots/<date>.json (gitignored). Photo rule: keep the first images.main
 entry WITHOUT a model[] array (packshot); on-model shots carry model[] and are dropped.
-See docs/research/04 in theprawnresearch for the full probe notes.
+See docs/research/04 in this repo for the full probe notes.
+
+Idempotency/resume: a full (non-smoke) run appends each finished product to
+data/checkpoint-<date>.jsonl and resumes from it after a failure, so a crashed
+or refused run never loses completed work and never duplicates a product.
+latest.json/stores.json/snapshot are written atomically (tmp + os.replace) and
+products are sorted before writing, so re-running over unchanged API data
+yields identical output except generated_at. A successful full run deletes
+its checkpoint; smoke runs (--max-products) never read or write checkpoints
+used by full runs.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import random
+import time
+from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
 
@@ -28,15 +41,37 @@ HEADERS = {
 }
 CATEGORIES = {"women": 5855, "men": 5856, "kids": 5857, "baby": 5858}
 PAGE_SIZE = 100
+MAX_ATTEMPTS = 4
+BACKOFF_BASE_SECONDS = 2.0
+REQUEST_DELAY_SECONDS = 0.15
 
 
 def get_result(session: requests.Session, url: str) -> dict:
-    resp = session.get(url, headers=HEADERS, timeout=30)
-    resp.raise_for_status()
-    payload = resp.json()
-    if payload.get("status") != "ok":
-        raise RuntimeError(f"API refusal for {url}: {json.dumps(payload.get('error'))[:300]}")
-    return payload["result"]
+    """GET one API result, retrying transient refusals with backoff + jitter.
+
+    Akamai refusals surface as HTTP errors or HTTP 200 with status != "ok";
+    both are retried a bounded number of times with exponential backoff and
+    jitter, then raised loudly. Every call in the run is serial; a small
+    polite delay after each success keeps the daily volume courtesy-level.
+    """
+    last_exc: Exception | None = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            resp = session.get(url, headers=HEADERS, timeout=30)
+            resp.raise_for_status()
+            payload = resp.json()
+        except Exception as exc:  # transient transport/HTTP refusal: retry below
+            last_exc = exc
+        else:
+            if payload.get("status") == "ok":
+                time.sleep(REQUEST_DELAY_SECONDS + random.uniform(0, REQUEST_DELAY_SECONDS))
+                return payload["result"]
+            last_exc = RuntimeError(
+                f"API refusal for {url}: {json.dumps(payload.get('error'))[:300]}"
+            )
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(BACKOFF_BASE_SECONDS ** attempt + random.uniform(0, 1))
+    raise RuntimeError(f"API failed after {MAX_ATTEMPTS} attempts: {url}") from last_exc
 
 
 def packshot(item: dict) -> str | None:
@@ -55,9 +90,34 @@ def packshot(item: dict) -> str | None:
     return None
 
 
-def fetch_listing(session: requests.Session, path_id: int, max_products: int | None) -> list[dict]:
+def product_key(item: dict) -> tuple[str, str]:
+    return (str(item.get("productId")), str(item.get("priceGroup")))
+
+
+def dedupe_listing(items: list[dict]) -> list[dict]:
+    """Drop repeated (productId, priceGroup) listings (pagination shifts can repeat rows)."""
+    seen: set[tuple[str, str]] = set()
+    out: list[dict] = []
+    for item in items:
+        key = product_key(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(item)
+    return out
+
+
+def fetch_listing(
+    session: requests.Session, path_id: int, max_products: int | None
+) -> tuple[list[dict], int]:
+    """Paginate one category path until offset covers the API-reported total.
+
+    The total is re-read on every page, so a catalogue that grows or shrinks
+    mid-run still terminates at the freshest total. Returns (items, total).
+    """
     items: list[dict] = []
     offset = 0
+    total = 0
     while True:
         result = get_result(
             session,
@@ -70,7 +130,7 @@ def fetch_listing(session: requests.Session, path_id: int, max_products: int | N
         items.extend(batch)
         offset += len(result.get("items") or [])
         if not batch or offset >= total or (max_products and len(items) >= max_products):
-            return items
+            return items, total
 
 
 def fetch_variants(session: requests.Session, product_id: str, price_group: str) -> list[dict]:
@@ -101,36 +161,84 @@ def fetch_variants(session: requests.Session, product_id: str, price_group: str)
     return variants
 
 
+def checkpoint_path(data_dir: Path, *, smoke: bool) -> Path:
+    suffix = ".smoke" if smoke else ""
+    return data_dir / f"checkpoint-{date.today().isoformat()}{suffix}.jsonl"
+
+
+def load_checkpoint(path: Path) -> dict[tuple[str, str], dict]:
+    """Load finished products from a previous interrupted run.
+
+    A trailing partial line (crash mid-append) is skipped, never fatal.
+    """
+    done: dict[tuple[str, str], dict] = {}
+    if not path.exists():
+        return done
+    for line in path.read_text(encoding="utf-8").splitlines():
+        try:
+            record = json.loads(line)
+            done[product_key(record)] = record
+        except (json.JSONDecodeError, KeyError, TypeError):
+            continue
+    return done
+
+
+def append_checkpoint(path: Path, product: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps(product, ensure_ascii=False) + "\n")
+        fh.flush()
+
+
+def atomic_write_json(path: Path, payload: object, *, indent: int | None = None) -> None:
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=indent), encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-products", type=int, default=None, help="per-category smoke limit")
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     args = parser.parse_args()
 
-    session = requests.Session(impersonate="chrome")
-    products: list[dict] = []
-    seen: set[tuple[str, str]] = set()
-    counts: dict[str, int] = {}
-    for category, path_id in CATEGORIES.items():
-        items = fetch_listing(session, path_id, args.max_products)
-        counts[category] = len(items)
-        for item in items:
-            key = (str(item.get("productId")), str(item.get("priceGroup")))
-            if key in seen:
-                continue
-            seen.add(key)
-            products.append(
-                {
-                    "productId": key[0],
-                    "priceGroup": key[1],
-                    "name": item.get("name"),
-                    "category": category,
-                    "photo": packshot(item),
-                    "storeStockOnly": item.get("storeStockOnly"),
-                    "variants": fetch_variants(session, key[0], key[1]),
-                }
-            )
+    smoke = args.max_products is not None
+    ckpt = checkpoint_path(args.data_dir, smoke=smoke)
+    done: dict[tuple[str, str], dict] = {} if smoke else load_checkpoint(ckpt)
+    if done:
+        print(f"resuming: {len(done)} products already checkpointed")
 
+    session = requests.Session(impersonate="chrome")
+    kept: dict[tuple[str, str], dict] = {}
+    totals: dict[str, int] = {}
+    category_order = {name: i for i, name in enumerate(CATEGORIES)}
+    for category, path_id in CATEGORIES.items():
+        items, total = fetch_listing(session, path_id, args.max_products)
+        totals[category] = total
+        for item in dedupe_listing(items):
+            key = product_key(item)
+            if key in kept:
+                continue
+            if key in done:
+                kept[key] = done[key]
+                continue
+            product = {
+                "productId": key[0],
+                "priceGroup": key[1],
+                "name": item.get("name"),
+                "category": category,
+                "photo": packshot(item),
+                "storeStockOnly": item.get("storeStockOnly"),
+                "variants": fetch_variants(session, key[0], key[1]),
+            }
+            kept[key] = product
+            append_checkpoint(ckpt, product)
+
+    products = sorted(
+        kept.values(),
+        key=lambda p: (category_order.get(str(p.get("category")), 99), str(p["productId"]), str(p["priceGroup"])),
+    )
+    counts = dict(Counter(str(p["category"]) for p in products))
     stores = get_result(session, f"{STORES_URL}?limit=30&offset=0").get("stores") or []
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -139,15 +247,15 @@ def main() -> None:
         "products": products,
     }
     args.data_dir.mkdir(parents=True, exist_ok=True)
-    (args.data_dir / "latest.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
-    (args.data_dir / "stores.json").write_text(json.dumps(stores, ensure_ascii=False, indent=1), encoding="utf-8")
+    atomic_write_json(args.data_dir / "latest.json", payload, indent=1)
+    atomic_write_json(args.data_dir / "stores.json", stores, indent=1)
     snapshots = args.data_dir / "snapshots"
     snapshots.mkdir(exist_ok=True)
-    (snapshots / f"{date.today().isoformat()}.json").write_text(
-        json.dumps(payload, ensure_ascii=False), encoding="utf-8"
-    )
+    atomic_write_json(snapshots / f"{date.today().isoformat()}.json", payload)
+    if not smoke:
+        ckpt.unlink(missing_ok=True)
     with_photo = sum(1 for p in products if p["photo"])
-    print(f"products={len(products)} counts={counts} stores={len(stores)} packshot={with_photo}/{len(products)}")
+    print(f"products={len(products)} counts={counts} listing_totals={totals} stores={len(stores)} packshot={with_photo}/{len(products)}")
 
 
 if __name__ == "__main__":

@@ -22,3 +22,27 @@
 - Added SPEC.md (product spec) and docs/research/04-uniqlo-sg-product-tracker.md
   (full probe notes) in-repo for takeover agents.
 - Enable hooks per clone: `git config core.hooksPath githooks`.
+
+## 2026-12-13 - scraper hardening + tests (baseline prep)
+- `scripts/scrape_uniqlo.py`: checkpoint/resume (`data/checkpoint-<date>.jsonl`,
+  same-date only, corrupt-tail tolerant), atomic writes, sorted deterministic
+  output (idempotent reruns proven byte-identical except `generated_at`),
+  retry with backoff+jitter on HTTP/`status:nok` refusals, listing totals
+  re-read per page + printed for reconciliation (`listing_totals` vs kept counts).
+- `scripts/validate_latest.py`: data-contract gate (counts reconcile, no dup
+  keys, packshot coverage >=0.90, empty-variant rate <=0.05). Wired into
+  daily_scrape (pre-commit) + CI. Checkpoint-only commit on failure via
+  `if: failure()` step; invalid `latest.json` never commits.
+- `scripts/tests/test_scrape_uniqlo.py`: 12 stdlib tests (packshot, dedupe,
+  pagination, retry, checkpoint, atomic write) — all pass locally; CI runs
+  them + validate on committed data. Workflows bumped checkout/setup-python
+  v7 (supersedes dependabot PRs #4/#6 content), job timeout 180m, concurrency
+  guard, GitHub-hosted runners ONLY (no self-hosted — owner decision).
+- Decisions locked with owner 2026-12-13: daily cadence stays; smucourses-level
+  maturity = PR data-sync pipeline + branch protection + checked merge +
+  tests (specced plan for owner review next); NO credentials shared for T4 —
+  interactive browser session / self-captured HAR only (SPEC V5).
+- Next: dispatch first FULL baseline in Actions (committed latest.json is
+  still the 20-product smoke file); Vercel project `uniqlosgproducts` +
+  domains `uniqlosgproducts.vercel.app` / `uniqlosgproducts.hong-yi.me`
+  (DNS CNAME already points at Vercel; cert issues once project claims it).

@@ -8,24 +8,51 @@ on:
 permissions:
   contents: write
 
+# One scheduled run at a time: overlapping full passes would race the bot
+# commit. GitHub-hosted runners only (no self-hosted).
+concurrency:
+  group: daily-scrape
+  cancel-in-progress: false
+
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python scripts/scrape_uniqlo.py
+      - run: python -m unittest discover -s scripts/tests
+      - name: Scrape catalogue
+        id: scrape
+        run: python scripts/scrape_uniqlo.py
+      - name: Validate snapshot contract
+        run: python scripts/validate_latest.py data/latest.json
       - name: Commit snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json data/stores.json
+          git add -A data/latest.json data/stores.json data/checkpoint-*.jsonl
           if git diff --cached --quiet; then
             echo "no changes"
           else
             git commit -m "data: daily uniqlo sg snapshot"
+            git push
+          fi
+      # On scrape/validate failure, persist only the checkpoint so the next
+      # run resumes instead of re-fetching completed products. Never commits
+      # an invalid latest.json.
+      - name: Commit checkpoint on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/checkpoint-*.jsonl
+          if git diff --cached --quiet; then
+            echo "no checkpoint to save"
+          else
+            git commit -m "data: checkpoint progress from failed run"
             git push
           fi

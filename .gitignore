@@ -2,3 +2,5 @@ __pycache__/
 *.py[cod]
 .venv/
 data/snapshots/
+data/checkpoint-*.smoke.jsonl
+*.tmp

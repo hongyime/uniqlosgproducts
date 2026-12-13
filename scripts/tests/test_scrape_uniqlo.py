@@ -1,0 +1,142 @@
+"""Unit tests for scrape_uniqlo helpers: packshot rule, dedupe, pagination,
+retry behaviour, and checkpoint resume. Stdlib unittest only (mirrors
+smucourses pipeline tests); run: python -m unittest discover -s scripts/tests
+"""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import scrape_uniqlo as sq
+
+
+class FakeResponse:
+    def __init__(self, payload, error=None):
+        self._payload = payload
+        self._error = error
+
+    def raise_for_status(self):
+        if self._error:
+            raise self._error
+
+    def json(self):
+        return self._payload
+
+
+class PagedSession:
+    """Fake session serving listing pages keyed by the offset query param."""
+
+    def __init__(self, pages):
+        self.pages = pages  # offset -> FakeResponse
+
+    def get(self, url, headers=None, timeout=None):
+        offset = int(url.split("offset=")[1].split("&")[0])
+        return self.pages[offset]
+
+
+def listing_page(items, total):
+    return FakeResponse({"status": "ok", "result": {"items": items, "pagination": {"total": total}}})
+
+
+class PackshotTests(unittest.TestCase):
+    def test_prefers_main_entry_without_model(self):
+        item = {"images": {"main": {"09": {"image": "model.jpg", "model": [{}]},
+                                     "10": {"image": "pack.jpg"}},
+                           "sub": [{"image": "sub.jpg"}]}}
+        self.assertEqual(sq.packshot(item), "pack.jpg")
+
+    def test_falls_back_to_sub_without_model(self):
+        item = {"images": {"main": {"09": {"image": "model.jpg", "model": [{}]}},
+                           "sub": [{"image": "sub-model.jpg", "model": [{}]},
+                                   {"image": "sub-pack.jpg"}]}}
+        self.assertEqual(sq.packshot(item), "sub-pack.jpg")
+
+    def test_none_when_every_entry_has_model(self):
+        item = {"images": {"main": {"09": {"image": "m.jpg", "model": [{}]}}, "sub": []}}
+        self.assertIsNone(sq.packshot(item))
+
+    def test_none_when_no_images(self):
+        self.assertIsNone(sq.packshot({}))
+
+
+class DedupeTests(unittest.TestCase):
+    def test_drops_repeat_product_and_price_group(self):
+        items = [
+            {"productId": "E1", "priceGroup": "00"},
+            {"productId": "E1", "priceGroup": "00"},
+            {"productId": "E1", "priceGroup": "01"},
+            {"productId": "E2", "priceGroup": "00"},
+        ]
+        self.assertEqual(len(sq.dedupe_listing(items)), 3)
+
+
+class PaginationTests(unittest.TestCase):
+    def test_walks_offsets_until_total_covered(self):
+        page1 = [{"productId": f"E{i}", "priceGroup": "00"} for i in range(100)]
+        page2 = [{"productId": "E100", "priceGroup": "00"}]
+        session = PagedSession({0: listing_page(page1, 101), 100: listing_page(page2, 101)})
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            items, total = sq.fetch_listing(session, 5855, None)
+        self.assertEqual((len(items), total), (101, 101))
+
+    def test_max_products_trims_and_stops(self):
+        page1 = [{"productId": f"E{i}", "priceGroup": "00"} for i in range(100)]
+        session = PagedSession({0: listing_page(page1, 500)})
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            items, total = sq.fetch_listing(session, 5855, 5)
+        self.assertEqual((len(items), total), (5, 500))
+
+
+class RetryTests(unittest.TestCase):
+    def test_retries_status_nok_then_succeeds(self):
+        calls = {"n": 0}
+
+        class Flaky:
+            def get(self, url, headers=None, timeout=None):
+                calls["n"] += 1
+                if calls["n"] < 3:
+                    return FakeResponse({"status": "nok", "error": {"code": "x"}})
+                return FakeResponse({"status": "ok", "result": {"v": 1}})
+
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            self.assertEqual(sq.get_result(Flaky(), "http://x"), {"v": 1})
+        self.assertEqual(calls["n"], 3)
+
+    def test_raises_loudly_after_attempts_exhausted(self):
+        class Dead:
+            def get(self, url, headers=None, timeout=None):
+                raise RuntimeError("403")
+
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            with self.assertRaises(RuntimeError):
+                sq.get_result(Dead(), "http://x")
+
+
+class CheckpointTests(unittest.TestCase):
+    def test_roundtrip_and_corrupt_tail_tolerated(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "checkpoint.jsonl"
+            sq.append_checkpoint(path, {"productId": "E1", "priceGroup": "00", "name": "a"})
+            sq.append_checkpoint(path, {"productId": "E2", "priceGroup": "01", "name": "b"})
+            with path.open("a", encoding="utf-8") as fh:  # simulate crash mid-append
+                fh.write('{"productId": "E3", "price')
+            done = sq.load_checkpoint(path)
+            self.assertEqual(sorted(done), [("E1", "00"), ("E2", "01")])
+
+    def test_missing_checkpoint_is_empty(self):
+        self.assertEqual(sq.load_checkpoint(Path("/nonexistent/ckpt.jsonl")), {})
+
+    def test_atomic_write_leaves_no_tmp(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "latest.json"
+            sq.atomic_write_json(path, {"a": 1}, indent=1)
+            self.assertEqual(json.loads(path.read_text()), {"a": 1})
+            self.assertFalse(Path(str(path) + ".tmp").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

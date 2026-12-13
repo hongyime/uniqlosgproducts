@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Validate data/latest.json against the catalogue data contract.
+
+Exit 1 (fail loudly, commit nothing) on contract breaks; exit 0 prints a
+one-line summary. This is the pre-commit gate for the daily scrape: the
+thresholds are catastrophic-failure floors, not quality targets — the
+baseline run tunes them (see PLAN.md tickets on data-contract maturity).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+
+CATEGORIES = {"women", "men", "kids", "baby"}
+MIN_PACKSHOT_COVERAGE = 0.90
+MAX_EMPTY_VARIANT_RATE = 0.05
+
+
+def validate(payload: dict) -> list[str]:
+    errors: list[str] = []
+    products = payload.get("products")
+    counts = payload.get("counts") or {}
+    if not isinstance(products, list) or not products:
+        return ["products missing or empty"]
+    if set(counts) != CATEGORIES:
+        errors.append(f"counts categories {sorted(counts)} != {sorted(CATEGORIES)}")
+    if sum(counts.values()) != len(products):
+        errors.append(f"sum(counts)={sum(counts.values())} != len(products)={len(products)}")
+    if Counter(str(p.get("category")) for p in products) != Counter(counts):
+        errors.append("per-category product counts do not match counts map")
+    keys = [(str(p.get("productId")), str(p.get("priceGroup"))) for p in products]
+    if len(set(keys)) != len(keys):
+        errors.append("duplicate (productId, priceGroup) keys present")
+    if any(not p.get("productId") or not p.get("name") for p in products):
+        errors.append("products with missing productId or name")
+    with_photo = sum(1 for p in products if p.get("photo"))
+    coverage = with_photo / len(products)
+    if coverage < MIN_PACKSHOT_COVERAGE:
+        errors.append(f"packshot coverage {coverage:.3f} < {MIN_PACKSHOT_COVERAGE}")
+    empty_variants = sum(1 for p in products if not p.get("variants"))
+    if empty_variants / len(products) > MAX_EMPTY_VARIANT_RATE:
+        errors.append(f"empty-variants rate {empty_variants}/{len(products)} above {MAX_EMPTY_VARIANT_RATE}")
+    return errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("path", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "data" / "latest.json")
+    args = parser.parse_args()
+    payload = json.loads(args.path.read_text(encoding="utf-8"))
+    errors = validate(payload)
+    products = payload.get("products") or []
+    with_photo = sum(1 for p in products if p.get("photo"))
+    print(
+        f"validate: products={len(products)} counts={payload.get('counts')} "
+        f"packshot={with_photo}/{len(products)} generated_at={payload.get('generated_at')}"
+    )
+    for error in errors:
+        print(f"validate: FAIL {error}", file=sys.stderr)
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

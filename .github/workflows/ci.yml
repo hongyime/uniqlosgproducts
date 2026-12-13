@@ -23,10 +23,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile scripts/scrape_uniqlo.py
+      - run: python -m py_compile scripts/scrape_uniqlo.py scripts/validate_latest.py
+      - run: python -m unittest discover -s scripts/tests
+      - run: python scripts/validate_latest.py data/latest.json
       - run: python scripts/scrape_uniqlo.py --help
