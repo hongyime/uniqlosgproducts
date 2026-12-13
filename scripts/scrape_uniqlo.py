@@ -28,6 +28,8 @@ from pathlib import Path
 
 from curl_cffi import requests
 
+import history
+
 API = "https://www.uniqlo.com/sg/api/commerce/v5/en/products"
 STORES_URL = "https://map.uniqlo.com/sg/api/storelocator/v1/en/stores"
 # Only the API client-id header is set manually. curl_cffi's impersonate
@@ -198,6 +200,31 @@ def atomic_write_json(path: Path, payload: object, *, indent: int | None = None)
     os.replace(tmp, path)
 
 
+def load_previous_latest(path: Path) -> dict | None:
+    """Read the pre-run latest.json for delta comparison; None if missing/corrupt."""
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, TypeError):
+        return None
+    return payload if isinstance(payload, dict) else None
+
+
+def record_history(data_dir: Path, previous: dict | None, current: dict, run_date: str) -> None:
+    """Append deltas vs the previous latest.json into history.jsonl (best-effort).
+
+    A missing/corrupt previous payload starts a fresh history (every current
+    product recorded as added). History is auxiliary: never fail a successful
+    scrape because of it.
+    """
+    if previous is None:
+        previous = {"products": []}
+    try:
+        deltas = history.compute_deltas(previous, current, run_date)
+        history.append_history(data_dir / "history.jsonl", deltas, run_date)
+    except Exception as exc:  # auxiliary store; a successful scrape must still stand
+        print(f"history: skipped ({exc})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-products", type=int, default=None, help="per-category smoke limit")
@@ -249,12 +276,14 @@ def main() -> None:
         "products": products,
     }
     args.data_dir.mkdir(parents=True, exist_ok=True)
+    previous = load_previous_latest(args.data_dir / "latest.json")
     atomic_write_json(args.data_dir / "latest.json", payload, indent=1)
     atomic_write_json(args.data_dir / "stores.json", stores, indent=1)
     snapshots = args.data_dir / "snapshots"
     snapshots.mkdir(exist_ok=True)
     atomic_write_json(snapshots / f"{date.today().isoformat()}.json", payload)
     if not smoke:
+        record_history(args.data_dir, previous, payload, date.today().isoformat())
         ckpt.unlink(missing_ok=True)
     with_photo = sum(1 for p in products if p["photo"])
     print(f"products={len(products)} counts={counts} listing_totals={totals} stores={len(stores)} packshot={with_photo}/{len(products)}")
