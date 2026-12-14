@@ -163,6 +163,17 @@
   regions probed tenant-absent; owner paste in dashboard SQL editor (or region)
   unblocks T20 first sync. Hotlink images confirmed kept per owner.
 
+## 2026-12-13 - Supabase LIVE (T20 done)
+- Owner supplied the real pooler: aws-1-ap-northeast-2 (aws-1 prefix, not aws-0).
+  Migration applied via session pooler; variants PK then fixed to
+  (category, product_id, price_group, l2_id) — price groups 00/01 share l2Ids
+  (77 collisions broke the first sync with HTTP 500).
+- First sync complete and verified via anon REST counts: products 2005,
+  variants 32849, stores 30, history_events 431 — exact match with latest.json.
+  Daily sync step no longer continue-on-error. Frontend unchanged (static JSON).
+- Next: colour/chip rescrape (run 49184264849) lands -> verify colorName +
+  2005/2005 photos -> detail screenshot. GH_PAT still blocks T5 protection.
+
 ## 2026-12-13 - rerun race lost push, rebase guard added
 - Corrected run 49116765480: scrape+validate PERFECT (2,005 products, counts ==
   listing_totals all categories, packshot 1996/2005) but push rejected

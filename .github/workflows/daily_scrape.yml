@@ -58,7 +58,6 @@ jobs:
             git pull --rebase origin main
             git push
       - name: Sync catalogue to Supabase (optional, if configured)
-        continue-on-error: true
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}

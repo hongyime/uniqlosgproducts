@@ -33,7 +33,7 @@ create table if not exists public.variants (
     price        numeric,
     promo        numeric,
     updated_at   timestamptz not null default now(),
-    primary key (category, l2_id),
+    primary key (category, product_id, price_group, l2_id),
     foreign key (category, product_id, price_group)
         references public.products (category, product_id, price_group)
         on delete cascade

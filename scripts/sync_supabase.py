@@ -163,7 +163,7 @@ def sync(rest: Rest, data_dir: Path, *, dry_run: bool = False) -> dict:
     if dry_run:
         return summary
     rest.upsert("products", products, "category,product_id,price_group")
-    rest.upsert("variants", variants, "category,l2_id")
+    rest.upsert("variants", variants, "category,product_id,price_group,l2_id")
     rest.upsert("stores", store_rs, "store_id")
     rest.upsert("history_events", history_rs,
                 "event_date,category,product_id,price_group,l2_id,field",
