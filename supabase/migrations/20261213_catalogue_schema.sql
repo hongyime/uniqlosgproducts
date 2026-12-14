@@ -15,6 +15,7 @@ create table if not exists public.products (
     store_stock_only  boolean,
     first_seen        date        not null,
     last_seen         date        not null,
+    snapshot_at       timestamptz,
     updated_at        timestamptz not null default now(),
     primary key (category, product_id, price_group)
 );
@@ -33,6 +34,7 @@ create table if not exists public.variants (
     price        numeric,
     promo        numeric,
     updated_at   timestamptz not null default now(),
+    snapshot_at  timestamptz,
     primary key (category, product_id, price_group, l2_id),
     foreign key (category, product_id, price_group)
         references public.products (category, product_id, price_group)
