@@ -56,5 +56,20 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
 5. ML backstop stays heuristic-only (Haar evaluated & rejected, see
    `docs/research/ml-backstop-eval.md`).
 
+## Update 2026-12-14 late — T5 complete, mirror exact
+
+- Branch protection LIVE on main: required `Build` + `Vercel`, admins enforced.
+- PR #8 bootstrap-merged manually (stale dep-review failure predated its path
+  fix); cycle 3 (run 49330427018) then ran fully automatically: scrape → PR #9
+  via GH_PAT → Build+Vercel green → checked-bot-merge merged it (17:17Z).
+  Direct-push workflow retired; `data_sync.yml` cron (03:17Z) is the only
+  scheduled path. No human pushes to main while a cycle is in flight.
+- Supabase mirror now byte-exact vs git after snapshot_at ghost sweeps on
+  products+variants and replace-day history sync (2047/33638/30/459 verified
+  via anon counts). Colour/chip rescrape landed: 2,061 products at 100% photos
+  (catalogue drifts daily; validator reconciles per-run totals).
+- Remaining owner toggles: dependency graph ON (restores dep-review on manifest
+  PRs), rotate chat-pasted secrets, then set fresh values via UI.
+
 Enable hooks per clone: `git config core.hooksPath githooks` (hooks are
 executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).

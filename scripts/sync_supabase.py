@@ -66,6 +66,7 @@ def load_json(path: Path) -> dict:
 
 
 def product_rows(payload: dict, existing_first_seen: dict, snapshot_date: str) -> list[dict]:
+    snapshot_at = str(payload.get("generated_at") or "")
     rows = []
     for p in payload["products"]:
         key = (str(p.get("category")), str(p.get("productId")), str(p.get("priceGroup")))
@@ -78,11 +79,13 @@ def product_rows(payload: dict, existing_first_seen: dict, snapshot_date: str) -
             "store_stock_only": p.get("storeStockOnly"),
             "first_seen": existing_first_seen.get(key, snapshot_date),
             "last_seen": snapshot_date,
+            "snapshot_at": snapshot_at or None,
         })
     return rows
 
 
 def variant_rows(payload: dict) -> list[dict]:
+    snapshot_at = str(payload.get("generated_at") or "") or None
     rows = []
     for p in payload["products"]:
         for v in p.get("variants") or []:
@@ -99,6 +102,7 @@ def variant_rows(payload: dict) -> list[dict]:
                 "back_in_stock": v.get("backInStock"),
                 "price": v.get("price"),
                 "promo": v.get("promo"),
+                "snapshot_at": snapshot_at,
             })
     return rows
 
@@ -165,10 +169,22 @@ def sync(rest: Rest, data_dir: Path, *, dry_run: bool = False) -> dict:
     rest.upsert("products", products, "category,product_id,price_group")
     rest.upsert("variants", variants, "category,product_id,price_group,l2_id")
     rest.upsert("stores", store_rs, "store_id")
+    # Mirror history.jsonl replace-day semantics: clear today, then insert.
+    rest.delete_where("history_events", f"event_date=eq.{snapshot_date}")
     rest.upsert("history_events", history_rs,
                 "event_date,category,product_id,price_group,l2_id,field",
                 ignore_duplicates=True)
-    rest.delete_where("products", f"last_seen=lt.{snapshot_date}")
+    # Sweep ghosts: rows not stamped by this snapshot (older snapshot_at, or
+    # never stamped by a pre-snapshot_at sync). Variants cascade with products,
+    # and the variants sweep also catches stale rows inside surviving products.
+    snapshot_at = str(payload.get("generated_at") or "")
+    if snapshot_at:
+        import urllib.parse
+        quoted = urllib.parse.quote(snapshot_at, safe="")
+        rest.delete_where("products", f"snapshot_at=lt.{quoted}")
+        rest.delete_where("variants", f"snapshot_at=lt.{quoted}")
+    rest.delete_where("products", "snapshot_at=is.null")
+    rest.delete_where("variants", "snapshot_at=is.null")
     return summary
 
 
