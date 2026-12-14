@@ -30,12 +30,13 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
 
 ## Next / blocked
 
-1. Colour/chip rescrape (run 49184264849) — verify colorName populated +
-   2005/2005 photos, detail screenshot. (In flight at archive time.)
-2. **Owner: valid `GH_PAT`** (fine-grained, Contents+PRs write, via GitHub UI
-   secret) → then T5 cutover: restore `data_sync.yml` cron, enable branch
-   protection (Build+Vercel), retire direct-push daily scrape. Org blocks
-   `GITHUB_TOKEN` PR creation, so this is mandatory.
+1. Colour/chip rescrape LANDED (run 49184264849): 2,061 products, photos
+   2061/2061 (chip fallback), colorName on 92.4% of variants (global
+   accumulation shipped after; next run completes coverage).
+2. **T5 cutover executing:** valid `GH_PAT` confirmed in Actions secrets
+   (2026-12-14). Restoring `data_sync.yml` cron + Supabase sync step there,
+   retiring direct-push `daily_scrape.yml`, then branch protection
+   (Build+Vercel) after the first checked-merge cycle proves out.
 3. Rotate pasted secrets (Supabase secret key + DB password; GH classic token
    already invalid). Update Actions secrets via UI after rotation.
 4. Specced future: T16 per-store full coverage + map, T17 accounts

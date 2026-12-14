@@ -291,6 +291,7 @@ def main() -> None:
     session = requests.Session(impersonate="chrome")
     kept: dict[tuple[str, str, str], dict] = {}
     store_cache: dict[str, list[dict]] = {}
+    global_color_names: dict[str, str] = {}
     totals: dict[str, int] = {}
     category_order = {name: i for i, name in enumerate(CATEGORIES)}
     for category, path_id in CATEGORIES.items():
@@ -304,11 +305,15 @@ def main() -> None:
             if key in done:
                 kept[key] = done[key]
                 continue
-            color_names = {
+            # Listing colors[] is a subset per product, but codes repeat
+            # catalogue-wide: accumulate globally so later products inherit
+            # names learned from earlier listings (measured subset gaps
+            # affected 233 products when keyed per-product, 2026-12-14).
+            global_color_names.update({
                 str(c.get("displayCode")): c.get("name")
                 for c in (item.get("colors") or [])
                 if isinstance(c, dict) and c.get("displayCode") and c.get("name")
-            }
+            })
             product = {
                 "productId": key[1],
                 "priceGroup": key[2],
@@ -316,7 +321,7 @@ def main() -> None:
                 "category": category,
                 "photo": packshot(item),
                 "storeStockOnly": item.get("storeStockOnly"),
-                "variants": fetch_variants(session, key[1], key[2], color_names),
+                "variants": fetch_variants(session, key[1], key[2], global_color_names),
             }
             if args.store_stock_sample and sampled_in_category < args.store_stock_sample:
                 sampled_in_category += 1
