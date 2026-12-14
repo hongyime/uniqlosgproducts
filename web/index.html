@@ -256,7 +256,8 @@
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="table-note">${p.variants.length} variant${p.variants.length === 1 ? "" : "s"}. Prices include GST.</p>`;
+      <p class="table-note">${p.variants.length} variant${p.variants.length === 1 ? "" : "s"}. Prices include GST.</p>
+      ${p.variants.some((v) => v.storeStock && v.storeStock.length) ? `<p class="table-note"><strong>In-store availability (sampled flagship stores):</strong><br>${p.variants.filter((v) => v.storeStock && v.storeStock.length).map((v) => `${colourLabel(v)} · ${sizeLabel(v)} — ${v.storeStock.map((s) => `${esc(s.storeName)}: ${esc(String(s.stockStatus).replace(/_/g, " ").toLowerCase())}`).join(", ")}`).join("<br>")}</p>` : ""}`;
     detail.showModal();
   }
 
@@ -309,8 +310,12 @@
     render();
   });
 
-  fetch("../data/latest.json")
-    .then((r) => r.json())
+  const DATA_URLS = ["../data/latest.json", "./data/latest.json", "/data/latest.json"];
+  function fetchData(urls) {
+    if (!urls.length) return Promise.reject(new Error("catalogue data not found"));
+    return fetch(urls[0]).then((r) => (r.ok ? r.json() : fetchData(urls.slice(1)))).catch(() => fetchData(urls.slice(1)));
+  }
+  fetchData(DATA_URLS)
     .then((data) => {
       products = data.products || [];
       byId = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));

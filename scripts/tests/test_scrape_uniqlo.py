@@ -98,6 +98,33 @@ class VariantColourTests(unittest.TestCase):
         self.assertEqual(variants[0]["colorName"], "ORANGE")
 
 
+class StoreStockTests(unittest.TestCase):
+    def test_merges_keywords_dedupes_and_sorts_by_store_name(self):
+        by_keyword = {
+            "ION Orchard": [{"storeId": "101518", "storeName": "ION Orchard", "stockStatus": "LOW_STOCK"}],
+            "Bugis+": [{"storeId": "106863", "storeName": "Bugis+", "stockStatus": "IN_STOCK"},
+                       {"storeId": "101518", "storeName": "ION Orchard", "stockStatus": "LOW_STOCK"}],
+        }
+
+        class KeywordSession:
+            def get(self, url, headers=None, timeout=None):
+                import urllib.parse as up
+                kw = up.unquote_plus(url.split("keyword=")[1].split("&")[0])
+                return FakeResponse({"status": "ok", "result": {"stores": by_keyword.get(kw, [])}})
+
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            got = sq.fetch_store_stock(KeywordSession(), "L1", "00", ("ION Orchard", "Bugis+"))
+        self.assertEqual([s["storeName"] for s in got], ["Bugis+", "ION Orchard"])
+        self.assertEqual(got[1]["stockStatus"], "LOW_STOCK")
+
+    def test_no_keywords_makes_no_calls(self):
+        class Exploding:
+            def get(self, url, headers=None, timeout=None):
+                raise AssertionError("must not be called")
+
+        self.assertEqual(sq.fetch_store_stock(Exploding(), "L1", "00", ()), [])
+
+
 class DedupeTests(unittest.TestCase):
     def test_drops_repeat_product_and_price_group(self):
         items = [

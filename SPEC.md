@@ -41,7 +41,7 @@ so price changes and sell-outs are visible over time.
 - T1: Scraper (listing + l2s + stores, packshot rule, `--max-products` smoke mode) — `scripts/scrape_uniqlo.py` (done; full baseline 2026-12-13: 2,005 products, counts == API listing totals per category, packshot 1996/2005, 32,849 variants, 30 stores)
 - T2: Daily cron + tracked data output — `.github/workflows/daily_scrape.yml` (done; baseline committed 2026-12-13 in run 49124341330; PR-pipeline cutover via `data_sync.yml` + branch protection pending owner-set valid `GH_PAT` secret — see `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`)
 - T3: Static web viewer — `web/index.html` (done; deployed 2026-12-13 to Vercel project `uniqlosgproducts` — `uniqlosgproducts.vercel.app` + `uniqlosgproducts.hong-yi.me` both live; phase-2 design/features specced in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md`)
-- T4: Isolate per-store pickup stock endpoint (browser capture of PDP store picker; `storeId` is rejected on `l2s`) — probe notes in research doc §7 (open)
+- T4: Per-store pickup stock endpoint — RESOLVED 2026-12-14: `GET /l2s/{l2Id}/stores?keyword={full store name}&unit=km&priceGroup={pg}` (browser capture on the `/store-inventory` page; replicated via curl_cffi; keyword must be a full store name or HTTP 400; `storeId` is storelocator locationId). Implemented behind `--store-stock-sample N` (flagship stores, default off); full-coverage design is plan ticket T16. Evidence in research doc §7.
 - T5: ML face/person backstop over kept packshots (open)
 
 ## Verification
