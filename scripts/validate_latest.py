@@ -21,7 +21,7 @@ MIN_PACKSHOT_COVERAGE = 0.98
 MAX_EMPTY_VARIANT_RATE = 0.05
 
 
-def validate(payload: dict) -> list[str]:
+def validate(payload: dict, *, check_totals: bool = True) -> list[str]:
     errors: list[str] = []
     products = payload.get("products")
     counts = payload.get("counts") or {}
@@ -34,7 +34,7 @@ def validate(payload: dict) -> list[str]:
     if Counter(str(p.get("category")) for p in products) != Counter(counts):
         errors.append("per-category product counts do not match counts map")
     listing_totals = payload.get("listing_totals")
-    if listing_totals and Counter(counts) != Counter(listing_totals):
+    if check_totals and listing_totals and Counter(counts) != Counter(listing_totals):
         errors.append(f"counts {dict(counts)} do not reconcile with listing_totals (catalogue loss?)" )
     keys = [(str(p.get("category")), str(p.get("productId")), str(p.get("priceGroup"))) for p in products]
     if len(set(keys)) != len(keys):
@@ -56,9 +56,11 @@ def main() -> int:
     parser.add_argument("path", type=Path, nargs="?", default=Path(__file__).resolve().parents[1] / "data" / "latest.json")
     parser.add_argument("--min-products", type=int, default=0,
                         help="fail if fewer products than this (catastrophic-shrink guard for full runs)")
+    parser.add_argument("--skip-totals", action="store_true",
+                        help="skip listing_totals reconciliation (smoke runs only; full runs must not skip)")
     args = parser.parse_args()
     payload = json.loads(args.path.read_text(encoding="utf-8"))
-    errors = validate(payload)
+    errors = validate(payload, check_totals=not args.skip_totals)
     if len(payload.get("products") or []) < args.min_products:
         errors.append(f"products={len(payload.get('products') or [])} < --min-products {args.min_products}")
     products = payload.get("products") or []

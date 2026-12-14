@@ -46,6 +46,11 @@ class ValidateTests(unittest.TestCase):
         p["listing_totals"] = {"women": 1, "men": 776, "kids": 1, "baby": 1}
         self.assertTrue(any("listing_totals" in e for e in vl.validate(p)))
 
+    def test_skip_totals_waives_reconciliation_for_smoke(self):
+        p = payload([product(c) for c in CATS])
+        p["listing_totals"] = {"women": 892, "men": 794, "kids": 220, "baby": 141}
+        self.assertEqual(vl.validate(p, check_totals=False), [])
+
     def test_packshot_coverage_floor_fails(self):
         products = [product(c) for c in CATS]
         products[0]["photo"] = None

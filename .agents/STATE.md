@@ -44,6 +44,8 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
    Contents API 1MB cap (now raw media type), dependency-review fails repo-wide
    (dependency graph disabled; paths-filtered to manifest PRs, owner toggle pending).
    Cycle 1 (run 49295587216): scrape+validate perfect (2,051 @100% photos) but
+   Cycle 2 created PR #8 via GH_PAT; gate gaps fixed (CI data paths, raw fetch,
+   dep-review paths, smoke totals waiver `--skip-totals` — full runs stay strict).
    branch push rejected — commit based on pre-cutover main would reintroduce
    the deleted workflow file (App token lacks workflows scope). Fix: bot
    rebases onto origin main before branch push (same guard as daily scrape).
