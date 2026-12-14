@@ -25,6 +25,7 @@ create table if not exists public.variants (
     product_id   text   not null,
     price_group  text   not null,
     color        text,
+    color_name   text,
     size         text,
     status_code  text,
     quantity     integer,

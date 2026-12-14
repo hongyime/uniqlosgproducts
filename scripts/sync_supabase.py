@@ -92,6 +92,7 @@ def variant_rows(payload: dict) -> list[dict]:
                 "product_id": str(p.get("productId")),
                 "price_group": str(p.get("priceGroup")),
                 "color": v.get("color"),
+                "color_name": v.get("colorName"),
                 "size": v.get("size"),
                 "status_code": v.get("statusCode"),
                 "quantity": v.get("quantity"),

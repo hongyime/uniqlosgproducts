@@ -149,6 +149,20 @@
   Supabase migration paste (sync backfill), rotate pasted GH/Supabase secrets.
 - T8 (per-store stock) deferred last per owner directive; everything else in plan done.
 
+## 2026-12-13 - round 2: display correctness + alerts/accounts spec
+- Diagnostics: colour names live in listing `colors[]` (22=ORANGE, 67=BLUE),
+  l2s has codes only; 9 photo-null listings are chip-only (human-free fallback
+  exists); live audit 0 broken hotlinks. Viewer detail lookup also keyed by
+  productId alone (wrong-department bug for shared listings) — fixed composite.
+- Shipped in code (pending next scrape for data): colorName merge in scraper,
+  chip fallback in packshot(), viewer caps names, `Orange (22)` labels, kids/
+  baby sizes in cm, `In stock (N online)` wording, photo placeholder tiles,
+  brand-red (#ED1D24) favicon. Redis env contract added (dormant, no values);
+  alerts/accounts specced as T17-T19, per-store map as T16 (needs T8).
+- Supabase migration still unapplied: direct host IPv6-only here, 18 pooler
+  regions probed tenant-absent; owner paste in dashboard SQL editor (or region)
+  unblocks T20 first sync. Hotlink images confirmed kept per owner.
+
 ## 2026-12-13 - rerun race lost push, rebase guard added
 - Corrected run 49116765480: scrape+validate PERFECT (2,005 products, counts ==
   listing_totals all categories, packshot 1996/2005) but push rejected

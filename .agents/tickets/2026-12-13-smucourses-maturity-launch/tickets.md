@@ -131,3 +131,42 @@ Source: `SPEC.md` + `docs/research/04-uniqlo-sg-product-tracker.md` + smucourses
 - **O2 ★ (for T2+)** Create a fine-grained GitHub PAT scoped to `hongyime/uniqlosgproducts` only (Contents: read/write, Pull requests: read/write; Issues: read/write if T11 wanted) and add it as Actions secret `GH_PAT` in repo settings — never paste tokens into chat or files. (Needed because `GITHUB_TOKEN`-authored PRs don't trigger checks.)
 - **O3 (for T8)** One ~30-min interactive browser slot, owner present; HAR scrubbed by owner before sharing. No credentials to agents at any point.
 - **O4 (for T5)** Confirm the Vercel check context name on the first PR (expected: `Vercel`) before enabling protection.
+
+## Addendum 2026-12-13 round 2 (owner directives)
+
+Owner decisions: **hotlinked CDN images stay** (no Supabase Storage mirroring now); **Redis joins the env** for the alerts/accounts phase; complete the Supabase migration + first sync; every product photo must render; colour *names* not codes; kids sizes shown as cm; stock column explained; per-store availability + map after T8; product names in CAPS; favicon in brand red.
+
+### T13: Variant display correctness — DONE in code 2026-12-13 (data populates next scrape)
+- Files: `scripts/scrape_uniqlo.py`, `web/index.html`, `scripts/tests/test_scrape_uniqlo.py`
+- Do: merge listing `colors[].name` (measured: 22=ORANGE, 67=BLUE) into variants as `colorName`; viewer shows `Orange (22)` with `Colour 22` fallback; kids/baby numeric sizes suffixed `cm` (110–160 = height cm); stock cell reads `In stock (N online)` / `Low stock` / `Out of stock` — the quantity is *online DC stock* (API caps ~11), not per-store (that is T8/T16); fix detail lookup keyed by productId only (shared women/men copies opened the wrong department) → composite `(category, productId, priceGroup)`.
+- Acceptance: unit tests for colour merge; detail screenshot post-rescrape shows `Orange (22)`, `160 cm`, online-stock wording.
+
+### T14: Photo completeness — DONE in code 2026-12-13 (data populates next scrape)
+- Files: `scripts/scrape_uniqlo.py` (`packshot()`), `web/index.html`
+- Do: fallback chain main(no `model[]`) → sub(no `model[]`) → chip swatch (garment-only crop; 9 measured listings are chip-only). Viewer renders a placeholder tile if still null. Live audit baseline: 1,692 imgs, 0 broken, 7–9 blank cards (the null-photo set).
+- Acceptance: next scrape photo coverage 2005/2005; former nulls (e.g. E475386-001) render chip photos.
+
+### T15: Brand polish — DONE 2026-12-13
+- Favicon: brand-red `#ED1D24` rounded square + white U (inline SVG). Product names uppercase via CSS `text-transform` (data untouched).
+
+### T16: Per-store stock + map — depends on T8
+- Files: scraper store-stock extension (flagged), `web/index.html` detail, `data/stores.json` (already 30 SG stores with lat/lng)
+- Do: once T8 isolates the endpoint, fetch per-store availability for an owner-approved store subset (volume = stores × variants; courtesy review first — likely top stores, weekly). Detail view gains per-store stock rows + map (OpenStreetMap/Leaflet tiles, no API key) pinned from `stores.json` coordinates. Online stock remains the default signal.
+- Acceptance: detail shows real per-store rows matching PDP capture; map pins within metres of store addresses.
+
+### T17: Accounts (Supabase Auth) — specced, not started
+- Do: email magic-link auth; SQL: `watchlist(user_id, category, product_id, price_group, l2_id nullable, target_price, created_at)` + `profiles`, RLS owner-only; Vercel route handlers for callback/session; publishable key in browser, secret key server-only. Requires T20 schema applied.
+- Acceptance: sign-in/out on both domains; anon key cannot read another user's watchlist (RLS verified by direct REST probes).
+
+### T18: Alerts — specced, depends T17+T19+T20
+- Do: daily sync diff (history deltas + Supabase mirror) matched against watchlist → `alert_events` rows (dedupe per watch+event in Redis); email delivery (provider TBD by owner) + in-app alert list. Price-drop and back-in-stock triggers first.
+- Acceptance: test watch on a product with a known next-day price/status change fires exactly one alert; rerun fires none.
+
+### T19: Redis env (Upstash) — env contract added 2026-12-13, values dormant
+- Files: `.env.example` (`UPSTASH_REDIS_REST_URL/TOKEN`), GitHub/Vercel secrets when owner provides them via UI
+- Do: server-side only; used for alert dedupe/rate-limiting and short-TTL caching once T17/T18 land. Every code path must fail open (feature off) when env is unset.
+- Acceptance: no dormant code breaks current static serving; presence-checked at boot.
+
+### T20: Supabase migration + first sync — IN PROGRESS (blocked on dashboard paste)
+- State: keys verified valid via REST; schema file ready; sync script dry-run proven (2005 products / 32,849 variants / 30 stores / 431 history). Direct PG host is IPv6-only from the lead network and no tested pooler region hosts the tenant (18 regions probed), so DDL needs the dashboard SQL editor (or the project region + a reachable connection path from owner).
+- Acceptance: anon REST counts match `latest.json`; remove `continue-on-error` from the daily sync step; next scheduled sync green unguarded.

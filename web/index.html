@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>UniQlo SG Products — catalogue tracker</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231a1a1a'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ED1D24'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E" />
 <meta name="description" content="Daily snapshot of the UniQlo Singapore catalogue: packshot photos, prices and per-variant stock. Unofficial tracker, refreshed daily." />
 <style>
   /* Design tokens: UniQlo-theory principles, original implementation.
@@ -53,7 +53,8 @@
   .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); transition: opacity var(--t-fast) var(--ease); }
   .card:hover img { opacity: .9; }
   .card .body { padding-top: 8px; }
-  .name { display: block; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+  .no-photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 3/4; background: var(--surface); color: var(--muted); font-size: 12px; }
+  .name { display: block; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
   .category { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 0; overflow-wrap: anywhere; }
   .price { display: block; font-size: 18px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
   .price .was { color: var(--faint); font-weight: 400; font-size: 14px; text-decoration: line-through; margin-right: 6px; }
@@ -69,7 +70,7 @@
   .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
   .close { flex: 0 0 auto; width: 44px; height: 44px; font: inherit; font-size: 22px; line-height: 1; color: var(--ink); background: var(--canvas); border: 1px solid var(--border); border-radius: 2px; cursor: pointer; }
   .detail-img { display: block; width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); margin: 16px 0; }
-  .detail-name { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+  .detail-name { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
   .detail-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 0; }
   .detail-price { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 10px 0 0; }
   .table-wrap { overflow-x: auto; margin-top: 20px; }
@@ -202,10 +203,10 @@
       const card = document.createElement("button");
       card.type = "button";
       card.className = "card";
-      card.dataset.id = p.productId;
+      card.dataset.id = `${p.category}:${p.productId}:${p.priceGroup}`;
       card.setAttribute("aria-label", `View details: ${name}, ${fmt(now)}`);
       card.innerHTML = `
-        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(name)}">` : ""}
+        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(name)}">` : `<span class="no-photo" aria-hidden="true">No image</span>`}
         <span class="body">
           <span class="name">${esc(name)}</span>
           <span class="category">${esc(p.category)}</span>
@@ -221,15 +222,23 @@
     lastTrigger = trigger;
     const { now, was } = priceOf(p);
     const name = p.name ?? p.productId;
+    const titleCase = (s) => String(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+    const colourLabel = (v) => v.colorName ? `${titleCase(v.colorName)} (${esc(v.color)})` : `Colour ${esc(v.color)}`;
+    const sizeLabel = (v) => (p.category === "kids" || p.category === "baby") && /^\d+$/.test(String(v.size)) ? `${esc(v.size)} cm` : esc(v.size);
+    const stockLabel = (v) => {
+      const qty = v.quantity != null ? ` (${esc(v.quantity)} online)` : "";
+      if (v.statusCode === "IN_STOCK") return `In stock${qty}`;
+      if (v.statusCode === "LOW_STOCK") return `Low stock${qty}`;
+      if (v.statusCode === "STOCK_OUT") return "Out of stock";
+      return String(v.statusCode ?? "Unavailable").replace(/_/g, " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
+    };
     const rows = p.variants.map((v) => {
       const inStock = v.statusCode === "IN_STOCK";
-      const status = inStock ? "In stock" : String(v.statusCode ?? "Unavailable").replace(/_/g, " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
-      const qty = v.quantity != null ? ` (${esc(v.quantity)})` : "";
       return `<tr>
-        <td>${esc(v.color)}</td>
-        <td>${esc(v.size)}</td>
+        <td>${colourLabel(v)}</td>
+        <td>${sizeLabel(v)}</td>
         <td class="num">${v.promo != null ? `<span class="was">${fmt(v.price)}</span><span class="sale">${fmt(v.promo)}</span>` : fmt(v.price)}</td>
-        <td class="${inStock ? "in" : ""}">${esc(status)}${qty}</td>
+        <td class="${inStock ? "in" : ""}">${stockLabel(v)}</td>
         <td class="sku">${esc(v.l2Id)}</td>
       </tr>`;
     }).join("");
@@ -240,7 +249,7 @@
       </div>
       <p class="detail-cat">${esc(p.category)}</p>
       <p class="detail-price">${priceHTML(now, was)}</p>
-      ${p.photo ? `<img class="detail-img" src="${esc(p.photo)}" alt="${esc(name)}">` : ""}
+      ${p.photo ? `<img class="detail-img" src="${esc(p.photo)}" alt="${esc(name)}">` : `<div class="detail-img no-photo" aria-hidden="true">No image</div>`}
       <div class="table-wrap">
         <table>
           <thead><tr><th>Colour</th><th>Size</th><th>Price</th><th>Stock</th><th>SKU (l2Id)</th></tr></thead>
@@ -304,7 +313,7 @@
     .then((r) => r.json())
     .then((data) => {
       products = data.products || [];
-      byId = new Map(products.map((p) => [p.productId, p]));
+      byId = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));
       const updated = new Date(data.generated_at);
       document.getElementById("meta").textContent =
         `${products.length} products · updated ${updated.toLocaleString("en-SG")} SGT`;

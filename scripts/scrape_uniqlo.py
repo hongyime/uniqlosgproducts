@@ -91,6 +91,15 @@ def packshot(item: dict) -> str | None:
     for entry in images.get("sub") or []:
         if isinstance(entry, dict) and entry.get("image") and not entry.get("model"):
             return entry["image"]
+    # Last resort (measured 2026-12-13: 9 listings have only on-model main/sub
+    # shots): colour chip crops are garment-only swatches, still human-free.
+    chip = images.get("chip") or {}
+    entries = chip.values() if isinstance(chip, dict) else chip if isinstance(chip, list) else []
+    for entry in entries:
+        if isinstance(entry, str) and entry:
+            return entry
+        if isinstance(entry, dict) and entry.get("image"):
+            return entry["image"]
     return None
 
 
@@ -145,7 +154,8 @@ def fetch_listing(
             return items, total
 
 
-def fetch_variants(session: requests.Session, product_id: str, price_group: str) -> list[dict]:
+def fetch_variants(session: requests.Session, product_id: str, price_group: str,
+                   color_names: dict[str, str] | None = None) -> list[dict]:
     result = get_result(
         session,
         f"{API}/{product_id}/price-groups/{price_group}/l2s"
@@ -158,10 +168,12 @@ def fetch_variants(session: requests.Session, product_id: str, price_group: str)
         l2_id = v.get("l2Id")
         stock = stocks.get(l2_id) or {}
         guest = (prices.get(l2_id) or {}).get("guest") or {}
+        color_code = (v.get("color") or {}).get("displayCode")
         variants.append(
             {
                 "l2Id": l2_id,
-                "color": (v.get("color") or {}).get("displayCode"),
+                "color": color_code,
+                "colorName": (color_names or {}).get(str(color_code)) if color_code is not None else None,
                 "size": (v.get("size") or {}).get("displayCode"),
                 "statusCode": stock.get("statusCode"),
                 "quantity": stock.get("quantity"),
@@ -259,6 +271,11 @@ def main() -> None:
             if key in done:
                 kept[key] = done[key]
                 continue
+            color_names = {
+                str(c.get("displayCode")): c.get("name")
+                for c in (item.get("colors") or [])
+                if isinstance(c, dict) and c.get("displayCode") and c.get("name")
+            }
             product = {
                 "productId": key[1],
                 "priceGroup": key[2],
@@ -266,7 +283,7 @@ def main() -> None:
                 "category": category,
                 "photo": packshot(item),
                 "storeStockOnly": item.get("storeStockOnly"),
-                "variants": fetch_variants(session, key[1], key[2]),
+                "variants": fetch_variants(session, key[1], key[2], color_names),
             }
             kept[key] = product
             append_checkpoint(ckpt, product)
