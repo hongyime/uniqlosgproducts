@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-14T15:48:13.214045+00:00",
+ "generated_at": "2026-12-14T17:15:39.305364+00:00",
  "counts": {
-  "women": 895,
+  "women": 892,
   "men": 794,
   "kids": 220,
   "baby": 141
  },
  "listing_totals": {
-  "women": 895,
+  "women": 892,
   "men": 794,
   "kids": 220,
   "baby": 141
@@ -10141,7 +10141,7 @@
      "colorName": "GRAY",
      "size": "006",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -10207,7 +10207,7 @@
      "colorName": "BLACK",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -11615,8 +11615,8 @@
      "color": "38",
      "colorName": "DARK BROWN",
      "size": "002",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -12143,7 +12143,7 @@
      "colorName": "BLACK",
      "size": "003",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -20485,7 +20485,7 @@
      "colorName": "RED",
      "size": "002",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 6,
      "backInStock": false,
      "price": 129.9,
      "promo": null
@@ -30548,7 +30548,7 @@
      "colorName": "BLACK",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -34824,7 +34824,7 @@
      "colorName": "DARK GREEN",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 4,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -39099,7 +39099,7 @@
      "colorName": "RED",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -43442,7 +43442,7 @@
      "colorName": "NAVY",
      "size": "024",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -46566,7 +46566,7 @@
      "colorName": "DARK GREEN",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 4,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -46609,7 +46609,7 @@
      "colorName": "NAVY",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -47627,8 +47627,8 @@
      "color": "36",
      "colorName": "BROWN",
      "size": "003",
-     "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
      "backInStock": false,
      "price": 169.9,
      "promo": 149.9
@@ -52109,7 +52109,7 @@
      "colorName": "BEIGE",
      "size": "023",
      "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "quantity": 5,
      "backInStock": false,
      "price": 7.9,
      "promo": 5.9
@@ -54258,7 +54258,7 @@
      "colorName": "DARK GRAY",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -54423,7 +54423,7 @@
      "colorName": "BEIGE",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -62548,7 +62548,7 @@
      "colorName": "BLACK",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -75412,7 +75412,7 @@
      "colorName": "NAVY",
      "size": "002",
      "statusCode": "IN_STOCK",
-     "quantity": 4,
+     "quantity": 3,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -75816,7 +75816,7 @@
      "colorName": "BLACK",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -86507,8 +86507,8 @@
      "color": "05",
      "colorName": "GRAY",
      "size": "003",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -86628,7 +86628,7 @@
      "colorName": "WHITE",
      "size": "006",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -87876,7 +87876,7 @@
      "colorName": "BLUE",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -88774,7 +88774,7 @@
      "colorName": "BEIGE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -88939,7 +88939,7 @@
      "colorName": "DARK BROWN",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -89158,7 +89158,7 @@
      "colorName": "BLACK",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -90704,9 +90704,9 @@
      "color": "31",
      "colorName": "BEIGE",
      "size": "002",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -91690,7 +91690,7 @@
      "colorName": "OFF WHITE",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -94763,7 +94763,7 @@
      "colorName": "ORANGE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 6,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -94883,7 +94883,7 @@
      "colorName": "BLUE",
      "size": "002",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 11,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -95002,9 +95002,9 @@
      "color": "58",
      "colorName": "DARK GREEN",
      "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
      "price": 29.9,
      "promo": 29.9
     },
@@ -95014,7 +95014,7 @@
      "colorName": "DARK GREEN",
      "size": "006",
      "statusCode": "LOW_STOCK",
-     "quantity": 1,
+     "quantity": 2,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -95953,9 +95953,9 @@
      "color": "08",
      "colorName": "DARK GRAY",
      "size": "002",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -96030,9 +96030,9 @@
      "color": "65",
      "colorName": "BLUE",
      "size": "002",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -96610,9 +96610,9 @@
      "color": "03",
      "colorName": "GRAY",
      "size": "999",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 39.9,
      "promo": 39.9
     },
@@ -96829,7 +96829,7 @@
      "colorName": "BLACK",
      "size": "999",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -97310,7 +97310,7 @@
      "colorName": "BLACK",
      "size": "360",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -98412,7 +98412,7 @@
      "colorName": "BLACK",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 6,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -98423,7 +98423,7 @@
      "colorName": "BLACK",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 4,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -98982,7 +98982,7 @@
      "colorName": "GRAY",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -99354,9 +99354,9 @@
      "color": "09",
      "colorName": "BLACK",
      "size": "006",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 19.9,
      "promo": 19.9
     },
@@ -102577,7 +102577,7 @@
      "colorName": "WHITE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 10,
      "backInStock": false,
      "price": 7.9,
      "promo": null
@@ -106592,7 +106592,7 @@
      "colorName": "BLACK",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 7,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -108357,7 +108357,7 @@
      "colorName": "BROWN",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 10,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -108368,7 +108368,7 @@
      "colorName": "BROWN",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 10,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -110315,8 +110315,8 @@
      "color": "31",
      "colorName": "BEIGE",
      "size": "002",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 69.9,
      "promo": null
@@ -112026,7 +112026,7 @@
      "colorName": "BLACK",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -112135,9 +112135,9 @@
      "color": "32",
      "colorName": "BEIGE",
      "size": "004",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 14.9,
      "promo": 14.9
     },
@@ -114747,7 +114747,7 @@
      "colorName": "OLIVE",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -114976,8 +114976,8 @@
      "color": "39",
      "colorName": "DARK BROWN",
      "size": "006",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -115856,170 +115856,6 @@
      "backInStock": false,
      "price": 24.9,
      "promo": 19.9
-    }
-   ]
-  },
-  {
-   "productId": "E487830-000",
-   "priceGroup": "00",
-   "name": "Faux Shearling Short Coat",
-   "category": "women",
-   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/487830/sub/goods_487830_sub14_3x4.jpg",
-   "storeStockOnly": false,
-   "variants": [
-    {
-     "l2Id": "09720295",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720296",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720297",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720298",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720299",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "006",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720300",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "007",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720301",
-     "color": "32",
-     "colorName": "BEIGE",
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720303",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720304",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720305",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720306",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720307",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "006",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720308",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "007",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
-    },
-    {
-     "l2Id": "09720309",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 79.9,
-     "promo": 79.9
     }
    ]
   },
@@ -121234,9 +121070,9 @@
      "color": "56",
      "colorName": "OLIVE",
      "size": "004",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 14.9,
      "promo": 9.9
     },
@@ -121508,9 +121344,9 @@
      "color": "09",
      "colorName": "BLACK",
      "size": "024",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -125184,8 +125020,8 @@
      "color": "07",
      "colorName": "GRAY",
      "size": "006",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -133746,7 +133582,7 @@
      "colorName": "BLUE",
      "size": "029",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -135226,7 +135062,7 @@
      "colorName": "BEIGE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -135510,9 +135346,9 @@
      "color": "15",
      "colorName": "RED",
      "size": "007",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -136232,7 +136068,7 @@
      "colorName": "DARK BROWN",
      "size": "004",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -136440,7 +136276,7 @@
      "colorName": "WINE",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -138653,7 +138489,7 @@
      "colorName": "BLACK",
      "size": "004",
      "statusCode": "LOW_STOCK",
-     "quantity": 1,
+     "quantity": 2,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -140660,7 +140496,7 @@
      "colorName": "GRAY",
      "size": "007",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -140686,170 +140522,6 @@
      "backInStock": true,
      "price": 14.9,
      "promo": 14.9
-    }
-   ]
-  },
-  {
-   "productId": "E489025-000",
-   "priceGroup": "00",
-   "name": "Tailored Jacket",
-   "category": "women",
-   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/489025/sub/goods_489025_sub14_3x4.jpg",
-   "storeStockOnly": false,
-   "variants": [
-    {
-     "l2Id": "09466592",
-     "color": "07",
-     "colorName": null,
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466593",
-     "color": "07",
-     "colorName": null,
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466594",
-     "color": "07",
-     "colorName": null,
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466595",
-     "color": "07",
-     "colorName": null,
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466596",
-     "color": "07",
-     "colorName": null,
-     "size": "006",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466597",
-     "color": "07",
-     "colorName": null,
-     "size": "007",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09466598",
-     "color": "07",
-     "colorName": null,
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474051",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474052",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474053",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474054",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474055",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "006",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474056",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "007",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
-     "price": 39.9,
-     "promo": 39.9
-    },
-    {
-     "l2Id": "09474057",
-     "color": "37",
-     "colorName": "BROWN",
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 39.9,
-     "promo": 39.9
     }
    ]
   },
@@ -141940,7 +141612,7 @@
      "colorName": "PINK",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -142727,7 +142399,7 @@
      "colorName": "DARK GRAY",
      "size": "002",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -143484,7 +143156,7 @@
      "colorName": "PINK",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -143561,7 +143233,7 @@
      "colorName": "WINE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -143946,7 +143618,7 @@
      "colorName": "PURPLE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -144076,7 +143748,7 @@
      "colorName": "BLACK",
      "size": "002",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -145779,7 +145451,7 @@
      "colorName": "DARK BROWN",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 169.9,
      "promo": 169.9
@@ -149535,7 +149207,7 @@
      "colorName": "NAVY",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -160380,7 +160052,7 @@
      "colorName": "NAVY",
      "size": "025",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -160599,7 +160271,7 @@
      "colorName": "BLUE",
      "size": "024",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -162810,7 +162482,7 @@
      "colorName": "DARK GRAY",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 4,
+     "quantity": 3,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -171586,7 +171258,7 @@
      "colorName": "LIGHT GRAY",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -184898,170 +184570,6 @@
    ]
   },
   {
-   "productId": "E492585-000",
-   "priceGroup": "00",
-   "name": "Ribbed Cropped Bra Top",
-   "category": "women",
-   "photo": "https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/492585/chip/goods_61_492585_chip.jpg",
-   "storeStockOnly": false,
-   "variants": [
-    {
-     "l2Id": "09858841",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858842",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858843",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858844",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858845",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "006",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858846",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "007",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858847",
-     "color": "01",
-     "colorName": "OFF WHITE",
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858849",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "002",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858850",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "003",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858851",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "004",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858852",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "005",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858853",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "006",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858854",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "007",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    },
-    {
-     "l2Id": "09858855",
-     "color": "61",
-     "colorName": "BLUE",
-     "size": "008",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
-     "price": 19.9,
-     "promo": 19.9
-    }
-   ]
-  },
-  {
    "productId": "E492663-000",
    "priceGroup": "00",
    "name": "Cotton Crepe Shirt Long Sleeve",
@@ -187933,7 +187441,7 @@
      "colorName": "DARK GREEN",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -205249,7 +204757,7 @@
      "colorName": "NAVY",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -212051,7 +211559,7 @@
      "colorName": "GRAY",
      "size": "006",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -212095,7 +211603,7 @@
      "colorName": "BLACK",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -212117,7 +211625,7 @@
      "colorName": "BLACK",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 5,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -214027,7 +213535,7 @@
      "colorName": "WHITE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 4,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -215191,8 +214699,8 @@
      "color": "38",
      "colorName": "DARK BROWN",
      "size": "002",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -216735,7 +216243,7 @@
      "colorName": "BLACK",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -218886,7 +218394,7 @@
      "colorName": "BLACK",
      "size": "100",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 10,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -224860,7 +224368,7 @@
      "colorName": "OLIVE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 11,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -229914,7 +229422,7 @@
      "colorName": "BLUE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 7,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -230602,9 +230110,9 @@
      "color": "39",
      "colorName": "DARK BROWN",
      "size": "003",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 149.9,
      "promo": 149.9
     },
@@ -240119,7 +239627,7 @@
      "colorName": "DARK GREEN",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 4,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -240162,7 +239670,7 @@
      "colorName": "NAVY",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -247755,7 +247263,7 @@
      "colorName": "DARK GRAY",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -247920,7 +247428,7 @@
      "colorName": "BEIGE",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -248162,7 +247670,7 @@
      "colorName": "LIGHT BLUE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -259937,7 +259445,7 @@
      "colorName": "NAVY",
      "size": "031",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -268525,7 +268033,7 @@
      "colorName": "WHITE",
      "size": "032",
      "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "quantity": 4,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -273844,7 +273352,7 @@
      "colorName": "BEIGE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -274009,7 +273517,7 @@
      "colorName": "DARK BROWN",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -274919,7 +274427,7 @@
      "colorName": "BLACK",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -279175,7 +278683,7 @@
      "colorName": "BROWN",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -282031,7 +281539,7 @@
      "colorName": "BLACK",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 169.9,
      "promo": 149.9
@@ -284587,7 +284095,7 @@
      "colorName": "BLUE",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -287646,7 +287154,7 @@
      "colorName": "NAVY",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 5,
+     "quantity": 4,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -287809,7 +287317,7 @@
      "colorName": "BLUE",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 7.9,
      "promo": null
@@ -287951,7 +287459,7 @@
      "colorName": "NAVY",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 7.9,
      "promo": null
@@ -289302,7 +288810,7 @@
      "colorName": "GRAY",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -291593,7 +291101,7 @@
      "colorName": "BLACK",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 7,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -292535,9 +292043,9 @@
      "color": "69",
      "colorName": "NAVY",
      "size": "007",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 39.9,
      "promo": 39.9
     }
@@ -295820,8 +295328,8 @@
      "color": "31",
      "colorName": "BEIGE",
      "size": "002",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
      "backInStock": false,
      "price": 69.9,
      "promo": null
@@ -296803,7 +296311,7 @@
      "colorName": "OLIVE",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -298619,7 +298127,7 @@
      "colorName": "OFF WHITE",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -301172,7 +300680,7 @@
      "colorName": "DARK BROWN",
      "size": "006",
      "statusCode": "IN_STOCK",
-     "quantity": 4,
+     "quantity": 5,
      "backInStock": false,
      "price": 14.9,
      "promo": 9.9
@@ -302901,8 +302409,8 @@
      "color": "07",
      "colorName": "GRAY",
      "size": "006",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 59.9,
      "promo": 59.9
@@ -303273,7 +302781,7 @@
      "colorName": "WHITE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -303707,8 +303215,8 @@
      "color": "45",
      "colorName": "YELLOW",
      "size": "005",
-     "statusCode": "IN_STOCK",
-     "quantity": 3,
+     "statusCode": "LOW_STOCK",
+     "quantity": 2,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -306453,7 +305961,7 @@
      "colorName": "BLUE",
      "size": "029",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -307899,7 +307407,7 @@
      "colorName": "BEIGE",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -308391,9 +307899,9 @@
      "color": "15",
      "colorName": "RED",
      "size": "007",
-     "statusCode": "LOW_STOCK",
-     "quantity": 1,
-     "backInStock": false,
+     "statusCode": "STOCK_OUT",
+     "quantity": 0,
+     "backInStock": true,
      "price": 29.9,
      "promo": 29.9
     },
@@ -309475,7 +308983,7 @@
      "colorName": "WINE",
      "size": "008",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 19.9,
      "promo": 19.9
@@ -311157,7 +310665,7 @@
      "colorName": "GRAY",
      "size": "007",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -312594,7 +312102,7 @@
      "colorName": "DARK GRAY",
      "size": "002",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -314680,7 +314188,7 @@
      "colorName": "DARK BROWN",
      "size": "005",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 49.9,
      "promo": 49.9
@@ -316489,7 +315997,7 @@
      "colorName": "BLUE",
      "size": "032",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -333695,7 +333203,7 @@
      "colorName": "DARK GRAY",
      "size": "007",
      "statusCode": "IN_STOCK",
-     "quantity": 4,
+     "quantity": 3,
      "backInStock": false,
      "price": 29.9,
      "promo": 29.9
@@ -335050,7 +334558,7 @@
      "colorName": "LIGHT GRAY",
      "size": "004",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 49.9,
      "promo": null
@@ -337634,7 +337142,7 @@
      "colorName": "BLUE",
      "size": "025",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 5.9,
      "promo": null
@@ -337666,7 +337174,7 @@
      "colorName": "GREEN",
      "size": "025",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 5.9,
      "promo": null
@@ -337677,7 +337185,7 @@
      "colorName": "BLUE",
      "size": "025",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 5.9,
      "promo": null
@@ -341097,7 +340605,7 @@
      "colorName": "PINK",
      "size": "003",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": null
@@ -343395,7 +342903,7 @@
      "colorName": "DARK GRAY",
      "size": "005",
      "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "quantity": 1,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -343569,7 +343077,7 @@
      "colorName": "LIGHT GRAY",
      "size": "005",
      "statusCode": "IN_STOCK",
-     "quantity": 6,
+     "quantity": 5,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -356272,7 +355780,7 @@
      "colorName": "OFF WHITE",
      "size": "160",
      "statusCode": "IN_STOCK",
-     "quantity": 4,
+     "quantity": 5,
      "backInStock": false,
      "price": 14.9,
      "promo": 14.9
@@ -357478,9 +356986,9 @@
      "color": "08",
      "colorName": "DARK GRAY",
      "size": "150",
-     "statusCode": "STOCK_OUT",
-     "quantity": 0,
-     "backInStock": true,
+     "statusCode": "LOW_STOCK",
+     "quantity": 1,
+     "backInStock": false,
      "price": 24.9,
      "promo": null
     },
@@ -361574,7 +361082,7 @@
      "colorName": "GRAY",
      "size": "130",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 9,
      "backInStock": false,
      "price": 29.9,
      "promo": null
@@ -365586,8 +365094,8 @@
      "color": "69",
      "colorName": "NAVY",
      "size": "120",
-     "statusCode": "LOW_STOCK",
-     "quantity": 2,
+     "statusCode": "IN_STOCK",
+     "quantity": 3,
      "backInStock": false,
      "price": 14.9,
      "promo": null
@@ -371670,7 +371178,7 @@
      "colorName": "BEIGE",
      "size": "110",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 39.9,
      "promo": 39.9
@@ -377161,7 +376669,7 @@
      "colorName": "NAVY",
      "size": "130",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 11,
      "backInStock": false,
      "price": 14.9,
      "promo": null
@@ -379447,7 +378955,7 @@
      "colorName": "YELLOW",
      "size": "999",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -382787,7 +382295,7 @@
      "colorName": "BLUE",
      "size": "110",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 6,
      "backInStock": false,
      "price": 14.9,
      "promo": 9.9
@@ -384590,7 +384098,7 @@
      "colorName": "BEIGE",
      "size": "090",
      "statusCode": "IN_STOCK",
-     "quantity": 10,
+     "quantity": 9,
      "backInStock": false,
      "price": 14.9,
      "promo": 9.9
@@ -386523,7 +386031,7 @@
      "colorName": "OFF WHITE",
      "size": "060",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 9,
      "backInStock": false,
      "price": 9.9,
      "promo": null
@@ -386774,7 +386282,7 @@
      "colorName": "LIGHT PURPLE",
      "size": "060",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 9,
      "backInStock": false,
      "price": 9.9,
      "promo": null
@@ -386967,7 +386475,7 @@
      "colorName": "LIGHT BLUE",
      "size": "090",
      "statusCode": "IN_STOCK",
-     "quantity": 11,
+     "quantity": 10,
      "backInStock": false,
      "price": 9.9,
      "promo": null
@@ -388252,7 +387760,7 @@
      "colorName": "BLUE",
      "size": "080",
      "statusCode": "IN_STOCK",
-     "quantity": 7,
+     "quantity": 8,
      "backInStock": false,
      "price": 9.9,
      "promo": null
@@ -388633,7 +388141,7 @@
      "colorName": "NATURAL",
      "size": "090",
      "statusCode": "IN_STOCK",
-     "quantity": 8,
+     "quantity": 7,
      "backInStock": false,
      "price": 19.9,
      "promo": null
@@ -390087,7 +389595,7 @@
      "colorName": "DARK GRAY",
      "size": "100",
      "statusCode": "IN_STOCK",
-     "quantity": 9,
+     "quantity": 8,
      "backInStock": false,
      "price": 7.9,
      "promo": 7.9
