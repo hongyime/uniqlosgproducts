@@ -429,163 +429,349 @@
 {"date": "2026-12-13", "category": "women", "productId": "E492529-000", "priceGroup": "00", "l2Id": "09896972", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
 {"date": "2026-12-13", "category": "women", "productId": "E493371-000", "priceGroup": "00", "l2Id": "09896296", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
 {"date": "2026-12-13", "category": "women", "productId": "E493521-000", "priceGroup": "00", "l2Id": "09885028", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "baby", "productId": "E478444-000", "priceGroup": "00", "l2Id": "08702631", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "baby", "productId": "E486336-000", "priceGroup": "00", "l2Id": "09487698", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "baby", "productId": "E486443-000", "priceGroup": "00", "l2Id": "09586415", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "baby", "productId": "E489466-000", "priceGroup": "00", "l2Id": "09622524", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "baby", "productId": "E490286-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "baby", "productId": "E490288-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "baby", "productId": "E490388-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "baby", "productId": "E491194-000", "priceGroup": "00", "l2Id": "09691276", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E458788-000", "priceGroup": "00", "l2Id": "07708650", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "kids", "productId": "E481380-000", "priceGroup": "00", "l2Id": "08789466", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E481965-000", "priceGroup": "00", "l2Id": "09089021", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E483510-000", "priceGroup": "00", "l2Id": "09198755", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "kids", "productId": "E485436-000", "priceGroup": "00", "l2Id": "09492718", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "kids", "productId": "E486637-000", "priceGroup": "00", "l2Id": "09487232", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "kids", "productId": "E486678-000", "priceGroup": "00", "l2Id": "09589083", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E488939-000", "priceGroup": "00", "l2Id": "09549044", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E490868-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "kids", "productId": "E491181-000", "priceGroup": "00", "l2Id": "09640858", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "kids", "productId": "E491320-000", "priceGroup": "00", "field": "product_removed"}
-{"date": "2026-12-14", "category": "kids", "productId": "E492405-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "kids", "productId": "E493067-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "kids", "productId": "E496351-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E450195-000", "priceGroup": "00", "l2Id": "07175102", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E455533-000", "priceGroup": "00", "l2Id": "07933822", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E461003-000", "priceGroup": "00", "l2Id": "07643581", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E474217-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E475053-000", "priceGroup": "01", "l2Id": "09436922", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E480740-000", "priceGroup": "01", "l2Id": "09074261", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046485", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E482260-000", "priceGroup": "00", "l2Id": "09046766", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E482514-000", "priceGroup": "00", "l2Id": "09013003", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E482868-000", "priceGroup": "00", "l2Id": "09096213", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E483285-000", "priceGroup": "00", "l2Id": "09566272", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E484330-000", "priceGroup": "00", "l2Id": "09515884", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495037", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495107", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495220", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E486103-000", "priceGroup": "00", "l2Id": "09339970", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E487175-000", "priceGroup": "00", "l2Id": "09397345", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E487175-000", "priceGroup": "00", "l2Id": "09397353", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E487216-000", "priceGroup": "00", "l2Id": "09557594", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E487270-000", "priceGroup": "00", "l2Id": "09510250", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E487806-000", "priceGroup": "00", "l2Id": "09343857", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E487842-000", "priceGroup": "00", "l2Id": "09761112", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09453012", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890868", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E488559-000", "priceGroup": "00", "l2Id": "09473785", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E489013-000", "priceGroup": "01", "l2Id": "09453300", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E489153-000", "priceGroup": "00", "l2Id": "09697327", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600843", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E490448-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490454-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490460-000", "priceGroup": "00", "l2Id": "09917086", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E490585-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490589-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490858-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490944-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E490949-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E491365-000", "priceGroup": "00", "l2Id": "09817698", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E492315-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492316-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492366-000", "priceGroup": "00", "l2Id": "09834147", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E492545-000", "priceGroup": "00", "l2Id": "09883851", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "men", "productId": "E492553-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492663-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492666-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492668-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492673-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492675-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E492826-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E493044-000", "priceGroup": "00", "l2Id": "09868889", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "men", "productId": "E494588-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E494627-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E495791-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "men", "productId": "E495792-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E422992-000", "priceGroup": "00", "l2Id": "09559770", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E450195-000", "priceGroup": "00", "l2Id": "07175102", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E457912-000", "priceGroup": "00", "l2Id": "07942565", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E465734-000", "priceGroup": "01", "l2Id": "08685855", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E469410-000", "priceGroup": "00", "l2Id": "09403318", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E473791-000", "priceGroup": "00", "l2Id": "09021048", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E474983-000", "priceGroup": "00", "l2Id": "09035085", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E475053-000", "priceGroup": "01", "l2Id": "09436922", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E479672-000", "priceGroup": "00", "l2Id": "08837115", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046485", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E482880-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E483255-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E483281-000", "priceGroup": "01", "field": "product_removed"}
-{"date": "2026-12-14", "category": "women", "productId": "E483285-000", "priceGroup": "00", "l2Id": "09566272", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E483456-000", "priceGroup": "01", "l2Id": "09075353", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E483456-000", "priceGroup": "01", "l2Id": "09075581", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E484330-000", "priceGroup": "00", "l2Id": "09318993", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E484330-000", "priceGroup": "00", "l2Id": "09515884", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E484607-000", "priceGroup": "00", "l2Id": "09457546", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E484607-000", "priceGroup": "00", "l2Id": "09457547", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E484607-000", "priceGroup": "00", "l2Id": "09457548", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E484830-000", "priceGroup": "00", "l2Id": "09160885", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E485321-000", "priceGroup": "00", "l2Id": "09436804", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495037", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495107", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495220", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E486086-000", "priceGroup": "00", "l2Id": "09495737", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E486103-000", "priceGroup": "00", "l2Id": "09339970", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487016-000", "priceGroup": "00", "l2Id": "09516831", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487038-000", "priceGroup": "00", "l2Id": "09485647", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487270-000", "priceGroup": "00", "l2Id": "09510250", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487589-000", "priceGroup": "00", "l2Id": "09470547", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E487635-000", "priceGroup": "00", "l2Id": "09474358", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E487842-000", "priceGroup": "00", "l2Id": "09761112", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487851-000", "priceGroup": "00", "l2Id": "09480076", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487883-000", "priceGroup": "00", "l2Id": "09468357", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09453012", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890868", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E488194-000", "priceGroup": "00", "l2Id": "09993325", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E488230-000", "priceGroup": "00", "l2Id": "09468851", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E488243-000", "priceGroup": "00", "l2Id": "09635375", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E488520-000", "priceGroup": "00", "l2Id": "09473586", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E488854-000", "priceGroup": "00", "l2Id": "09492823", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E488854-000", "priceGroup": "00", "l2Id": "09492839", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E489013-000", "priceGroup": "01", "l2Id": "09453300", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690306", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690308", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690312", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690315", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E489216-001", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E489217-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E489252-000", "priceGroup": "00", "l2Id": "09628793", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E489427-000", "priceGroup": "00", "l2Id": "09473933", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600843", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E490454-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E490858-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491104-000", "priceGroup": "00", "l2Id": "09642763", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E491365-000", "priceGroup": "00", "l2Id": "09817698", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E491389-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491463-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491473-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491475-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491596-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491738-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491740-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491971-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E491987-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492251-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492315-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492316-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492484-000", "priceGroup": "00", "l2Id": "09877991", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E492529-000", "priceGroup": "00", "l2Id": "09896972", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
-{"date": "2026-12-14", "category": "women", "productId": "E492545-000", "priceGroup": "00", "l2Id": "09883851", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
-{"date": "2026-12-14", "category": "women", "productId": "E492553-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492663-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492666-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492668-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492819-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E492826-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E493635-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E494466-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E494553-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E494580-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E494601-000", "priceGroup": "00", "field": "product_added"}
-{"date": "2026-12-14", "category": "women", "productId": "E494627-000", "priceGroup": "00", "field": "product_added"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486336-000", "priceGroup": "00", "l2Id": "09487698", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486336-000", "priceGroup": "00", "l2Id": "09487714", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486345-000", "priceGroup": "01", "l2Id": "09477190", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486345-001", "priceGroup": "00", "l2Id": "09477089", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486443-000", "priceGroup": "00", "l2Id": "09586414", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E486443-000", "priceGroup": "00", "l2Id": "09586415", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "baby", "productId": "E488055-000", "priceGroup": "00", "l2Id": "09739228", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E488055-000", "priceGroup": "00", "l2Id": "09739261", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E488826-000", "priceGroup": "01", "l2Id": "09586465", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "baby", "productId": "E488923-002", "priceGroup": "00", "l2Id": "09542496", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "baby", "productId": "E491194-000", "priceGroup": "00", "l2Id": "09691276", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E474832-000", "priceGroup": "00", "l2Id": "08354423", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E475770-000", "priceGroup": "00", "l2Id": "08355685", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E478634-000", "priceGroup": "00", "l2Id": "09641334", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E481951-000", "priceGroup": "00", "l2Id": "09300291", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E481965-000", "priceGroup": "00", "l2Id": "09089019", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E481994-000", "priceGroup": "00", "l2Id": "09219345", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E482008-000", "priceGroup": "00", "l2Id": "09088781", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E482009-000", "priceGroup": "00", "l2Id": "09088799", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E482015-000", "priceGroup": "00", "l2Id": "09128723", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E483376-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "kids", "productId": "E483406-000", "priceGroup": "01", "l2Id": "09699152", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E483406-000", "priceGroup": "01", "l2Id": "09699154", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E483683-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "kids", "productId": "E485393-000", "priceGroup": "00", "l2Id": "09514124", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E485436-000", "priceGroup": "00", "l2Id": "09492718", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E486658-000", "priceGroup": "00", "l2Id": "09675124", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E486678-000", "priceGroup": "00", "l2Id": "09589083", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "kids", "productId": "E489906-000", "priceGroup": "00", "l2Id": "09778704", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "kids", "productId": "E492522-000", "priceGroup": "00", "l2Id": "09889794", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E447780-000", "priceGroup": "00", "l2Id": "08349546", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E448034-000", "priceGroup": "00", "l2Id": "06751130", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E450195-000", "priceGroup": "00", "l2Id": "09488151", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E450259-000", "priceGroup": "00", "l2Id": "08347900", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E450535-000", "priceGroup": "00", "l2Id": "09432112", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E450543-000", "priceGroup": "00", "l2Id": "09495252", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E450543-000", "priceGroup": "01", "l2Id": "08936262", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E455365-000", "priceGroup": "01", "l2Id": "08058902", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E455365-000", "priceGroup": "01", "l2Id": "08645108", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E455365-000", "priceGroup": "01", "l2Id": "09457348", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E455365-000", "priceGroup": "01", "l2Id": "09457350", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E455533-000", "priceGroup": "01", "l2Id": "07329236", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E456590-000", "priceGroup": "00", "l2Id": "09476097", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "07397654", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "07397673", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "07397736", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "07956967", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "07956969", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "08444318", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "08444319", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E457428-000", "priceGroup": "00", "l2Id": "09047364", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E459561-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "men", "productId": "E461003-000", "priceGroup": "00", "l2Id": "07643565", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E461003-000", "priceGroup": "00", "l2Id": "07643581", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E461013-000", "priceGroup": "00", "l2Id": "07643917", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E464311-000", "priceGroup": "00", "l2Id": "07920918", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E465185-000", "priceGroup": "01", "l2Id": "09457309", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E465185-000", "priceGroup": "01", "l2Id": "09805384", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E469292-000", "priceGroup": "00", "l2Id": "09471085", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E471808-000", "priceGroup": "00", "l2Id": "08158489", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E471809-000", "priceGroup": "00", "l2Id": "09486803", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E475053-000", "priceGroup": "01", "l2Id": "09436902", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E475386-000", "priceGroup": "00", "l2Id": "09005045", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E475827-000", "priceGroup": "00", "l2Id": "08486757", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E475827-000", "priceGroup": "00", "l2Id": "09046717", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E475827-000", "priceGroup": "00", "l2Id": "09046718", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E477181-000", "priceGroup": "00", "l2Id": "09562265", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E477837-000", "priceGroup": "00", "l2Id": "08426891", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E478280-000", "priceGroup": "00", "l2Id": "09426409", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E478280-000", "priceGroup": "00", "l2Id": "09426410", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E479134-000", "priceGroup": "00", "l2Id": "08996827", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E479134-000", "priceGroup": "00", "l2Id": "08996832", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E479488-000", "priceGroup": "00", "l2Id": "09503102", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E479546-000", "priceGroup": "00", "l2Id": "08677465", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E480740-000", "priceGroup": "01", "field": "product_removed"}
+{"date": "2026-12-14", "category": "men", "productId": "E481441-000", "priceGroup": "01", "l2Id": "09392333", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E481442-000", "priceGroup": "00", "l2Id": "08829455", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046493", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046496", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046502", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E481731-000", "priceGroup": "00", "l2Id": "09801466", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E482260-000", "priceGroup": "00", "l2Id": "09046733", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E482328-000", "priceGroup": "00", "l2Id": "09850662", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E482514-000", "priceGroup": "00", "l2Id": "09013003", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E482766-000", "priceGroup": "00", "l2Id": "09458998", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E482868-000", "priceGroup": "00", "l2Id": "09096250", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E482868-000", "priceGroup": "00", "l2Id": "09504226", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E482869-000", "priceGroup": "00", "l2Id": "09504260", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E482869-000", "priceGroup": "00", "l2Id": "09504261", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E483285-000", "priceGroup": "00", "l2Id": "09566272", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E483970-000", "priceGroup": "00", "l2Id": "09055435", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E484849-000", "priceGroup": "00", "l2Id": "09093953", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E484854-000", "priceGroup": "00", "l2Id": "09081953", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E484855-000", "priceGroup": "00", "l2Id": "09082162", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E484855-000", "priceGroup": "00", "l2Id": "09566356", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E485036-000", "priceGroup": "00", "l2Id": "09014145", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E485037-000", "priceGroup": "00", "l2Id": "09014306", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E485564-000", "priceGroup": "00", "l2Id": "09103731", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09494876", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09494995", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495037", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486080-000", "priceGroup": "00", "l2Id": "09493567", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495798", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495800", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495805", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495809", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486120-000", "priceGroup": "00", "l2Id": "09486561", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E486139-000", "priceGroup": "00", "l2Id": "09232961", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486177-000", "priceGroup": "00", "l2Id": "09471636", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E486471-000", "priceGroup": "00", "l2Id": "09514067", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486597-000", "priceGroup": "00", "l2Id": "09475161", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E486612-000", "priceGroup": "00", "l2Id": "09631951", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E486821-000", "priceGroup": "00", "l2Id": "09596167", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486868-000", "priceGroup": "00", "l2Id": "09503117", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E486875-000", "priceGroup": "00", "l2Id": "09540415", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487175-000", "priceGroup": "00", "l2Id": "09397345", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487175-000", "priceGroup": "00", "l2Id": "09397351", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487175-000", "priceGroup": "00", "l2Id": "09397353", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487214-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "men", "productId": "E487258-000", "priceGroup": "00", "l2Id": "09510182", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487488-000", "priceGroup": "00", "l2Id": "09495689", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487575-000", "priceGroup": "00", "l2Id": "09440746", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487689-000", "priceGroup": "00", "l2Id": "09471213", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487689-000", "priceGroup": "00", "l2Id": "09471232", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487855-000", "priceGroup": "00", "l2Id": "09453089", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487855-000", "priceGroup": "00", "l2Id": "09686325", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487901-000", "priceGroup": "00", "l2Id": "09377046", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487929-000", "priceGroup": "00", "l2Id": "09818479", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487929-000", "priceGroup": "00", "l2Id": "09818488", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09453019", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09453035", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09687176", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493712", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493741", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493747", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09479991", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890868", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890870", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E488559-000", "priceGroup": "00", "l2Id": "09473785", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E488743-000", "priceGroup": "01", "l2Id": "09504466", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E488743-000", "priceGroup": "01", "l2Id": "09504535", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E488774-000", "priceGroup": "00", "l2Id": "09536468", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E488794-000", "priceGroup": "00", "l2Id": "09474518", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489058-000", "priceGroup": "00", "l2Id": "09518431", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489147-000", "priceGroup": "00", "l2Id": "09675283", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489159-000", "priceGroup": "00", "l2Id": "09704667", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489145", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489146", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489148", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489406-000", "priceGroup": "00", "l2Id": "09473808", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600782", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600855", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E489563-000", "priceGroup": "00", "l2Id": "09516611", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489892-000", "priceGroup": "00", "l2Id": "09898490", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489892-000", "priceGroup": "00", "l2Id": "09898499", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E489892-000", "priceGroup": "00", "l2Id": "09898504", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926918", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926923", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926924", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926936", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926941", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926942", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926945", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926950", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490440-000", "priceGroup": "00", "l2Id": "09926951", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E490460-000", "priceGroup": "00", "l2Id": "09917061", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E491292-000", "priceGroup": "00", "l2Id": "09797366", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E491365-000", "priceGroup": "00", "l2Id": "09817698", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E492545-000", "priceGroup": "00", "l2Id": "09883851", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E492671-000", "priceGroup": "00", "l2Id": "09947568", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E493044-000", "priceGroup": "00", "l2Id": "09868892", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E493045-000", "priceGroup": "00", "l2Id": "09868903", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E493046-000", "priceGroup": "00", "l2Id": "09868917", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E493520-000", "priceGroup": "00", "l2Id": "09935472", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10079990", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10079998", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10079999", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080016", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080068", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080076", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080077", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080094", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080102", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "men", "productId": "E494838-000", "priceGroup": "00", "l2Id": "10080103", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E450195-000", "priceGroup": "00", "l2Id": "09488151", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E450543-000", "priceGroup": "00", "l2Id": "09495252", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E450543-000", "priceGroup": "01", "l2Id": "08936262", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E455365-000", "priceGroup": "01", "l2Id": "08058902", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E455365-000", "priceGroup": "01", "l2Id": "08645108", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E455365-000", "priceGroup": "01", "l2Id": "09457348", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E455365-000", "priceGroup": "01", "l2Id": "09457350", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E455533-000", "priceGroup": "00", "l2Id": "07933822", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E455533-000", "priceGroup": "01", "l2Id": "07329236", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E457783-000", "priceGroup": "00", "l2Id": "09233966", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E459561-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E465185-000", "priceGroup": "01", "l2Id": "09457309", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E465185-000", "priceGroup": "01", "l2Id": "09805384", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E465755-000", "priceGroup": "00", "l2Id": "08364463", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E469410-000", "priceGroup": "00", "l2Id": "09403320", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E471808-000", "priceGroup": "00", "l2Id": "08158489", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E471809-000", "priceGroup": "00", "l2Id": "09486803", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E473696-000", "priceGroup": "00", "l2Id": "09754538", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E473791-000", "priceGroup": "00", "l2Id": "08438148", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E473791-000", "priceGroup": "00", "l2Id": "09021048", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E473979-000", "priceGroup": "00", "l2Id": "08318917", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475053-000", "priceGroup": "01", "l2Id": "09436902", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475386-000", "priceGroup": "00", "l2Id": "09005045", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475647-000", "priceGroup": "00", "l2Id": "08355858", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475827-000", "priceGroup": "00", "l2Id": "08486757", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475827-000", "priceGroup": "00", "l2Id": "09046717", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E475827-000", "priceGroup": "00", "l2Id": "09046718", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E477181-000", "priceGroup": "00", "l2Id": "09562265", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E478577-000", "priceGroup": "00", "l2Id": "09466465", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E479134-000", "priceGroup": "00", "l2Id": "08996827", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E479134-000", "priceGroup": "00", "l2Id": "08996832", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E480721-000", "priceGroup": "00", "l2Id": "09497163", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E480740-000", "priceGroup": "01", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046493", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046496", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E481582-000", "priceGroup": "00", "l2Id": "09046502", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E482328-000", "priceGroup": "00", "l2Id": "09850662", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E482648-000", "priceGroup": "00", "l2Id": "09129767", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E482662-000", "priceGroup": "00", "l2Id": "09969785", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E482766-000", "priceGroup": "00", "l2Id": "09458998", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E482880-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E483255-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E483285-000", "priceGroup": "00", "l2Id": "09566272", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483456-000", "priceGroup": "01", "l2Id": "09075351", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483456-000", "priceGroup": "01", "l2Id": "09075353", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483456-000", "priceGroup": "01", "l2Id": "09075581", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483512-000", "priceGroup": "00", "l2Id": "09111971", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E483890-000", "priceGroup": "00", "l2Id": "09239059", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483890-000", "priceGroup": "00", "l2Id": "09239060", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E483913-000", "priceGroup": "01", "l2Id": "09091538", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E483970-000", "priceGroup": "00", "l2Id": "09055435", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E484330-000", "priceGroup": "00", "l2Id": "09318993", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E484607-000", "priceGroup": "00", "l2Id": "09457547", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E484705-000", "priceGroup": "00", "l2Id": "09232800", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E484849-000", "priceGroup": "00", "l2Id": "09093953", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E484854-000", "priceGroup": "00", "l2Id": "09081953", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E484855-000", "priceGroup": "00", "l2Id": "09082162", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E484855-000", "priceGroup": "00", "l2Id": "09566356", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E485223-000", "priceGroup": "00", "l2Id": "09035206", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E485564-000", "priceGroup": "00", "l2Id": "09103731", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E485671-000", "priceGroup": "01", "l2Id": "09467789", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09494876", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09494995", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486071-000", "priceGroup": "00", "l2Id": "09495037", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495798", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495800", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486087-000", "priceGroup": "00", "l2Id": "09495809", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486095-000", "priceGroup": "01", "l2Id": "09541839", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486320-000", "priceGroup": "00", "l2Id": "09513766", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486471-000", "priceGroup": "00", "l2Id": "09514067", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486597-000", "priceGroup": "00", "l2Id": "09475161", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486598-000", "priceGroup": "00", "l2Id": "09475280", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486612-000", "priceGroup": "00", "l2Id": "09474435", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486612-000", "priceGroup": "00", "l2Id": "09631946", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486612-000", "priceGroup": "00", "l2Id": "09631951", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E486821-000", "priceGroup": "00", "l2Id": "09596167", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E486982-000", "priceGroup": "00", "l2Id": "09492771", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487016-000", "priceGroup": "00", "l2Id": "09516831", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487016-000", "priceGroup": "00", "l2Id": "09516855", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487016-000", "priceGroup": "00", "l2Id": "09516857", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487030-000", "priceGroup": "00", "l2Id": "09485469", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487034-000", "priceGroup": "00", "l2Id": "09485550", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487044-000", "priceGroup": "01", "l2Id": "09485894", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487214-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E487514-000", "priceGroup": "00", "l2Id": "09474020", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487515-000", "priceGroup": "00", "l2Id": "09474099", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487518-000", "priceGroup": "00", "l2Id": "09465634", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487518-000", "priceGroup": "00", "l2Id": "09465635", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487589-000", "priceGroup": "00", "l2Id": "09470542", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487589-000", "priceGroup": "00", "l2Id": "09470547", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487589-000", "priceGroup": "00", "l2Id": "09471449", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487595-000", "priceGroup": "00", "l2Id": "09615008", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487689-000", "priceGroup": "00", "l2Id": "09471213", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487851-000", "priceGroup": "00", "l2Id": "09480076", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487883-000", "priceGroup": "00", "l2Id": "09468357", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487908-000", "priceGroup": "00", "l2Id": "09479878", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487929-000", "priceGroup": "00", "l2Id": "09818479", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487929-000", "priceGroup": "00", "l2Id": "09818488", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487931-000", "priceGroup": "00", "l2Id": "09453019", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493712", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493741", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E487939-000", "priceGroup": "00", "l2Id": "09493747", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890868", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E487962-000", "priceGroup": "00", "l2Id": "09890870", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488194-000", "priceGroup": "00", "l2Id": "09993333", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488243-000", "priceGroup": "00", "l2Id": "09635359", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629349", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629367", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629416", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629485", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629486", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629523", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488288-000", "priceGroup": "00", "l2Id": "09629525", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488302-000", "priceGroup": "00", "l2Id": "09664166", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488302-000", "priceGroup": "00", "l2Id": "09768049", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488522-000", "priceGroup": "00", "l2Id": "09473621", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488722-000", "priceGroup": "00", "l2Id": "09563487", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488743-000", "priceGroup": "01", "l2Id": "09504466", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488743-000", "priceGroup": "01", "l2Id": "09504535", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488774-000", "priceGroup": "00", "l2Id": "09536468", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488794-000", "priceGroup": "00", "l2Id": "09474518", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488839-000", "priceGroup": "00", "l2Id": "09498006", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488840-000", "priceGroup": "00", "l2Id": "09497759", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488849-000", "priceGroup": "00", "l2Id": "09492362", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E488849-000", "priceGroup": "00", "l2Id": "09492363", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488849-000", "priceGroup": "00", "l2Id": "09492374", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488867-000", "priceGroup": "00", "l2Id": "09492425", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488867-000", "priceGroup": "00", "l2Id": "09492434", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E488935-000", "priceGroup": "01", "l2Id": "09561608", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489046-000", "priceGroup": "00", "l2Id": "09669666", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489121-000", "priceGroup": "00", "l2Id": "09877947", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690306", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690308", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690312", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489164-000", "priceGroup": "00", "l2Id": "09690315", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489145", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489146", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489190-000", "priceGroup": "00", "l2Id": "09489148", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489216-001", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E489217-000", "priceGroup": "00", "field": "product_removed"}
+{"date": "2026-12-14", "category": "women", "productId": "E489252-000", "priceGroup": "00", "l2Id": "09628793", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489406-000", "priceGroup": "00", "l2Id": "09473808", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600782", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489557-000", "priceGroup": "00", "l2Id": "09600855", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E489580-000", "priceGroup": "00", "field": "product_added"}
+{"date": "2026-12-14", "category": "women", "productId": "E489684-000", "priceGroup": "00", "l2Id": "09651403", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E491104-000", "priceGroup": "00", "l2Id": "09642718", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E491104-000", "priceGroup": "00", "l2Id": "09642721", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E491104-000", "priceGroup": "00", "l2Id": "09642761", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E491292-000", "priceGroup": "00", "l2Id": "09797366", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E491365-000", "priceGroup": "00", "l2Id": "09817698", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E491735-000", "priceGroup": "00", "l2Id": "09875718", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E491735-000", "priceGroup": "00", "l2Id": "09875723", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E491735-000", "priceGroup": "00", "l2Id": "09875724", "field": "statusCode", "from": "STOCK_OUT", "to": "IN_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E492483-000", "priceGroup": "00", "l2Id": "09877926", "field": "statusCode", "from": "IN_STOCK", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E492483-000", "priceGroup": "00", "l2Id": "09877934", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E492484-000", "priceGroup": "00", "l2Id": "09877995", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E492529-000", "priceGroup": "00", "l2Id": "09896978", "field": "statusCode", "from": "IN_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E492545-000", "priceGroup": "00", "l2Id": "09883851", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E492585-000", "priceGroup": "00", "l2Id": "09858847", "field": "statusCode", "from": "LOW_STOCK", "to": "STOCK_OUT"}
+{"date": "2026-12-14", "category": "women", "productId": "E493371-000", "priceGroup": "00", "l2Id": "09896296", "field": "statusCode", "from": "STOCK_OUT", "to": "LOW_STOCK"}
+{"date": "2026-12-14", "category": "women", "productId": "E493521-000", "priceGroup": "00", "l2Id": "09885028", "field": "statusCode", "from": "LOW_STOCK", "to": "IN_STOCK"}
