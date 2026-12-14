@@ -37,6 +37,8 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
    (2026-12-14). Restoring `data_sync.yml` cron + Supabase sync step there,
    retiring direct-push `daily_scrape.yml`, then branch protection
    (Build+Vercel) after the first checked-merge cycle proves out.
+   Cutover committed 2026-12-14: cron restored, Supabase sync step added to
+   data_sync, direct-push daily_scrape retired; first full PR cycle dispatched.
 3. Rotate pasted secrets (Supabase secret key + DB password; GH classic token
    already invalid). Update Actions secrets via UI after rotation.
 4. Specced future: T16 per-store full coverage + map, T17 accounts

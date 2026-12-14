@@ -6,13 +6,8 @@ name: Daily Data Sync
 # exact head. GITHUB_TOKEN-authored PRs do not trigger checks, so GH_PAT is
 # used when configured (owner-managed secret; see plan ticket T2/O2).
 on:
-  # Schedule intentionally disabled until a valid GH_PAT secret is set (owner
-  # action O2 in the plan): without it, PRs created by GITHUB_TOKEN do not
-  # trigger CI checks and can never pass the checked-merge gate. The legacy
-  # daily-scrape direct-push workflow remains the scheduled freshness path
-  # until cutover. Restore the cron below when GH_PAT is valid:
-  #   schedule:
-  #     - cron: "17 3 * * *"
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       smoke:
@@ -96,3 +91,13 @@ jobs:
           fi
           git commit -m "data: checkpoint progress $(date +%Y-%m-%d)"
           git push origin HEAD:refs/heads/data-sync/$(date +%Y-%m-%d)
+      - name: Sync catalogue to Supabase (optional, if configured)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
+            echo "supabase secrets not configured; skipping"
+            exit 0
+          fi
+          python scripts/sync_supabase.py
