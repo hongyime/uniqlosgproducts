@@ -14,6 +14,7 @@ on:
       - ".github/workflows/ci.yml"
       - ".github/scripts/**"
       - ".github/branch-heartbeat.json"
+      - "data/**"
   push:
     branches: [main]
     paths:

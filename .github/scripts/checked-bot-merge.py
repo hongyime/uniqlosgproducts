@@ -11,7 +11,6 @@ refuses data-sync heads whose latest.json has fewer than MIN_PRODUCTS
 products, so a smoke dry-run can never overwrite the full catalogue.
 """
 import argparse
-import base64
 import json
 import os
 from pathlib import Path
@@ -116,12 +115,14 @@ def gh_pages(endpoint):
 
 
 def fetch_latest_products(repo, ref):
-    """Product count in data/latest.json at ref; raises on any failure (fail-closed)."""
-    payload = gh('api', f'repos/{repo}/contents/data/latest.json?ref={ref}')
-    if payload.get('encoding') != 'base64' or not payload.get('content'):
-        raise RuntimeError('latest.json content unavailable')
-    data = json.loads(base64.b64decode(payload['content']).decode('utf-8'))
-    products = data.get('products')
+    """Product count in data/latest.json at ref; raises on any failure (fail-closed).
+
+    Uses the raw media type: the Contents API inline base64 form caps at
+    1 MB and latest.json is ~7 MB (encoding comes back "none").
+    """
+    data = gh('api', '-H', 'Accept: application/vnd.github.raw',
+              f'repos/{repo}/contents/data/latest.json?ref={ref}')
+    products = data.get('products') if isinstance(data, dict) else None
     if not isinstance(products, list):
         raise RuntimeError('latest.json has no products list')
     return len(products)
