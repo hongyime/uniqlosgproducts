@@ -39,6 +39,10 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
    (Build+Vercel) after the first checked-merge cycle proves out.
    Cutover committed 2026-12-14: cron restored, Supabase sync step added to
    data_sync, direct-push daily_scrape retired; first full PR cycle dispatched.
+   Cycle 1 (run 49295587216): scrape+validate perfect (2,051 @100% photos) but
+   branch push rejected — commit based on pre-cutover main would reintroduce
+   the deleted workflow file (App token lacks workflows scope). Fix: bot
+   rebases onto origin main before branch push (same guard as daily scrape).
 3. Rotate pasted secrets (Supabase secret key + DB password; GH classic token
    already invalid). Update Actions secrets via UI after rotation.
 4. Specced future: T16 per-store full coverage + map, T17 accounts

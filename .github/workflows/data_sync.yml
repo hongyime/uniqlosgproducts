@@ -75,6 +75,7 @@ jobs:
             BRANCH="data-sync/$(date +%Y-%m-%d)"
             TITLE="Auto-sync UniQlo SG catalogue $(date +%Y-%m-%d)"
           fi
+          git pull --rebase origin main
           git push --force origin HEAD:refs/heads/$BRANCH
           gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]' \
             || gh pr create --base main --head "$BRANCH" --title "$TITLE" \
@@ -90,6 +91,7 @@ jobs:
             exit 0
           fi
           git commit -m "data: checkpoint progress $(date +%Y-%m-%d)"
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/data-sync/$(date +%Y-%m-%d)
       - name: Sync catalogue to Supabase (optional, if configured)
         env:
