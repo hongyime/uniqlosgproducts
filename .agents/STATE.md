@@ -28,6 +28,23 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
 - **Tests:** 62 unit tests (scraper/history/validator/checked-merge/heartbeat/
   face-backstop), CI runs unit + committed-data validation + live smoke (5/cat).
 
+## Update 2026-12-14 — accounts/alerts/store-stock (T16–T19)
+
+- T16: per-store fetch path proven at full breadth (one variant × all 30 store
+  names via fetch_store_stock); watchlist-driven store checks live in
+  eval_watchlist.py (cap 2000 fetches/run) writing store_stock_snapshot;
+  NG_STORE stockStatus (observed 1/30 stores) labelled "not carried" in viewer.
+  Catalogue-wide bulk per-store remains sample-flag only (volume math in §7).
+- T17: Supabase Auth magic-link in the viewer (publishable key client-side,
+  RLS owner-only watchlist/alert_events); detail dialog gains Watch button +
+  optional target price + store-alert toggle; watchlist panel with alerts.
+- T18: eval_watchlist.py runs daily after sync — price-target, back-in-stock
+  (vs history.jsonl), and store-stock transition alerts; DB-unique dedupe +
+  optional Redis NX. Email delivery NOT wired (no provider creds yet).
+- T19: Redis env contract only (UPSTASH_REDIS_REST_URL/TOKEN unset → fail-open
+  DB dedupe). Migration 20261214_accounts_alerts.sql applied + RLS verified
+  (anon reads zero watchlist rows).
+
 ## Next / blocked
 
 1. Colour/chip rescrape LANDED (run 49184264849): 2,061 products, photos
