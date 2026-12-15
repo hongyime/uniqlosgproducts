@@ -293,7 +293,7 @@
         <label><input type="checkbox" id="watch-store" /> Also alert on in-store stock</label>
         <button type="button" class="chip watch-btn" id="watch-add" data-key="${p.category}:${p.productId}:${p.priceGroup}">Watch this product</button>
       </div>
-      ${p.variants.some((v) => v.storeStock && v.storeStock.length) ? `<p class="table-note"><strong>In-store availability (sampled flagship stores):</strong><br>${p.variants.filter((v) => v.storeStock && v.storeStock.length).map((v) => `${colourLabel(v)} · ${sizeLabel(v)} — ${v.storeStock.map((s) => `${esc(s.storeName)}: ${esc(String(s.stockStatus).replace(/_/g, " ").toLowerCase())}`).join(", ")}`).join("<br>")}</p>` : ""}`;
+      ${p.variants.some((v) => v.storeStock && v.storeStock.length) ? `<p class="table-note"><strong>In-store availability (sampled flagship stores):</strong><br>${p.variants.filter((v) => v.storeStock && v.storeStock.length).map((v) => `${colourLabel(v)} · ${sizeLabel(v)} — ${v.storeStock.map((s) => `${esc(s.storeName)}: ${esc(storeStatusLabel(s.stockStatus))}`).join(", ")}`).join("<br>")}</p>` : ""}`;
     detail.showModal();
   }
 

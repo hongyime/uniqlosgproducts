@@ -32,7 +32,8 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
 
 - T16: per-store fetch path proven at full breadth (one variant × all 30 store
   names via fetch_store_stock); watchlist-driven store checks live in
-  eval_watchlist.py (cap 2000 fetches/run) writing store_stock_snapshot.
+  eval_watchlist.py (cap 2000 fetches/run) writing store_stock_snapshot;
+  NG_STORE stockStatus (observed 1/30 stores) labelled "not carried" in viewer.
   Catalogue-wide bulk per-store remains sample-flag only (volume math in §7).
 - T17: Supabase Auth magic-link in the viewer (publishable key client-side,
   RLS owner-only watchlist/alert_events); detail dialog gains Watch button +
