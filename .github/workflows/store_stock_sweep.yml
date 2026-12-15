@@ -1,9 +1,10 @@
 name: Store Stock Sweep
 
-# Full per-store catalogue sweep (ticket T16): 120 parallel shards
-# (30 stores x 4 categories), serial inside each shard at courtesy pace.
-# The merge job combines shards into data/store-stock.json and opens a
-# data-sync PR, which checked-bot-merge merges when Build+Vercel pass.
+# Full per-store catalogue sweep (ticket T16, chunked design 2026-12-15):
+# 210 parallel shards (30 stores x 7 l2Id-chunks of 4,000), serial inside
+# each shard at courtesy pace (~90 min/job). The merge job runs always(),
+# refuses <50% coverage, combines shards into data/store-stock.json and
+# opens a data-sync PR, which checked-bot-merge merges when Build+Vercel pass.
 on:
   schedule:
     - cron: "23 5 * * *"
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        category: [women, men, kids, baby]
+        chunk-index: [0, 1, 2, 3, 4, 5, 6]
         store-index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
     steps:
       - uses: actions/checkout@v7
@@ -35,20 +36,22 @@ jobs:
         run: |
           python scripts/fetch_store_stock_shard.py \
             --store-index ${{ matrix.store-index }} \
-            --category ${{ matrix.category }} \
-            --out "shard-${{ matrix.store-index }}-${{ matrix.category }}.jsonl" \
-            --meta-out "shard-${{ matrix.store-index }}-${{ matrix.category }}.meta.json"
+            --chunk-index ${{ matrix.chunk-index }} \
+            --chunk-size 4000 \
+            --out "shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.jsonl" \
+            --meta-out "shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.meta.json"
       - if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: store-stock-${{ matrix.store-index }}-${{ matrix.category }}
+          name: store-stock-${{ matrix.store-index }}-${{ matrix.chunk-index }}
           path: |
-            shard-${{ matrix.store-index }}-${{ matrix.category }}.jsonl
-            shard-${{ matrix.store-index }}-${{ matrix.category }}.meta.json
+            shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.jsonl
+            shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.meta.json
           retention-days: 3
 
   merge:
     needs: sweep
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -83,4 +86,4 @@ jobs:
           git push --force origin HEAD:refs/heads/$BRANCH
           gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]' \
             || gh pr create --base main --head "$BRANCH" --title "Auto-sync store stock $(date +%Y-%m-%d)" \
-                 --body "Full per-store stock sweep (30 stores x catalogue). Merges via checked-bot-merge when Build and Vercel checks pass on the exact head."
+                 --body "Full per-store stock sweep (30 stores x catalogue, chunked). Merges via checked-bot-merge when Build and Vercel checks pass on the exact head. Coverage recorded in data/store-stock.json coverage_fraction."

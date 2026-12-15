@@ -64,6 +64,15 @@ def main() -> int:
         raise SystemExit(f"no shards found in {args.shards_dir}")
 
     merged = combine(shards, stores)
+    expected_l2 = len({
+        str(v.get("l2Id"))
+        for p in json.loads((args.data_dir / "latest.json").read_text(encoding="utf-8")).get("products") or []
+        for v in p.get("variants") or []
+    })
+    fraction = (len(merged["stock"]) / expected_l2) if expected_l2 else 0.0
+    merged["coverage_fraction"] = round(fraction, 4)
+    if fraction < 0.5:
+        raise SystemExit(f"coverage too low ({fraction:.2f} of {expected_l2} l2Ids); refusing partial sweep")
     out = args.out or (args.data_dir / "store-stock.json")
     out.write_text(json.dumps(merged, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({"shards": len(shards), "l2ids": len(merged["stock"]), "out": str(out)}))

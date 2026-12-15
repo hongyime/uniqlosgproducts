@@ -31,6 +31,22 @@ def status_char(status: object) -> str:
     return STATUS_CHARS.get(str(status), "N")
 
 
+def select_all_l2ids(payload: dict) -> dict[str, str]:
+    """Global unique l2Id -> priceGroup (first occurrence), sorted by l2Id.
+
+    Women/men copies of a shared listing carry identical l2Ids, so the
+    catalogue-wide sweep dedupes across categories (27,640 unique of
+    33,638 variant rows measured 2026-12-15).
+    """
+    seen: dict[str, str] = {}
+    for p in payload.get("products") or []:
+        for v in p.get("variants") or []:
+            l2_id = str(v.get("l2Id"))
+            if l2_id and l2_id not in seen:
+                seen[l2_id] = str(p.get("priceGroup"))
+    return {k: seen[k] for k in sorted(seen)}
+
+
 def select_l2ids(payload: dict, category: str) -> dict[str, str]:
     """Unique l2Id -> priceGroup (first occurrence) for one category."""
     seen: dict[str, str] = {}
@@ -47,7 +63,8 @@ def select_l2ids(payload: dict, category: str) -> dict[str, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store-index", type=int, required=True)
-    parser.add_argument("--category", required=True, choices=sorted(sq.CATEGORIES))
+    parser.add_argument("--chunk-index", type=int, required=True)
+    parser.add_argument("--chunk-size", type=int, default=4000)
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--meta-out", type=Path, required=True)
@@ -58,7 +75,9 @@ def main() -> int:
     store = stores[args.store_index]
     store_id = str(store.get("locationId"))
     store_name = str(store.get("name"))
-    selected = select_l2ids(payload, args.category)
+    all_l2ids = select_all_l2ids(payload)
+    start = args.chunk_index * args.chunk_size
+    selected = dict(list(all_l2ids.items())[start:start + args.chunk_size])
 
     session = requests.Session(impersonate="chrome")
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -69,12 +88,13 @@ def main() -> int:
             fh.write(json.dumps({"l2Id": l2_id, "char": char}) + "\n")
             fh.flush()
             if (i + 1) % 500 == 0:
-                print(f"shard {args.category}/{store_name}: {i + 1}/{len(selected)}", flush=True)
+                print(f"shard store{args.store_index}/chunk{args.chunk_index} ({store_name}): {i + 1}/{len(selected)}", flush=True)
     meta = {
         "storeIndex": args.store_index,
         "storeId": store_id,
         "storeName": store_name,
-        "category": args.category,
+        "chunkIndex": args.chunk_index,
+        "chunkSize": args.chunk_size,
         "complete": True,
         "rows": len(selected),
         "generated_at": datetime.now(timezone.utc).isoformat(),
