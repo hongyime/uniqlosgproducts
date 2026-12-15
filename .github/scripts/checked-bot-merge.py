@@ -24,7 +24,7 @@ BOTS = {
 }
 
 DATA_SYNC_PREFIX = 'data-sync/'
-ALLOWED_DATA_FILES = {'data/latest.json', 'data/stores.json', 'data/history.jsonl'}
+ALLOWED_DATA_FILES = {'data/latest.json', 'data/stores.json', 'data/history.jsonl', 'data/store-stock.json'}
 MIN_PRODUCTS = 500
 REQUIRED_BY_GROUP = {'data-sync': ('Build', 'Vercel')}
 

@@ -52,7 +52,7 @@ class DataSyncDecisionTests(unittest.TestCase):
             pr or make_pr(), required if required is not None else passing_required(),
             checks if checks is not None else passing_checks(), HEAD, set(),
             group="data-sync",
-            files=files if files is not None else ["data/latest.json", "data/stores.json"],
+            files=files if files is not None else ["data/latest.json", "data/stores.json", "data/store-stock.json"],
             latest_products=latest_products,
         )
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Evaluate watchlist alerts against the daily snapshot (tickets T17-T19).
 
-Runs in the daily data-sync workflow after the Supabase mirror sync:
-price-target hits, back-in-stock transitions (vs history.jsonl), and
-per-store availability for store_alert watches (T16 path: one
+Runs in the daily data-sync workflow after the catalogue snapshot lands
+on main: price-target hits, back-in-stock transitions (vs history.jsonl),
+and per-store availability for store_alert watches (T16 path: one
 /l2s/{l2Id}/stores call per store name, bounded by MAX_STORE_FETCHES).
 Alerts land in public.alert_events (DB unique on watch+type+date is the
 hard dedupe; Upstash Redis SET NX is an optional first line when
@@ -12,6 +12,8 @@ constraint). No env for Supabase -> skip cleanly (exit 0).
 
 Stdlib only, except the default store fetcher which lazily imports the
 scraper (curl_cffi) — tests inject fakes for both REST and store fetches.
+This module owns its small REST client (the catalogue mirror sync was
+retired 2026-12-15; Supabase is identity/alerts only now).
 """
 from __future__ import annotations
 
@@ -26,10 +28,46 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import sync_supabase as ss
-
 MAX_STORE_FETCHES = 2000
 REDIS_TTL_SECONDS = 172800
+BATCH_SIZE = 500
+
+
+def load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+class Rest:
+    """Minimal PostgREST client (secret key bypasses RLS for evaluator writes)."""
+
+    def __init__(self, base_url: str, secret_key: str):
+        self.base = base_url.rstrip("/")
+        self.key = secret_key
+
+    def request(self, method: str, path: str, *, query: str = "", body=None, prefer: str = "") -> object:
+        url = f"{self.base}/rest/v1/{path}" + (f"?{query}" if query else "")
+        data = json.dumps(body).encode() if body is not None else None
+        req = urllib.request.Request(url, data=data, method=method)
+        req.add_header("apikey", self.key)
+        req.add_header("Authorization", f"Bearer {self.key}")
+        req.add_header("Content-Type", "application/json")
+        if prefer:
+            req.add_header("Prefer", prefer)
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read().decode()
+            return json.loads(raw) if raw else None
+
+    def fetch(self, table: str, select: str) -> list[dict]:
+        return self.request("GET", table, query=f"select={select}&limit=100000") or []
+
+    def upsert(self, table: str, rows: list[dict], on_conflict: str, *, ignore_duplicates: bool = False) -> int:
+        if not rows:
+            return 0
+        prefer = "resolution=ignore-duplicates" if ignore_duplicates else "resolution=merge-duplicates"
+        for start in range(0, len(rows), BATCH_SIZE):
+            self.request("POST", table, query=f"on_conflict={on_conflict}",
+                         body=rows[start:start + BATCH_SIZE], prefer=prefer)
+        return len(rows)
 
 
 class RedisDedupe:
@@ -193,9 +231,9 @@ def main() -> int:
     if not url or not key:
         print("SUPABASE_URL / SUPABASE_SECRET_KEY not set; skipping watchlist evaluation")
         return 0
-    payload = ss.load_json(args.data_dir / "latest.json")
+    payload = load_json(args.data_dir / "latest.json")
     today = str(payload.get("generated_at") or datetime.now(timezone.utc).date().isoformat())[:10]
-    rest = ss.Rest(url, key)
+    rest = Rest(url, key)
     summary = evaluate(
         rest, payload, last_status_map(args.data_dir / "history.jsonl"),
         redis=RedisDedupe.from_env(),

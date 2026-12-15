@@ -77,9 +77,9 @@ watchlist/stock-only feature is approved; it is not a courtesy-volume win.
 ## Status / open items
 
 **Live:** https://uniqlosgproducts.hong-yi.me · https://uniqlosgproducts.vercel.app
-(Vercel project `uniqlosgproducts`, auto-deploys from `main`. Data also mirrored to
-Supabase Postgres when `SUPABASE_URL`/`SUPABASE_SECRET_KEY` secrets are set — see
-`supabase/migrations/` and `scripts/sync_supabase.py`.)
+(Vercel project `uniqlosgproducts`, auto-deploys from `main`. Catalogue source of
+truth is git `data/`; Supabase holds only accounts/alerts data — see
+`supabase/migrations/` and `scripts/eval_watchlist.py`.)
 
 - Online stock + prices: live-probed 2026-12-13 (women 875 / men 776 / kids 220 / baby 138).
 - **Per-store pickup stock: endpoint not yet isolated** — PDP has a "Find in store" UI but

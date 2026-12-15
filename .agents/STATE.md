@@ -90,3 +90,16 @@ ticket plan in `.agents/tickets/2026-12-13-smucourses-maturity-launch/tickets.md
 
 Enable hooks per clone: `git config core.hooksPath githooks` (hooks are
 executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
+
+## Update 2026-12-14 — full sweep + Supabase slim (owner decisions)
+
+- Owner chose: **full sharded per-store sweep**, **identity-only Supabase**,
+  **no email** (in-app alerts only). Executing both:
+- Sweep: `store_stock_sweep.yml` 120 matrix shards (30 stores × 4 categories,
+  serial per shard, ~2–3 h wall) → merge job → `data/store-stock.json`
+  (compact 1-char-per-store encoding, ~1–2 MB) → `data-sync/store-stock-<date>`
+  PR → checked merge (allowlist extended). Viewer lazy-loads it in detail dialog.
+- Slim: catalogue mirror tables dropped (migration 20261215, applied post-merge),
+  daily mirror sync step removed, `sync_supabase.py` retired (eval_watchlist
+  owns its REST client). Supabase now holds only watchlist/alert_events/
+  store_stock_snapshot. Git remains the sole catalogue source of truth.
