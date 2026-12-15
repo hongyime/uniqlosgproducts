@@ -15,6 +15,7 @@ on:
       - ".github/scripts/**"
       - ".github/branch-heartbeat.json"
       - "data/**"
+      - ".agents/**"
   push:
     branches: [main]
     paths:
