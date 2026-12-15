@@ -34,6 +34,18 @@ class SelectL2IdsTests(unittest.TestCase):
         self.assertEqual(shard.status_char(None), "N")
 
 
+class SelectAllTests(unittest.TestCase):
+    def test_global_unique_sorted_first_price_group_wins(self):
+        payload = {"products": [
+            product("women", "E1", "01", ["L2", "L1"]),
+            product("men", "E1", "00", ["L1", "L3"]),
+            product("kids", "E2", "00", ["L4"]),
+        ]}
+        got = shard.select_all_l2ids(payload)
+        self.assertEqual(got, {"L1": "01", "L2": "01", "L3": "00", "L4": "00"})
+        self.assertEqual(list(got), ["L1", "L2", "L3", "L4"])
+
+
 class CombineTests(unittest.TestCase):
     STORES = [{"locationId": "111", "name": "Alpha", "latitude": "1", "longitude": "2"},
               {"locationId": "222", "name": "Beta", "latitude": "3", "longitude": "4"}]

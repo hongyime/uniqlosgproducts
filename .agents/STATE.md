@@ -103,3 +103,8 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   daily mirror sync step removed, `sync_supabase.py` retired (eval_watchlist
   owns its REST client). Supabase now holds only watchlist/alert_events/
   store_stock_snapshot. Git remains the sole catalogue source of truth.
+- Correction (2026-12-15): the 120-job category×store sweep was cancelled at
+  ~100 min with zero completions (women alone = 17,069 unique l2Ids ≈ 5–8 h/job
+  > 350 min cap). Redesigned chunked: global unique l2Ids (27,640) in 7 chunks
+  of 4,000 × 30 stores = 210 jobs (~90 min each, ~15 h wall at 20-way
+  concurrency); merge runs always() and refuses <50% coverage.
