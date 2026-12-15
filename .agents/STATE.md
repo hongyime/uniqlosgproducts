@@ -108,15 +108,10 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   > 350 min cap). Redesigned chunked: global unique l2Ids (27,640) in 7 chunks
   of 4,000 × 30   stores = 210 jobs (~90 min each, ~15 h wall at 20-way
   concurrency); merge runs always() and refuses <50% coverage.
-<<<<<<< HEAD
 - Chunked sweep dispatched 2026-12-15T06:34Z (run 49480321915): first shards
   completed clean at ~112 min/job (4000 rows, complete metas verified);
   full completion ETA ~18 h wall → merge job auto-PRs data/store-stock.json
   through checked merge. Daily 05:23Z cron queues behind it (concurrency
-  group), so sweeps roll continuously once landed.
-=======
-- Chunked sweep dispatched 2026-12-15T06:34Z (run 49480321915); first shards
-  verified (complete metas, 4,000 rows, ~112 min/job, ETA ~18 h wall).
-  CI PR paths now include `.agents/**` so docs PRs get the required Build
-  check (this PR bootstrap admin-merged once, see JOURNAL).
->>>>>>> 130ccb5 (fix: CI PR paths include .agents so docs PRs can pass Build gate)
+  group), so sweeps roll continuously once landed. CI PR paths now include
+  `.agents/**` so docs PRs get the required Build check (this PR bootstrap
+  admin-merged once, see JOURNAL).
