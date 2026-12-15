@@ -3,6 +3,8 @@
 -- Identity: (category, product_id, price_group) — the same listing can exist
 -- under both women and men; variants are unique per (category, l2_id).
 -- Apply with psql or the Supabase SQL editor. No secrets live in this file.
+-- NOTE (2026-12-15): catalogue tables dropped by 20261215_drop_catalogue_mirror.sql
+-- (identity-only slimming); kept for history. Fresh installs should skip this file.
 
 create extension if not exists pgcrypto;
 

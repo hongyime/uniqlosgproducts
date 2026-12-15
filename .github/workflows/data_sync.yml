@@ -93,16 +93,6 @@ jobs:
           git commit -m "data: checkpoint progress $(date +%Y-%m-%d)"
           git pull --rebase origin main
           git push origin HEAD:refs/heads/data-sync/$(date +%Y-%m-%d)
-      - name: Sync catalogue to Supabase (optional, if configured)
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
-        run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_SECRET_KEY" ]; then
-            echo "supabase secrets not configured; skipping"
-            exit 0
-          fi
-          python scripts/sync_supabase.py
       - name: Evaluate watchlist alerts (optional, if configured)
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}

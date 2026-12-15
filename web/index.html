@@ -189,6 +189,39 @@
     return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo ? withPrice.price : null };
   }
 
+  function titleCase(s) { return String(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); }
+  function colourLabel(v) {
+    return v.colorName ? `${titleCase(v.colorName)} (${esc(v.color)})` : `Colour ${esc(v.color)}`;
+  }
+  function sizeLabel(v, category) {
+    return (category === "kids" || category === "baby") && /^\d+$/.test(String(v.size)) ? `${esc(v.size)} cm` : esc(v.size);
+  }
+  let storeStockPromise = null;
+  function loadStoreStockFor(p) {
+    const el = document.getElementById("store-stock-live");
+    if (!el) return;
+    el.textContent = "Loading store availability…";
+    if (!storeStockPromise) {
+      storeStockPromise = fetchData(["../data/store-stock.json", "./data/store-stock.json", "/data/store-stock.json"]).catch(() => null);
+    }
+    storeStockPromise.then((sd) => {
+      const target = document.getElementById("store-stock-live");
+      if (!target) return;
+      if (!sd || !sd.stock) { target.textContent = ""; return; }
+      const lines = [];
+      for (const v of p.variants) {
+        const encoded = sd.stock[String(v.l2Id)];
+        if (!encoded) continue;
+        const inStock = [], low = [];
+        sd.stores.forEach((s, i) => { if (encoded[i] === "I") inStock.push(s.name); else if (encoded[i] === "L") low.push(s.name); });
+        lines.push(`${colourLabel(v)} · ${sizeLabel(v, p.category)} — in stock: ${inStock.join(", ") || "none"}${low.length ? ` · low stock: ${low.join(", ")}` : ""}`);
+      }
+      target.innerHTML = lines.length
+        ? `<strong>Store availability (all 30 stores, ${esc((sd.generated_at || "").slice(0, 10))}):</strong><br>${lines.join("<br>")}`
+        : "";
+    });
+  }
+
   function storeStatusLabel(s) {
     return ({ "IN_STOCK": "in stock", "LOW_STOCK": "low stock", "OUT_OF_STOCK": "out of stock", "NG_STORE": "not carried" })[s] || String(s ?? "").replace(/_/g, " ").toLowerCase();
   }
@@ -253,9 +286,6 @@
     lastTrigger = trigger;
     const { now, was } = priceOf(p);
     const name = p.name ?? p.productId;
-    const titleCase = (s) => String(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-    const colourLabel = (v) => v.colorName ? `${titleCase(v.colorName)} (${esc(v.color)})` : `Colour ${esc(v.color)}`;
-    const sizeLabel = (v) => (p.category === "kids" || p.category === "baby") && /^\d+$/.test(String(v.size)) ? `${esc(v.size)} cm` : esc(v.size);
     const stockLabel = (v) => {
       const qty = v.quantity != null ? ` (${esc(v.quantity)} online)` : "";
       if (v.statusCode === "IN_STOCK") return `In stock${qty}`;
@@ -267,7 +297,7 @@
       const inStock = v.statusCode === "IN_STOCK";
       return `<tr>
         <td>${colourLabel(v)}</td>
-        <td>${sizeLabel(v)}</td>
+        <td>${sizeLabel(v, p.category)}</td>
         <td class="num">${v.promo != null ? `<span class="was">${fmt(v.price)}</span><span class="sale">${fmt(v.promo)}</span>` : fmt(v.price)}</td>
         <td class="${inStock ? "in" : ""}">${stockLabel(v)}</td>
         <td class="sku">${esc(v.l2Id)}</td>
@@ -288,13 +318,15 @@
         </table>
       </div>
       <p class="table-note">${p.variants.length} variant${p.variants.length === 1 ? "" : "s"}. Prices include GST.</p>
+      <div id="store-stock-live" class="table-note"></div>
       <div class="watch-row">
         <input type="number" id="watch-target" placeholder="Target price $ (optional)" min="0" step="0.10" aria-label="Target price in dollars (optional)" />
         <label><input type="checkbox" id="watch-store" /> Also alert on in-store stock</label>
         <button type="button" class="chip watch-btn" id="watch-add" data-key="${p.category}:${p.productId}:${p.priceGroup}">Watch this product</button>
       </div>
-      ${p.variants.some((v) => v.storeStock && v.storeStock.length) ? `<p class="table-note"><strong>In-store availability (sampled flagship stores):</strong><br>${p.variants.filter((v) => v.storeStock && v.storeStock.length).map((v) => `${colourLabel(v)} · ${sizeLabel(v)} — ${v.storeStock.map((s) => `${esc(s.storeName)}: ${esc(storeStatusLabel(s.stockStatus))}`).join(", ")}`).join("<br>")}</p>` : ""}`;
+      ${p.variants.some((v) => v.storeStock && v.storeStock.length) ? `<p class="table-note"><strong>In-store availability (sampled flagship stores):</strong><br>${p.variants.filter((v) => v.storeStock && v.storeStock.length).map((v) => `${colourLabel(v)} · ${sizeLabel(v, p.category)} — ${v.storeStock.map((s) => `${esc(s.storeName)}: ${esc(storeStatusLabel(s.stockStatus))}`).join(", ")}`).join("<br>")}</p>` : ""}`;
     detail.showModal();
+    loadStoreStockFor(p);
   }
 
   document.getElementById("grid").addEventListener("click", (e) => {
