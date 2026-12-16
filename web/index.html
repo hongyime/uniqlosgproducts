@@ -7,103 +7,114 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ED1D24'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='17' font-weight='700' fill='white' text-anchor='middle'%3EU%3C/text%3E%3C/svg%3E" />
 <meta name="description" content="Daily snapshot of the UniQlo Singapore catalogue: packshot photos, prices and per-variant stock. Unofficial tracker, refreshed daily." />
 <style>
-  /* Design tokens: UniQlo-theory principles, original implementation.
-     No UniQlo logo, fonts, imagery or copy. See DESIGN.md. */
+  /* Original, tracker-first night-market system. See DESIGN.md. */
   :root {
-    --canvas: #fff; --surface: #f5f5f5; --ink: #1a1a1a; --body: #333;
-    --muted: #666; --faint: #999; --line: #e0e0e0; --border: #ccc;
-    --signal: #d32820; --success: #1a8917;
+    --canvas: #12130f; --surface: #1b1d17;
+    --ink: #f3f1e8; --body: #d2d0c6; --muted: #a6aa9a; --faint: #848a7c;
+    --line: #3d4237; --border: #646b5a; --signal: #ff765c; --success: #b7dc6d;
+    --accent: #f4c95d; --danger: #ff9d89;
     --font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-    --t-fast: 150ms; --t-mid: 250ms; --t-slow: 350ms;
-    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 24px;
+    --t-fast: 150ms; --t-mid: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: var(--font); background: var(--canvas); color: var(--ink); }
+  html { background: var(--canvas); }
+  body { margin: 0; min-width: 320px; font-family: var(--font); background: var(--canvas); color: var(--ink); }
   .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  :where(button, input, select, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  :where(button, input, select, summary, a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  button, input, select { font: inherit; }
+  button { color: inherit; }
 
-  header { position: sticky; top: 0; z-index: 10; background: var(--canvas); border-bottom: 1px solid var(--line); }
-  .bar { max-width: 1280px; margin: 0 auto; padding: 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  h1 { font-size: 20px; line-height: 1.2; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
-  .meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(18,19,15,.98); border-bottom: 1px solid var(--line); }
+  .masthead, .shelf, main, footer { max-width: 1360px; margin: 0 auto; }
+  .masthead { padding: var(--space-3); display: grid; grid-template-columns: 1fr auto; gap: var(--space-2) var(--space-4); align-items: center; }
+  .eyebrow { margin: 0 0 3px; color: var(--accent); font: 700 10px/1.2 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+  h1 { font-size: clamp(19px, 3vw, 26px); line-height: 1; font-weight: 750; margin: 0; letter-spacing: -.04em; text-transform: uppercase; }
+  .meta { color: var(--muted); font: 12px/1.35 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
 
-  .tools, .filters { max-width: 1280px; margin: 0 auto; padding: 0 16px 12px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-  .tools { padding-bottom: 8px; }
+  .shelf { padding: 0 var(--space-3) var(--space-3); display: grid; gap: var(--space-1); }
+  .tools, .filters { display: flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
   .tools input[type="search"], .tools select {
-    font: inherit; font-size: 14px; color: var(--ink); background: var(--canvas);
-    border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 12px;
+    font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--border);
+    border-radius: 0; min-height: 44px; padding: 8px 12px;
   }
   .tools input[type="search"] { flex: 1 1 240px; min-width: 0; }
   .tools select { flex: 0 0 auto; }
   .tools .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
 
-  .chip { font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--canvas); border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 16px; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
-  .chip:hover { border-color: var(--ink); }
-  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--border); border-radius: 0; min-height: 44px; padding: 8px 13px; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+  .chip:hover { border-color: var(--accent); color: var(--accent); }
+  .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #171812; }
+  .chip:disabled { cursor: wait; opacity: .55; }
 
-  main { max-width: 1280px; margin: 0 auto; padding: 24px 16px 48px; }
-  .grid { display: grid; gap: 24px 16px; grid-template-columns: repeat(2, 1fr); }
-  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  main { padding: var(--space-4) var(--space-3) 64px; }
+  .result-bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-3); border-bottom: 1px solid var(--line); padding-bottom: var(--space-2); }
+  .result-count { margin: 0; color: var(--ink); font: 700 13px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .result-note { color: var(--muted); font-size: 12px; }
+  .grid { display: grid; gap: 32px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 16px; } }
   @media (min-width: 1024px) {
-    .grid { grid-template-columns: repeat(4, 1fr); }
-    .bar, .tools, .filters, main { padding-left: 24px; padding-right: 24px; }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 20px; }
+    .masthead, .shelf, main, footer { padding-left: 24px; padding-right: 24px; }
   }
 
-  .card { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; appearance: none; }
+  .card { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; appearance: none; }
   .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); transition: opacity var(--t-fast) var(--ease); }
-  .card:hover img { opacity: .9; }
-  .card .body { padding-top: 8px; }
-  .no-photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 3/4; background: var(--surface); color: var(--muted); font-size: 12px; }
-  .name { display: block; font-size: 14px; line-height: 1.4; font-weight: 600; color: var(--ink); margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
-  .category { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 4px 0 0; overflow-wrap: anywhere; }
-  .price { display: block; font-size: 18px; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 0; }
+  .card:hover img { opacity: .78; }
+  .card .body { display: block; padding-top: var(--space-2); border-top: 1px solid transparent; transition: border-color var(--t-fast) var(--ease); }
+  .card:hover .body { border-color: var(--accent); }
+  .no-photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 3/4; background: var(--surface); color: var(--muted); font: 12px var(--mono); }
+  .name { display: block; font-size: 14px; line-height: 1.3; font-weight: 750; color: var(--ink); margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
+  .category { display: block; font: 700 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 7px 0 0; overflow-wrap: anywhere; }
+  .price { display: block; font: 700 20px/1.1 var(--mono); font-variant-numeric: tabular-nums; margin: 9px 0 0; }
   .price .was { color: var(--faint); font-weight: 400; font-size: 14px; text-decoration: line-through; margin-right: 6px; }
   .price .sale { color: var(--signal); }
-  .stock { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin: 4px 0 0; }
+  .stock { display: block; font: 11px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; margin: 7px 0 0; }
   .stock.in { color: var(--success); }
-  .status { color: var(--body); font-size: 14px; padding: 24px 0; }
-  .status button { font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 16px; cursor: pointer; margin-left: 8px; }
+  .status { color: var(--body); font-size: 14px; padding: var(--space-4) 0; }
+  .status[data-state="error"] { color: var(--danger); }
+  .status button { margin: 8px 0 0; }
 
-  dialog { width: min(92vw, 640px); max-height: 88vh; padding: 0; border: 1px solid var(--line); border-radius: 2px; background: var(--canvas); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.18); }
-  dialog::backdrop { background: rgba(0,0,0,.5); }
-  .detail-inner { padding: 20px 24px 28px; max-height: 88vh; overflow: auto; }
+  dialog { width: min(94vw, 760px); max-height: 88vh; padding: 0; border: 1px solid var(--border); border-radius: 0; background: var(--canvas); color: var(--ink); box-shadow: 0 18px 70px rgba(0,0,0,.55); }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  .detail-inner { padding: 20px 20px 28px; max-height: 88vh; overflow: auto; }
   .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .close { flex: 0 0 auto; width: 44px; height: 44px; font: inherit; font-size: 22px; line-height: 1; color: var(--ink); background: var(--canvas); border: 1px solid var(--border); border-radius: 2px; cursor: pointer; }
+  .close { flex: 0 0 auto; width: 44px; height: 44px; font-size: 22px; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--border); border-radius: 0; cursor: pointer; }
   .detail-img { display: block; width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); margin: 16px 0; }
-  .detail-name { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
-  .detail-cat { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 6px 0 0; }
-  .detail-price { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 10px 0 0; }
+  .detail-name { font-size: clamp(22px, 5vw, 32px); line-height: 1.05; font-weight: 750; margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
+  .detail-cat { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 8px 0 0; }
+  .detail-price { font: 700 26px/1 var(--mono); font-variant-numeric: tabular-nums; margin: 14px 0 0; }
   .table-wrap { overflow-x: auto; margin-top: 20px; }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  th { font: 700 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
   td.num { font-variant-numeric: tabular-nums; }
   td.sku { color: var(--muted); font-size: 11px; }
   td.in { color: var(--success); }
   .table-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
 
-  details.stores { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 8px; }
-  details.stores summary { cursor: pointer; font-weight: 700; font-size: 14px; min-height: 44px; display: flex; align-items: center; list-style: none; }
+  details.stores, .watchpanel { border-top: 1px solid var(--line); margin-top: 48px; padding-top: 8px; }
+  details.stores summary, .watchpanel summary { cursor: pointer; font-weight: 750; font-size: 14px; min-height: 44px; display: flex; align-items: center; list-style: none; text-transform: uppercase; letter-spacing: .04em; }
   details.stores summary::-webkit-details-marker { display: none; }
   .store-list { list-style: none; margin: 8px 0 0; padding: 0; }
   .store-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
   .store-name { display: block; font-weight: 600; font-size: 14px; }
   .store-addr { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  a { color: var(--accent); }
 
   .auth { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .auth-form { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .auth-form input { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 2px; width: min(260px, 70vw); }
+  .auth-form input, .watch-row input[type="number"] { font-size: 14px; min-height: 44px; padding: 8px 12px; color: var(--ink); background: var(--surface); border: 1px solid var(--border); border-radius: 0; width: min(260px, 70vw); }
   .auth-user { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
-  .watchpanel { border-top: 1px solid var(--line); padding: 12px 0; }
-  .watchpanel summary { cursor: pointer; font-weight: 700; font-size: 14px; min-height: 44px; display: flex; align-items: center; }
   .watch-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
   .alert-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
   .alert-item.unread { font-weight: 600; }
   .watch-btn { margin-top: 12px; }
   .watch-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-  .watch-row input[type="number"] { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 2px; width: 140px; }
+  .watch-row input[type="number"] { width: 178px; }
   .watch-row label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
-  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; max-width: 1280px; margin: 0 auto; padding: 16px 24px 32px; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 20px var(--space-3) 32px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
   }
@@ -111,48 +122,59 @@
 </head>
 <body>
 <header>
-  <div class="bar">
-    <h1>UniQlo SG Products</h1>
+  <div class="masthead">
+    <div>
+      <p class="eyebrow">Singapore / daily signal</p>
+      <h1>Catalogue after dark</h1>
+    </div>
     <div class="meta" id="meta">loading data/latest.json …</div>
     <div class="auth" id="auth-area">
       <button type="button" class="chip" id="auth-btn">Sign in</button>
       <span class="auth-form" id="auth-form" hidden>
+        <label class="vh" for="auth-email">Email address for sign-in link</label>
         <input type="email" id="auth-email" placeholder="Email for sign-in link" autocomplete="email" />
         <button type="button" class="chip" id="auth-send">Email me a link</button>
       </span>
-      <span class="auth-user" id="auth-msg"></span>
+      <span class="auth-user" id="auth-msg" role="status" aria-live="polite"></span>
       <span class="auth-user" id="auth-user" hidden></span>
       <button type="button" class="chip" id="auth-out" hidden>Sign out</button>
     </div>
   </div>
-  <div class="tools" id="tools" hidden>
-    <label class="vh" for="search">Search products by name</label>
-    <input type="search" id="search" placeholder="Search products by name…" autocomplete="off" />
-    <span class="sep" aria-hidden="true"></span>
-    <label class="vh" for="sort">Sort products</label>
-    <select id="sort">
-      <option value="featured">Featured order</option>
-      <option value="price-asc">Price: low to high</option>
-      <option value="price-desc">Price: high to low</option>
-      <option value="name">Name: A–Z</option>
-    </select>
+  <div class="shelf" id="shelf" hidden>
+    <div class="tools">
+      <label class="vh" for="search">Search products by name</label>
+      <input type="search" id="search" placeholder="Search the night market" autocomplete="off" />
+      <span class="sep" aria-hidden="true"></span>
+      <label class="vh" for="sort">Sort products</label>
+      <select id="sort">
+        <option value="featured">Featured order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </div>
+    <nav class="filters" id="filters" aria-label="Category filters">
+      <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-category="women" aria-pressed="false">Women</button>
+      <button type="button" class="chip" data-category="men" aria-pressed="false">Men</button>
+      <button type="button" class="chip" data-category="kids" aria-pressed="false">Kids</button>
+      <button type="button" class="chip" data-category="baby" aria-pressed="false">Baby</button>
+      <button type="button" class="chip" id="instock-toggle" aria-pressed="false">In stock only</button>
+    </nav>
   </div>
-  <nav class="filters" id="filters" aria-label="Category filters" hidden>
-    <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
-    <button type="button" class="chip" data-category="women" aria-pressed="false">Women</button>
-    <button type="button" class="chip" data-category="men" aria-pressed="false">Men</button>
-    <button type="button" class="chip" data-category="kids" aria-pressed="false">Kids</button>
-    <button type="button" class="chip" data-category="baby" aria-pressed="false">Baby</button>
-    <button type="button" class="chip" id="instock-toggle" aria-pressed="false">In stock only</button>
-  </nav>
 </header>
 <main>
-  <p class="status" id="status">Loading catalogue…</p>
+  <p class="vh" id="announcer" aria-live="polite" aria-atomic="true"></p>
+  <div class="result-bar">
+    <p class="result-count" id="result-count">Catalogue loading</p>
+    <span class="result-note" id="result-note" aria-hidden="true"></span>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Loading catalogue…</p>
+  <div class="grid" id="grid"></div>
   <details class="watchpanel" id="watchpanel" hidden>
     <summary id="watchpanel-summary">Watchlist</summary>
-    <div id="watchlist-body"></div>
+    <div id="watchlist-body" aria-live="polite"></div>
   </details>
-  <div class="grid" id="grid"></div>
   <details class="stores" id="stores" hidden>
     <summary id="stores-summary">Stores</summary>
     <ul class="store-list" id="store-list"></ul>
@@ -163,7 +185,7 @@
   Prices include GST. Photos are packshots (no models).
 </footer>
 
-<dialog id="detail" aria-labelledby="detail-name">
+<dialog id="detail" aria-label="Product details" aria-labelledby="detail-name">
   <div class="detail-inner" id="detail-inner"></div>
 </dialog>
 
@@ -179,6 +201,7 @@
   let sortMode = "featured";
   let lastTrigger = null;
   let searchTimer = null;
+  let catalogueReady = false;
 
   const detail = document.getElementById("detail");
   const detailInner = document.getElementById("detail-inner");
@@ -197,28 +220,33 @@
     return (category === "kids" || category === "baby") && /^\d+$/.test(String(v.size)) ? `${esc(v.size)} cm` : esc(v.size);
   }
   let storeStockPromise = null;
-  function loadStoreStockFor(p) {
+  function loadStoreStockFor(p, retry = false) {
     const el = document.getElementById("store-stock-live");
     if (!el) return;
+    if (retry) storeStockPromise = null;
     el.textContent = "Loading store availability…";
     if (!storeStockPromise) {
-      storeStockPromise = fetchData(["../data/store-stock.json", "./data/store-stock.json", "/data/store-stock.json"]).catch(() => null);
+      storeStockPromise = fetchData(["../data/store-stock.json", "./data/store-stock.json", "/data/store-stock.json"]);
     }
     storeStockPromise.then((sd) => {
       const target = document.getElementById("store-stock-live");
       if (!target) return;
-      if (!sd || !sd.stock) { target.textContent = ""; return; }
+      if (!sd || !sd.stock) { target.textContent = "Store availability is not published yet."; return; }
       const lines = [];
       for (const v of p.variants) {
         const encoded = sd.stock[String(v.l2Id)];
         if (!encoded) continue;
         const inStock = [], low = [];
-        sd.stores.forEach((s, i) => { if (encoded[i] === "I") inStock.push(s.name); else if (encoded[i] === "L") low.push(s.name); });
+        sd.stores.forEach((s, i) => { if (encoded[i] === "I") inStock.push(esc(s.name)); else if (encoded[i] === "L") low.push(esc(s.name)); });
         lines.push(`${colourLabel(v)} · ${sizeLabel(v, p.category)} — in stock: ${inStock.join(", ") || "none"}${low.length ? ` · low stock: ${low.join(", ")}` : ""}`);
       }
       target.innerHTML = lines.length
         ? `<strong>Store availability (all 30 stores, ${esc((sd.generated_at || "").slice(0, 10))}):</strong><br>${lines.join("<br>")}`
-        : "";
+        : "Store availability has not been collected for this product yet.";
+    }).catch(() => {
+      storeStockPromise = null;
+      const target = document.getElementById("store-stock-live");
+      if (target) target.innerHTML = `Store availability failed to load. <button type="button" class="chip" data-retry-store-stock>Retry</button>`;
     });
   }
 
@@ -254,9 +282,15 @@
     const grid = document.getElementById("grid");
     const visible = visibleProducts();
     const status = document.getElementById("status");
+    const count = document.getElementById("result-count");
+    const note = document.getElementById("result-note");
+    count.textContent = `${visible.length} result${visible.length === 1 ? "" : "s"}`;
+    note.textContent = visible.length === products.length ? "All live listings" : `${products.length} listings tracked`;
     if (visible.length === 0 && products.length > 0) {
-      status.innerHTML = `No products match. <button type="button" id="clear-filters">Clear filters</button>`;
+      status.dataset.state = "empty";
+      status.innerHTML = `No products match these filters. <button type="button" class="chip" id="clear-filters">Clear filters</button>`;
     } else {
+      delete status.dataset.state;
       status.textContent = visible.length === products.length ? "" : `Showing ${visible.length} of ${products.length} products`;
     }
     const frag = document.createDocumentFragment();
@@ -280,6 +314,7 @@
       frag.appendChild(card);
     }
     grid.replaceChildren(frag);
+    if (catalogueReady) document.getElementById("announcer").textContent = `${visible.length} catalogue results shown.`;
   }
 
   function openDetail(p, trigger) {
@@ -303,6 +338,7 @@
         <td class="sku">${esc(v.l2Id)}</td>
       </tr>`;
     }).join("");
+    detail.dataset.productKey = `${p.category}:${p.productId}:${p.priceGroup}`;
     detailInner.innerHTML = `
       <div class="detail-top">
         <h2 class="detail-name" id="detail-name">${esc(name)}</h2>
@@ -340,6 +376,10 @@
   detail.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
   detailInner.addEventListener("click", (e) => {
     if (e.target.closest("#detail-close")) detail.close();
+    if (e.target.closest("[data-retry-store-stock]")) {
+      const p = byId.get(detail.dataset.productKey);
+      if (p) loadStoreStockFor(p, true);
+    }
   });
 
   document.getElementById("filters").addEventListener("click", (e) => {
@@ -383,16 +423,21 @@
     if (!urls.length) return Promise.reject(new Error("catalogue data not found"));
     return fetch(urls[0]).then((r) => (r.ok ? r.json() : fetchData(urls.slice(1)))).catch(() => fetchData(urls.slice(1)));
   }
-  fetchData(DATA_URLS)
-    .then((data) => {
+  function loadCatalogue() {
+    catalogueReady = false;
+    document.getElementById("status").dataset.state = "loading";
+    document.getElementById("status").textContent = "Loading catalogue…";
+    document.getElementById("result-count").textContent = "Catalogue loading";
+    document.getElementById("result-note").textContent = "";
+    document.getElementById("shelf").hidden = true;
+    fetchData(DATA_URLS).then((data) => {
       products = data.products || [];
       window.__uqProducts = products;
       byId = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));
       const updated = new Date(data.generated_at);
       document.getElementById("meta").textContent =
         `${products.length} products · updated ${updated.toLocaleString("en-SG")} SGT`;
-      document.getElementById("filters").hidden = false;
-      document.getElementById("tools").hidden = false;
+      document.getElementById("shelf").hidden = false;
       document.getElementById("status").textContent = "";
 
       const stores = data.stores || [];
@@ -401,14 +446,24 @@
       document.getElementById("store-list").innerHTML = stores.slice(0, 30).map((s) => {
         const q = encodeURIComponent(`UNIQLO ${s.name ?? ""} ${s.latitude ?? ""} ${s.longitude ?? ""}`);
         return `<li><span class="store-name">${esc(s.name ?? "Unnamed store")}</span><span class="store-addr">${esc(s.address ?? "")} <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Map</a></span></li>`;
-      }).join("");
+      }).join("") || `<li class="store-addr">No store locations are available in this snapshot.</li>`;
       document.getElementById("stores").hidden = false;
 
+      catalogueReady = true;
       render();
-    })
-    .catch((e) => {
-      document.getElementById("status").textContent = "failed to load data: " + e;
+      document.dispatchEvent(new Event("catalogue-loaded"));
+    }).catch(() => {
+      const status = document.getElementById("status");
+      status.dataset.state = "error";
+      status.innerHTML = `Catalogue failed to load. <button type="button" class="chip" id="retry-catalogue">Retry</button>`;
+      document.getElementById("result-count").textContent = "Catalogue unavailable";
+      document.getElementById("meta").textContent = "catalogue unavailable";
     });
+  }
+  document.getElementById("status").addEventListener("click", (e) => {
+    if (e.target.closest("#retry-catalogue")) loadCatalogue();
+  });
+  loadCatalogue();
 </script>
 <script type="module">
   // Accounts + watchlist (ticket T17). The publishable key is public by
@@ -421,7 +476,7 @@
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const money = (n) => n == null ? "—" : "$" + Number(n).toFixed(2);
   const $ = (id) => document.getElementById(id);
-  let sb = null, user = null;
+  let sb = null, user = null, watchlistLoading = false;
 
   function setMsg(t) { const el = $("auth-msg"); if (el) el.textContent = t || ""; }
   function renderAuth() {
@@ -434,34 +489,45 @@
     else { $("auth-user").textContent = user.email || ""; setMsg(""); }
   }
   async function loadWatchlist() {
-    if (!sb || !user) return;
+    if (!sb || !user || watchlistLoading) return;
+    watchlistLoading = true;
+    $("watchpanel").hidden = false;
+    $("watchpanel-summary").textContent = "Watchlist";
+    $("watchlist-body").textContent = "Loading watchlist…";
     const products = window.__uqProducts || [];
     const byKey = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));
-    const [wl, al] = await Promise.all([
-      sb.from("watchlist").select("*").order("created_at", { ascending: false }),
-      sb.from("alert_events").select("*").order("created_at", { ascending: false }).limit(20),
-    ]);
-    if (wl.error) { setMsg("Watchlist failed to load"); return; }
-    const watches = wl.data || [];
-    const alerts = al.data || [];
-    const unread = alerts.filter((a) => !a.read_at).length;
-    $("watchpanel-summary").textContent = `Watchlist (${watches.length}) · Alerts (${unread})`;
-    const watchHtml = watches.map((w) => {
-      const p = byKey.get(`${w.category}:${w.product_id}:${w.price_group}`);
-      const scope = p ? p.variants.filter((v) => !w.l2_id || String(v.l2Id) === String(w.l2_id)) : [];
-      const prices = scope.map((v) => v.promo ?? v.price).filter((v) => v != null);
-      const cur = prices.length ? Math.min(...prices) : null;
-      const name = p ? (p.name ?? w.product_id) : w.product_id;
-      return `<div class="watch-item"><span>${esc(name)} — now ${money(cur)}${w.target_price != null ? ` · target ${money(w.target_price)}` : ""}${w.store_alert ? " · store alerts on" : ""}</span><button type="button" class="chip" data-remove-watch="${esc(w.id)}">Remove</button></div>`;
-    }).join("");
-    const alertHtml = alerts.map((a) => `<div class="alert-item${a.read_at ? "" : " unread"}">${esc(a.message)} <span class="store-addr">${esc((a.created_at || "").slice(0, 10))}</span></div>`).join("");
-    $("watchlist-body").innerHTML =
-      (watchHtml || `<p class="table-note">Nothing watched yet. Open a product and choose “Watch this product”.</p>`) +
-      (alertHtml ? `<p class="table-note"><strong>Alerts</strong></p>${alertHtml}` : "");
-    $("watchpanel").hidden = false;
-    if (unread) sb.from("alert_events").update({ read_at: new Date().toISOString() }).is("read_at", null).then(() => {});
+    try {
+      const [wl, al] = await Promise.all([
+        sb.from("watchlist").select("*").order("created_at", { ascending: false }),
+        sb.from("alert_events").select("*").order("created_at", { ascending: false }).limit(20),
+      ]);
+      if (wl.error || al.error) throw new Error("watchlist request failed");
+      const watches = wl.data || [];
+      const alerts = al.data || [];
+      const unread = alerts.filter((a) => !a.read_at).length;
+      $("watchpanel-summary").textContent = `Watchlist (${watches.length}) · Alerts (${unread})`;
+      const watchHtml = watches.map((w) => {
+        const p = byKey.get(`${w.category}:${w.product_id}:${w.price_group}`);
+        const scope = p ? p.variants.filter((v) => !w.l2_id || String(v.l2Id) === String(w.l2_id)) : [];
+        const prices = scope.map((v) => v.promo ?? v.price).filter((v) => v != null);
+        const cur = prices.length ? Math.min(...prices) : null;
+        const name = p ? (p.name ?? w.product_id) : w.product_id;
+        return `<div class="watch-item"><span>${esc(name)} — now ${money(cur)}${w.target_price != null ? ` · target ${money(w.target_price)}` : ""}${w.store_alert ? " · store alerts on" : ""}</span><button type="button" class="chip" data-remove-watch="${esc(w.id)}">Remove</button></div>`;
+      }).join("");
+      const alertHtml = alerts.map((a) => `<div class="alert-item${a.read_at ? "" : " unread"}">${esc(a.message)} <span class="store-addr">${esc((a.created_at || "").slice(0, 10))}</span></div>`).join("");
+      $("watchlist-body").innerHTML =
+        (watchHtml || `<p class="table-note">Nothing watched yet. Open a product and choose “Watch this product”.</p>`) +
+        (alertHtml ? `<p class="table-note"><strong>Alerts</strong></p>${alertHtml}` : "");
+      if (unread) sb.from("alert_events").update({ read_at: new Date().toISOString() }).is("read_at", null).then(() => {});
+    } catch {
+      $("watchpanel-summary").textContent = "Watchlist unavailable";
+      $("watchlist-body").innerHTML = `Watchlist failed to load. <button type="button" class="chip" data-retry-watchlist>Retry</button>`;
+    } finally {
+      watchlistLoading = false;
+    }
   }
   document.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-retry-watchlist]")) { loadWatchlist(); return; }
     const rm = e.target.closest("[data-remove-watch]");
     if (rm && sb && user) { await sb.from("watchlist").delete().eq("id", rm.dataset.removeWatch); loadWatchlist(); return; }
     const add = e.target.closest("#watch-add");
@@ -480,7 +546,10 @@
       target_price: t ? parseFloat(t) : null,
       store_alert: !!document.getElementById("watch-store")?.checked,
     };
+    add.disabled = true;
+    add.textContent = "Saving…";
     const { error } = await sb.from("watchlist").insert(row);
+    add.disabled = false;
     add.textContent = error ? "Watch failed — retry" : "Watched ✓";
     if (!error) loadWatchlist();
   });
@@ -490,13 +559,21 @@
     if (!f.hidden) $("auth-email")?.focus();
   });
   $("auth-send")?.addEventListener("click", async () => {
-    const email = $("auth-email")?.value.trim();
-    if (!sb || !email) return;
+    const emailInput = $("auth-email");
+    const email = emailInput?.value.trim();
+    if (!sb || !email || !emailInput.reportValidity()) return;
+    const send = $("auth-send");
+    send.disabled = true;
+    send.textContent = "Sending…";
     const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    send.disabled = false;
+    send.textContent = "Email me a link";
     setMsg(error ? "Could not send link — try again" : "Check your email for the sign-in link");
   });
   $("auth-out")?.addEventListener("click", async () => { if (sb) await sb.auth.signOut(); });
+  document.addEventListener("catalogue-loaded", () => { if (user) loadWatchlist(); });
   try {
+    setMsg("Loading account tools…");
     const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
     sb = createClient(SB_URL, SB_KEY);
     const { data } = await sb.auth.getSession();
@@ -510,6 +587,8 @@
     });
   } catch (err) {
     console.warn("auth unavailable", err);
+    $("auth-btn").disabled = true;
+    setMsg("Account tools unavailable");
   }
 </script>
 </body>

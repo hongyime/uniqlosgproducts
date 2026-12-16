@@ -1,130 +1,99 @@
 # DESIGN — UniQlo SG Products viewer
 
-> **Original implementation of UniQlo-theory design principles.** No UniQlo logo,
-> fonts, imagery, product copy, or brand assets are used. This is an unofficial
-> catalogue tracker built from public data. The design language is a set of
-> principles (white canvas, rationed red signal, price-forward tabular type,
-> hard corners, whitespace as divider), not a reproduction of anyone's site.
-
 ## 1. Brief
 
-**Primary action.** Browse and filter the catalogue. Exactly one prominent
-control family serves it: the category chips + in-stock toggle. Search and sort
-are supporting tools, visually and semantically distinct from those filters —
-they are never conflated with them.
+The viewer is an original, dark, tracker-first catalogue: a useful nightly
+readout of the Singapore catalogue, not a storefront recreation. It uses no
+UniQlo logo, fonts, imagery, UI copy, or trade dress. Product photos and names
+remain public catalogue data.
 
-**Information priorities (reading order).**
-1. **Photo** — packshot, 3:4, first thing the eye lands on.
-2. **Name** — product identity, directly under the photo.
-3. **Price** — tabular numerals, sale price in signal red with the old price
-   struck through.
+The reading order is deliberate:
 
-**Left out on purpose.** No decorative badges ("New", "AI-powered"), no stat
-tiles above the grid (the counts already live in the header meta line), no
-subtitle under every heading, no coloured stripe on the side of a card, no
-accent outline on a rounded card, no glass/blur panels, no fabricated
-testimonials or logos, no hero illustration, no repeated serif-accent formula.
-A generated version of this screen would add those; this one does not.
+1. The masthead establishes the snapshot as a daily signal and shows freshness.
+2. The shelf makes search, sort, category, and availability filters immediate.
+3. The result count explains the current filtered set before the product grid.
+4. Product media, name, and current price lead each tile; stock is supporting
+   evidence.
+5. The dialog exposes the complete variant and store-stock detail without
+   changing the catalogue route.
 
-**Required content.** Product photo (alt = product name), name, category,
-current price, struck-through old price when on promotion, in-stock variant
-count, category chips (All/Women/Men/Kids/Baby), in-stock toggle, search input,
-sort control, detail dialog (big packshot, name, category, price/promo, full
-variant matrix with colour/size/price/stock per `l2Id`, close button + Escape,
-focus return), stores list (name + address from `data.stores`), data freshness
-meta line, disclaimer footer.
+Required content is unchanged: category chips, in-stock toggle, search, sort,
+packshot, name, price/promotion, online stock count, detail variant matrix,
+store list, freshness, authentication, watchlist, alerts, and disclaimer.
 
-**Data shape → component.** Many comparable items → filter + results grid
-(cards, not a table). One object → detail dialog with a table for its variant
-matrix. A list of places → `<details>` disclosure with a plain list. A single
-verdict (empty result) → inline status with a clear-filters action.
+Deliberately excluded: a theme switcher, virtualized grid, new API routes,
+dependencies, branded UniQlo assets, gradients, decorative badges, marketing
+hero content, and a history chart.
 
 ## 2. Layout
 
-`Layout: Single-column page — sticky header (title + freshness meta) over two control rows (tools: search | sort; filters: category chips + in-stock toggle), then a responsive 2/3/4-up product grid, then a stores <details> below the grid; one detail <dialog> overlays on demand.`
+`Sticky masthead (eyebrow + title, freshness, account controls) → shelf (search/sort then filters) → result count → responsive product grid → signed-in watchlist and stores disclosures → footer → modal detail dialog.`
 
-- Breakpoints: 2-up < 768px, 3-up 768–1023px, 4-up ≥ 1024px.
-- Gutters: 8–16px between controls, 16–24px between grid cards and at page
-  edges (16px mobile, 24px ≥ 1024px).
-- The grid is the page; the header is the only sticky region and never covers a
-  focus ring (controls sit below it in normal flow).
+- Product grid: two columns below 768px, three from 768px, and four from
+  1024px. Gaps grow from 12px to 20px horizontally and 32px to 44px vertically.
+- Page gutters: 16px mobile and 24px desktop.
+- Cards are hard-edged, media-led buttons. The amber divider and reduced image
+  opacity are feedback only; they do not move surrounding content.
+- The detail dialog remains a native modal with a horizontally scrollable
+  variant table. Stores and watchlist remain native `<details>` disclosures.
 
 ## 3. Tokens
 
-All visual values trace to these CSS custom properties in `web/index.html`.
-No hardcoded magic numbers for colour, spacing, type, or radius in components.
+All component colour, spacing, and timing values are CSS custom properties in
+`web/index.html`.
 
 | Role | Token | Value | Use |
 |---|---|---|---|
-| Canvas | `--canvas` | `#fff` | page + header + control backgrounds |
-| Surface | `--surface` | `#f5f5f5` | image placeholder |
-| Ink | `--ink` | `#1a1a1a` | headings, names, active chip, focus ring |
-| Body | `--body` | `#333` | status text |
-| Muted | `--muted` | `#666` | category, stock, meta, addresses |
-| Faint | `--faint` | `#999` | struck-through old price |
-| Line | `--line` | `#e0e0e0` | dividers, table rules, dialog border |
-| Border | `--border` | `#ccc` | control edges |
-| Signal | `--signal` | `#d32820` | **sale prices only** |
-| Success | `--success` | `#1a8917` | in-stock text |
-| Font | `--font` | `system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif` | geometric-neutral system sans; no web font |
-| Price figures | — | `font-variant-numeric: tabular-nums` | all prices and counts |
-| Image corners | — | `0px` | packshots |
-| Control corners | — | `2px` | chips, inputs, select, buttons, dialog |
-| Grid gap | — | `24px 16px` (row column) | card gutters |
-| Control gap | — | `8px` | between chips/tools |
-| Page padding | — | `16px` / `24px` | mobile / ≥1024px |
+| Canvas | `--canvas` | `#12130f` | Page, header, dialog |
+| Surface | `--surface` | `#1b1d17` | Inputs, image fallback |
+| Primary text | `--ink` | `#f3f1e8` | Headings and product identity |
+| Supporting text | `--muted` | `#a6aa9a` | Metadata and labels |
+| Rules | `--line` / `--border` | `#3d4237` / `#646b5a` | Dividers and controls |
+| Warm action | `--accent` | `#f4c95d` | Active controls, focus, links |
+| Sale | `--signal` | `#ff765c` | Promotional prices only |
+| In stock | `--success` | `#b7dc6d` | Positive availability only |
+| Error | `--danger` | `#ff9d89` | Load failure copy only |
+| Display text | `--font` | System sans stack | All interface copy |
+| Numeric text | `--mono` | System monospace stack | Prices, counts, metadata |
+| Spacing | `--space-1` … `--space-4` | 8px … 24px | Layout rhythm |
+| Motion | `--t-fast` / `--t-mid` | 150ms / 200ms | Colour, opacity, dialog feedback |
 
-**Signal red is rationed.** `#d32820` appears only on a sale price. Focus is
-encoded with a 2px `--ink` ring, selected chips with an `--ink` fill, and stock
-with `--success` — never with red. This keeps the one accent meaningful.
+There are no rounded cards, gradients, web fonts, or animation-led layout
+changes. Images, controls, and the dialog use square corners.
 
-## 4. Motion
+## 4. States and interaction
 
-| Token | Value | Use |
-|---|---|---|
-| `--t-fast` | `150ms` | hover / colour transitions |
-| `--t-mid` | `250ms` | reserved for state changes |
-| `--t-slow` | `350ms` | reserved for arrivals |
-| `--ease` | `cubic-bezier(0.4, 0, 0.2, 1)` | all of the above |
+- Catalogue: loading, loaded count, filtered empty state with Clear filters,
+  and a retryable load failure.
+- Store stock: pending text in the dialog, unavailable/empty explanation, and
+  retryable fetch failure. The `store-stock.json` route and encoding stay
+  unchanged.
+- Account: account-tools loading and unavailable feedback, sign-in-link send
+  pending state, and sign-out state. The Supabase contract remains unchanged.
+- Watchlist: loading, empty, populated alerts, fetch failure with retry, and
+  save pending feedback.
+- A polite live region announces catalogue filter-result changes. Account and
+  watchlist feedback is also exposed through polite status regions.
 
-Motion only on interaction or state change, on `transform`/`opacity`/colour.
-Under `prefers-reduced-motion: reduce` all transitions and animations collapse
-to `0ms` and smooth scrolling is disabled.
+All controls retain visible labels or visually hidden programmatic labels. The
+native dialog keeps Escape-to-close and returns focus to the opening card.
 
-## 5. Components
+## 5. Accessibility
 
-- **Card** — native `<button class="card">` (button semantics, keyboard
-  reachable, `aria-label` = "View details: name, price"). Contains the
-  packshot, name, category, price, stock count. Extends the phase-1 card; no
-  new primitive.
-- **Chip** — phase-1 `<button class="chip" aria-pressed>`; active state is an
-  ink fill, not a coloured edge.
-- **Tools** — `<input type="search">` and `<select>` in a row above the chips,
-  boxed with `--border` and `2px` corners so they read as tools, not filters.
-- **Detail dialog** — native `<dialog>` with `showModal()`; close button and
-  Escape; focus returns to the originating card on `close`. Variant matrix is
-  a real `<table>` inside a horizontal scroll container.
-- **Stores** — `<details>` with `<summary>Stores (n)</summary>` and a plain
-  list of name + address.
+- The dark tokens provide high contrast for primary text, focus, and state
+  colour. State is always communicated in words as well as colour.
+- Controls retain a 44px minimum target; focus is a 2px amber ring with a 3px
+  offset, including links.
+- Product names and addresses wrap, while the variant table uses horizontal
+  scrolling as a legitimate data-table exception.
+- `prefers-reduced-motion: reduce` disables all transition and animation time.
+  Otherwise motion is limited to 150–200ms opacity and colour feedback.
 
-## 6. Accessibility — WCAG 2.2 AA
+## 6. Accepted debt
 
-Provisions built in; live browser probe is a separate T9 acceptance step and is
-not claimed here.
-
-| Criterion | Provision | Status |
-|---|---|---|
-| 1.4.3 / 1.4.11 Contrast | ink `#1a1a1a` on `#fff` ≈ 16:1; muted `#666` ≈ 5.7:1; signal `#d32820` ≈ 4.8:1; success `#1a8917` ≈ 4.6:1 | by construction |
-| 2.4.7 / 2.4.11 Focus | 2px `--ink` `:focus-visible` ring on every control; header is the only sticky region | by construction |
-| 2.5.8 Target size | chips, search, select, cards, close, summary all ≥ 44px min-height | by construction |
-| 2.1.1 / 2.1.2 Keyboard | native buttons/select/dialog; Escape closes dialog; no focus trap beyond modal | by construction |
-| 1.4.10 / 1.4.12 Reflow | 2-up at 390px; `overflow-wrap: anywhere` on names/addresses; variant table scrolls horizontally (data-table exemption) | by construction |
-| 2.5.7 / 3.3.8 / 3.2.6 / 3.3.7 | no drag, no auth, no cognitive test, no repeated fields | N/A |
-| State-stable controls | label/spinner slots unchanged across states; no width shift on hover/press | by construction |
-
-## 7. Accepted debt
-
-- Stores list is capped at 30 entries (`shortcut` in code); raise if the
-  store-locator limit changes.
-- Search matches product name only; category and stock remain chip filters.
-- No history chart in this phase (T6 slice, deferred by ticket).
+- The stores disclosure is capped at 30 entries (`shortcut` in code); raise the
+  cap if the store-locator limit changes.
+- Search still matches product name only. Category and availability remain
+  explicit shelf filters.
+- Browser, screen-reader, and mobile visual checks are a separate acceptance
+  step; the implementation does not claim them without that authorization.
