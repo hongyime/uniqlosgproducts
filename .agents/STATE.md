@@ -130,13 +130,15 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   Token was chat-pasted → rotate in the Upstash console and re-set the secret
   when convenient.
 
-## Update 2026-12-16 — viewer visual revamp (uncommitted)
+## Update 2026-12-16 — viewer visual revamp (shipped)
 
 - Implemented approved Option C in `web/index.html` and `DESIGN.md`: original
   dark tracker-first presentation, responsive masthead/shelf/results/grid,
   explicit catalogue/store-stock/auth/watchlist loading-empty-error-retry and
   pending states, labelled email input, polite live announcements, and
   150–200ms/reduced-motion-safe feedback. Data/Supabase routes are unchanged.
-- Static syntax, IDs/ARIA/state hooks, current JSON-field compatibility, and
-  whitespace checks passed. Browser/mobile/screen-reader testing was expressly
-  out of scope for this change and remains unverified.
+- Verified statically (script parse, IDs/ARIA/state hooks, JSON compatibility,
+  contrast ≥4.5:1 for text) and in a real browser (desktop 1280px + mobile
+  390px, no overflow, empty/error/retry states, detail dialog + store stock,
+  0 console errors). Production deployed via Vercel CLI; PR #19 is queued to
+  merge on main once the 210-shard store sweep frees Actions runners.
