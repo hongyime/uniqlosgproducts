@@ -121,3 +121,22 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   sweeps using previous store-stock.json, full NG recheck on Mondays.
   Expected daily wall ~21h → ~3h; queued scheduled run picks this up on start.
   (PR #16 test import fix landed with the optimisation.)
+
+## Update 2026-12-16 — Upstash Redis activated
+
+- UPSTASH_REDIS_REST_URL/TOKEN set as Actions secrets (REST verified live:
+  PING→PONG, SET/GET round-trip). eval_watchlist's Redis NX dedupe goes active
+  on the next data_sync run; DB unique constraint remains the fallback.
+  Token was chat-pasted → rotate in the Upstash console and re-set the secret
+  when convenient.
+
+## Update 2026-12-16 — viewer visual revamp (uncommitted)
+
+- Implemented approved Option C in `web/index.html` and `DESIGN.md`: original
+  dark tracker-first presentation, responsive masthead/shelf/results/grid,
+  explicit catalogue/store-stock/auth/watchlist loading-empty-error-retry and
+  pending states, labelled email input, polite live announcements, and
+  150–200ms/reduced-motion-safe feedback. Data/Supabase routes are unchanged.
+- Static syntax, IDs/ARIA/state hooks, current JSON-field compatibility, and
+  whitespace checks passed. Browser/mobile/screen-reader testing was expressly
+  out of scope for this change and remains unverified.
