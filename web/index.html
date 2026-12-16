@@ -186,7 +186,7 @@
   function priceOf(p) {
     const withPrice = p.variants.find((v) => v.price != null);
     if (!withPrice) return { now: null, was: null };
-    return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo ? withPrice.price : null };
+    return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo != null && withPrice.promo !== withPrice.price ? withPrice.price : null };
   }
 
   function titleCase(s) { return String(s).toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()); }
