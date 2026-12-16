@@ -120,3 +120,4 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   refusals); NG_STORE pairs (71.8% of sampled rows) skipped on non-Monday
   sweeps using previous store-stock.json, full NG recheck on Mondays.
   Expected daily wall ~21h → ~3h; queued scheduled run picks this up on start.
+  (PR #16 test import fix landed with the optimisation.)

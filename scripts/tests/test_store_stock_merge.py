@@ -1,6 +1,7 @@
 """Unit tests for store-stock shard selection + merge combine logic.
 No network. Run: python -m unittest discover -s scripts/tests
 """
+import json
 import sys
 import unittest
 from pathlib import Path
