@@ -60,11 +60,29 @@ def select_l2ids(payload: dict, category: str) -> dict[str, str]:
     return seen
 
 
+def previous_stock(path: Path, store_id: str) -> tuple[dict, int]:
+    """(stock map, this store's index) from the last merged store-stock.json.
+
+    Returns ({}, -1) when absent/unreadable/the store is new — caller then
+    fetches everything live.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}, -1
+    ids = [str(s.get("storeId")) for s in data.get("stores") or []]
+    if store_id not in ids:
+        return {}, -1
+    return data.get("stock") or {}, ids.index(store_id)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--store-index", type=int, required=True)
     parser.add_argument("--chunk-index", type=int, required=True)
     parser.add_argument("--chunk-size", type=int, default=4000)
+    parser.add_argument("--recheck-ng", action="store_true",
+                        help="re-fetch pairs recorded NG_STORE last sweep (auto on Mondays)")
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--meta-out", type=Path, required=True)
@@ -79,12 +97,23 @@ def main() -> int:
     start = args.chunk_index * args.chunk_size
     selected = dict(list(all_l2ids.items())[start:start + args.chunk_size])
 
+    # Store endpoint is latency-bound (~0.6s); trimmed delay keeps per-IP rate
+    # near the proven catalogue pace while retries/backoff still absorb refusals.
+    sq.REQUEST_DELAY_SECONDS = 0.2
     session = requests.Session(impersonate="chrome")
+    prev_stock, prev_pos = previous_stock(args.data_dir / "store-stock.json", store_id)
+    recheck_ng = args.recheck_ng or datetime.now(timezone.utc).weekday() == 0
+    skipped_ng = 0
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as fh:
         for i, (l2_id, price_group) in enumerate(sorted(selected.items())):
-            rows = sq.fetch_store_stock(session, l2_id, price_group, (store_name,))
-            char = status_char(rows[0]["stockStatus"]) if rows else "-"
+            encoded = prev_stock.get(l2_id, "")
+            if not recheck_ng and 0 <= prev_pos < len(encoded) and encoded[prev_pos] == "N":
+                char = "N"
+                skipped_ng += 1
+            else:
+                rows = sq.fetch_store_stock(session, l2_id, price_group, (store_name,))
+                char = status_char(rows[0]["stockStatus"]) if rows else "-"
             fh.write(json.dumps({"l2Id": l2_id, "char": char}) + "\n")
             fh.flush()
             if (i + 1) % 500 == 0:
@@ -97,6 +126,8 @@ def main() -> int:
         "chunkSize": args.chunk_size,
         "complete": True,
         "rows": len(selected),
+        "skippedNg": skipped_ng,
+        "recheckNg": recheck_ng,
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
     args.meta_out.write_text(json.dumps(meta, indent=1), encoding="utf-8")

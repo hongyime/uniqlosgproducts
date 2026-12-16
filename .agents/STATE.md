@@ -115,3 +115,9 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   group), so sweeps roll continuously once landed. CI PR paths now include
   `.agents/**` so docs PRs get the required Build check (this PR bootstrap
   admin-merged once, see JOURNAL).
+- Sweep optimisation (owner-directed 2026-12-16): store-endpoint delay trimmed
+  0.7s→0.2s in shard jobs only (latency-bound ~0.6s; retries still absorb
+  refusals); NG_STORE pairs (71.8% of sampled rows) skipped on non-Monday
+  sweeps using previous store-stock.json, full NG recheck on Mondays.
+  Expected daily wall ~21h → ~3h; queued scheduled run picks this up on start.
+  (PR #16 test import fix landed with the optimisation.)

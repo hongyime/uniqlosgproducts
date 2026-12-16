@@ -1,6 +1,7 @@
 """Unit tests for store-stock shard selection + merge combine logic.
 No network. Run: python -m unittest discover -s scripts/tests
 """
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -44,6 +45,21 @@ class SelectAllTests(unittest.TestCase):
         got = shard.select_all_l2ids(payload)
         self.assertEqual(got, {"L1": "01", "L2": "01", "L3": "00", "L4": "00"})
         self.assertEqual(list(got), ["L1", "L2", "L3", "L4"])
+
+
+class PreviousStockTests(unittest.TestCase):
+    def test_position_lookup_and_missing_cases(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "store-stock.json"
+            self.assertEqual(shard.previous_stock(path, "111"), ({}, -1))
+            path.write_text(json.dumps({
+                "stores": [{"storeId": "111"}, {"storeId": "222"}],
+                "stock": {"L1": "NI"},
+            }), encoding="utf-8")
+            stock, pos = shard.previous_stock(path, "222")
+            self.assertEqual((pos, stock["L1"]), (1, "NI"))
+            self.assertEqual(shard.previous_stock(path, "999"), ({}, -1))
 
 
 class CombineTests(unittest.TestCase):
