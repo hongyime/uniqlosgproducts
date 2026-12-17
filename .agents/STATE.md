@@ -140,5 +140,7 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
 - Verified statically (script parse, IDs/ARIA/state hooks, JSON compatibility,
   contrast ≥4.5:1 for text) and in a real browser (desktop 1280px + mobile
   390px, no overflow, empty/error/retry states, detail dialog + store stock,
-  0 console errors). Production deployed via Vercel CLI; PR #19 is queued to
-  merge on main once the 210-shard store sweep frees Actions runners.
+  0 console errors, axe-core WCAG 2.0-2.2 A/AA: 0 violations). A human
+  screen-reader session is not possible on this headless host. Production
+  deployed via Vercel CLI; PR #19 is queued to merge on main once the
+  210-shard store sweep frees Actions runners.

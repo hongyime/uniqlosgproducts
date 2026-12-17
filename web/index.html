@@ -302,9 +302,8 @@
       card.type = "button";
       card.className = "card";
       card.dataset.id = `${p.category}:${p.productId}:${p.priceGroup}`;
-      card.setAttribute("aria-label", `View details: ${name}, ${fmt(now)}`);
       card.innerHTML = `
-        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(name)}">` : `<span class="no-photo" aria-hidden="true">No image</span>`}
+        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="">` : `<span class="no-photo" aria-hidden="true">No image</span>`}
         <span class="body">
           <span class="name">${esc(name)}</span>
           <span class="category">${esc(p.category)}</span>
