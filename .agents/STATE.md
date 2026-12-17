@@ -142,3 +142,12 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   390px, no overflow, empty/error/retry states, detail dialog + store stock,
   0 console errors). Production deployed via Vercel CLI; PR #19 is queued to
   merge on main once the 210-shard store sweep frees Actions runners.
+
+## Update 2026-12-17 — labeler workflow fixed
+
+- Pull Request Labeler startup_failure root cause: GitHub blocks
+  `pull_request_target` on public repos by default since 2026-12-02 without an
+  admin Actions event policy. Switched `.github/workflows/labeler.yml` to the
+  `pull_request` trigger (in-repo PRs get a write token; fork PRs are not
+  labelled - noted in the workflow comment). Verified by the labeler run on the
+  fixing PR.
