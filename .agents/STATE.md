@@ -151,3 +151,12 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   `pull_request` trigger (in-repo PRs get a write token; fork PRs are not
   labelled - noted in the workflow comment). Verified by the labeler run on the
   fixing PR.
+
+## Update 2026-12-18 — daily watchlist evaluator repaired
+
+- Scheduled Daily Data Sync run 50025012016 completed scrape, validation, and
+  PR creation but alert evaluation failed after the identity-only migration
+  removed Supabase `stores`. `eval_watchlist.py` now reads committed
+  `data/stores.json` names, with the documented five-store fallback if absent,
+  malformed, or empty. Next: confirm the next scheduled run completes alert
+  evaluation.

@@ -3,8 +3,11 @@ with fake REST + Redis + store fetcher. No network.
 Run: python -m unittest discover -s scripts/tests
 """
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -124,6 +127,24 @@ class EvaluateTests(unittest.TestCase):
     def test_missing_product_skips_quietly(self):
         rest = FakeRest({"watchlist": [watch(product_id="NOPE", target_price=1.0)]})
         self.assertEqual(self.run_eval(rest, {"products": []})["alerts"], 0)
+
+    def test_default_store_fetcher_uses_committed_names_with_sample_fallback(self):
+        seen = []
+        scraper = ModuleType("scrape_uniqlo")
+        scraper.SAMPLE_STORE_KEYWORDS = ("Sample",)
+        scraper.fetch_store_stock = lambda session, l2_id, price_group, keywords: seen.append(keywords) or []
+        curl_cffi = ModuleType("curl_cffi")
+        curl_cffi.requests = SimpleNamespace(Session=lambda **kwargs: object())
+
+        with patch.dict(sys.modules, {"scrape_uniqlo": scraper, "curl_cffi": curl_cffi}):
+            with tempfile.TemporaryDirectory() as tmp:
+                data_dir = Path(tmp)
+                (data_dir / "stores.json").write_text('[{"name": "Alpha"}, {"name": "Beta"}]')
+                ew.default_store_fetcher(data_dir)("L1", "00")
+                self.assertEqual(seen.pop(), ("Alpha", "Beta"))
+
+                ew.default_store_fetcher(data_dir / "missing")("L1", "00")
+                self.assertEqual(seen.pop(), ("Sample",))
 
 
 if __name__ == "__main__":
