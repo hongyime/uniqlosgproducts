@@ -212,12 +212,21 @@ def evaluate(rest, payload: dict, history_last: dict, *, redis=None, store_fetch
             "store_fetches": store_fetches, "store_rows": len(store_rows)}
 
 
-def default_store_fetcher(rest) -> object:
+def default_store_fetcher(data_dir: Path) -> object:
+    """Fetch all committed stores; use the limited sample if that file is unavailable."""
     import scrape_uniqlo as sq
     from curl_cffi import requests
 
-    store_rows = rest.fetch("stores", "store_id,name") or []
-    keywords = tuple(str(r["name"]) for r in store_rows if r.get("name")) or sq.SAMPLE_STORE_KEYWORDS
+    try:
+        store_rows = load_json(data_dir / "stores.json")
+        keywords = tuple(str(row["name"]) for row in store_rows
+                         if isinstance(row, dict) and row.get("name"))
+    except (OSError, TypeError, json.JSONDecodeError):
+        keywords = ()
+    if not keywords:
+        # shortcut: five stores, use committed stores.json once the source is restored.
+        print("stores.json unavailable or empty; using limited sample stores", file=sys.stderr)
+        keywords = sq.SAMPLE_STORE_KEYWORDS
     session = requests.Session(impersonate="chrome")
     return lambda l2_id, price_group: sq.fetch_store_stock(session, l2_id, price_group, keywords)
 
@@ -237,7 +246,7 @@ def main() -> int:
     summary = evaluate(
         rest, payload, last_status_map(args.data_dir / "history.jsonl"),
         redis=RedisDedupe.from_env(),
-        store_fetcher=default_store_fetcher(rest),
+        store_fetcher=default_store_fetcher(args.data_dir),
         today=today,
     )
     print(json.dumps(summary))
