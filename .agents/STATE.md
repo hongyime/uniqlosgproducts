@@ -177,5 +177,11 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
 - Verified: inline JS parse, `git diff --check`, 76/76 tests in an isolated
   temporary venv, committed-data validation, desktop 1280px/mobile 390px with
   no overflow or console errors, dialog focus restoration, map attribution,
-  temporary-artifact cleanup, and lead Ponytail re-vet PASS. Awaiting final
-  commit approval.
+  temporary-artifact cleanup, and lead Ponytail re-vet PASS. PR #28 is merged
+  and production verified.
+
+## Update 2026-12-19 — availability status refinement
+
+- Added an accessible selected-variant status bar and matching map legend and
+  lettered shape markers; verified locally at desktop and 390px. Pending
+  protected merge from a local commit; daily-sync outcome is not asserted here.
