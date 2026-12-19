@@ -3,45 +3,741 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>UniQlo SG Products</title>
+<title>Singapore product catalogue</title>
+<meta name="description" content="A daily Singapore product catalogue with packshot photos, prices and availability." />
 <style>
-  body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #111; color: #eee; }
-  h1 { font-size: 1.25rem; } .meta { color: #999; margin-bottom: 1rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-  .card { background: #1c1c1c; border-radius: 8px; overflow: hidden; padding-bottom: .5rem; }
-  .card img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #222; }
-  .name { padding: .4rem .6rem 0; font-size: .9rem; }
-  .price { padding: 0 .6rem; color: #7dd3fc; }
-  .stock { padding: 0 .6rem; font-size: .8rem; color: #999; }
-  .stock.in { color: #86efac; }
+  /* Original light retail utility system. See DESIGN.md. */
+  :root {
+    --canvas: #fff; --surface: #f7f7f7;
+    --ink: #111; --body: #333; --muted: #686868; --faint: #8a8a8a;
+    --line: #e5e5e5; --border: #b8b8b8; --red: #d71920; --sale: #c5161d;
+    --success: #167347; --danger: #b42318;
+    --font: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 24px;
+    --t-fast: 150ms; --t-mid: 200ms; --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--canvas); }
+  body { margin: 0; min-width: 320px; font-family: var(--font); background: var(--canvas); color: var(--ink); }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  :where(button, input, select, summary, a):focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+  button, input, select { font: inherit; }
+  button { color: inherit; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.98); border-bottom: 1px solid var(--line); }
+  .masthead, .shelf, main, footer { max-width: 1360px; margin: 0 auto; }
+  .masthead { padding: var(--space-3); display: grid; gap: var(--space-2); align-items: center; }
+  .eyebrow { margin: 0 0 3px; color: var(--muted); font: 700 10px/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: clamp(21px, 3vw, 28px); line-height: 1; font-weight: 800; margin: 0; letter-spacing: -.04em; }
+  .meta { color: var(--muted); font: 12px/1.35 var(--mono); font-variant-numeric: tabular-nums; }
+  .masthead-copy { min-width: 0; }
+  @media (min-width: 768px) { .masthead { grid-template-columns: 1fr auto; } .auth { grid-column: 2; grid-row: 1 / span 2; justify-content: flex-end; } .meta { text-align: right; } }
+
+  .shelf { padding: 0 var(--space-3) var(--space-3); display: grid; gap: var(--space-1); }
+  .tools, .filters { display: flex; gap: var(--space-1); flex-wrap: wrap; align-items: center; }
+  .tools input[type="search"], .tools select {
+    font-size: 14px; color: var(--ink); background: #fff; border: 1px solid var(--border);
+    border-radius: 2px; min-height: 44px; padding: 8px 12px;
+  }
+  .tools input[type="search"] { flex: 1 1 240px; min-width: 0; }
+  .tools select { flex: 0 0 auto; }
+  .tools .sep { width: 1px; align-self: stretch; background: var(--line); margin: 0 4px; }
+
+  .chip { font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 2px; min-height: 44px; padding: 8px 13px; cursor: pointer; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .chip.primary { background: var(--red); border-color: var(--red); color: #fff; }
+  .chip.primary:hover { background: #b81118; border-color: #b81118; }
+  .chip:disabled { cursor: wait; opacity: .55; }
+
+  main { padding: var(--space-4) var(--space-3) 64px; }
+  .result-bar { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin: 0 0 var(--space-3); border-bottom: 1px solid var(--line); padding-bottom: var(--space-2); }
+  .result-count { margin: 0; color: var(--ink); font: 700 13px/1.2 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+  .result-note { color: var(--muted); font-size: 12px; }
+  .grid { display: grid; gap: 32px 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 16px; } }
+  @media (min-width: 1024px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 20px; }
+    .masthead, .shelf, main, footer { padding-left: 24px; padding-right: 24px; }
+  }
+
+  .card { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; appearance: none; }
+  .card img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); transition: opacity var(--t-fast) var(--ease); }
+  .card:hover img { opacity: .86; }
+  .card .body { display: block; padding-top: var(--space-2); }
+  .no-photo { display: flex; align-items: center; justify-content: center; aspect-ratio: 3/4; background: var(--surface); color: var(--muted); font: 12px var(--mono); }
+  .name { display: block; font-size: 14px; line-height: 1.3; font-weight: 700; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+  .category { display: block; font: 700 10px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 7px 0 0; overflow-wrap: anywhere; }
+  .price { display: block; font: 700 20px/1.1 var(--mono); font-variant-numeric: tabular-nums; margin: 9px 0 0; }
+  .price .was { color: var(--faint); font-weight: 400; font-size: 14px; text-decoration: line-through; margin-right: 6px; }
+  .price .sale { color: var(--sale); }
+  .stock { display: block; font: 11px/1.3 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; margin: 7px 0 0; }
+  .stock.in { color: var(--success); }
+  .status { color: var(--body); font-size: 14px; padding: var(--space-4) 0; }
+  .status[data-state="error"] { color: var(--danger); }
+  .status button { margin: 8px 0 0; }
+
+  dialog { width: min(94vw, 840px); max-height: 88vh; padding: 0; border: 1px solid var(--border); border-radius: 2px; background: var(--canvas); color: var(--ink); box-shadow: 0 18px 70px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(0,0,0,.45); }
+  .detail-inner { padding: 20px 20px 28px; max-height: 88vh; overflow: auto; }
+  .detail-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .close { flex: 0 0 auto; width: 44px; height: 44px; font-size: 22px; line-height: 1; color: var(--ink); background: transparent; border: 1px solid var(--border); border-radius: 0; cursor: pointer; }
+  .detail-img { display: block; width: 100%; max-width: 320px; aspect-ratio: 3/4; object-fit: cover; background: var(--surface); margin: 16px 0; }
+  .detail-name { font-size: clamp(22px, 5vw, 32px); line-height: 1.05; font-weight: 750; margin: 0; overflow-wrap: anywhere; text-transform: uppercase; }
+  .detail-cat { font: 700 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 8px 0 0; }
+  .detail-price { font: 700 26px/1 var(--mono); font-variant-numeric: tabular-nums; margin: 14px 0 0; }
+  .table-wrap { overflow-x: auto; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font: 700 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  td.num { font-variant-numeric: tabular-nums; }
+  td.sku { color: var(--muted); font-size: 11px; }
+  td.in { color: var(--success); }
+  .table-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+
+  details.stores, details.store-map, .watchpanel { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 8px; }
+  details.stores summary, details.store-map summary, .watchpanel summary { cursor: pointer; font-weight: 750; font-size: 14px; min-height: 44px; display: flex; align-items: center; list-style: none; text-transform: uppercase; letter-spacing: .04em; }
+  details.stores summary::-webkit-details-marker { display: none; }
+  .store-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .store-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .store-name { display: block; font-weight: 600; font-size: 14px; }
+  .store-addr { display: block; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  a { color: var(--ink); }
+
+  .auth { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .auth-form { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .auth-form[hidden] { display: none; }
+  .auth-form input, .watch-row input[type="number"] { font-size: 14px; min-height: 44px; padding: 8px 12px; color: var(--ink); background: #fff; border: 1px solid var(--border); border-radius: 2px; width: min(260px, 70vw); }
+  .auth-user { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+  .watch-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; flex-wrap: wrap; }
+  .alert-item { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .alert-item.unread { font-weight: 600; }
+  .watch-btn { margin-top: 12px; }
+  .watch-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+  .watch-row input[type="number"] { width: 178px; }
+  .watch-row label { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; min-height: 44px; }
+  .variant-picker { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .picker-label { display: block; margin: 0 0 8px; font-size: 13px; font-weight: 700; }
+  .picker-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .picker-options .chip { min-height: 40px; text-transform: none; }
+  .availability { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .availability h3 { font-size: 16px; margin: 0 0 8px; }
+  .availability-summary { margin: 0 0 12px; color: var(--body); font-size: 13px; }
+  .availability-bar { display: flex; min-height: 36px; overflow: hidden; border: 1px solid var(--ink); margin: 12px 0 8px; }
+  .availability-segment { display: flex; min-width: 0; align-items: center; justify-content: center; padding: 3px; color: var(--canvas); font: 700 11px/1 var(--mono); }
+  .availability-segment.i { background: var(--success); }
+  .availability-segment.l { background: var(--ink); background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.3) 4px 6px); }
+  .availability-segment.o { background: var(--danger); background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.3) 4px 6px); }
+  .availability-segment.n { background: var(--faint); background-image: repeating-linear-gradient(90deg, transparent 0 2px, rgba(255,255,255,.35) 2px 4px); }
+  .availability-segment.u { background: var(--muted); background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,.35) 2px 4px); }
+  .availability-counts, .map-legend { display: flex; gap: 6px 12px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+  .availability-counts strong { font-family: var(--mono); }
+  .status-key, .map-key { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; min-height: 18px; margin-right: 4px; border: 1px solid currentColor; border-radius: 50%; font: 700 11px/1 var(--mono); }
+  .status-key.l, .map-key.l { border-radius: 2px; }
+  .status-key.o, .map-key.o { border-radius: 9px; }
+  .status-key.n, .map-key.n { border-style: dashed; border-radius: 0; }
+  .status-key.u, .map-key.u { border-style: dotted; border-radius: 0; }
+  .store-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; }
+  .store-tools select { min-height: 40px; border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 6px 8px; }
+  .store-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .store-state { font-size: 12px; color: var(--muted); text-transform: capitalize; }
+  .store-state.available { color: var(--success); font-weight: 700; }
+  #store-map-canvas { height: min(240px, 56vw); margin-top: 12px; border: 1px solid var(--line); }
+  .map-legend { margin-top: 12px; }
+  .map-marker { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 2px solid var(--ink); background: var(--canvas); color: var(--ink); font: 700 11px/1 var(--mono); }
+  .map-marker.i { border-radius: 50%; }
+  .map-marker.l { border-radius: 2px; }
+  .map-marker.o { border-radius: 12px; }
+  .map-marker.n { border-style: dashed; border-radius: 0; }
+  .map-marker.u { border-style: dotted; border-radius: 0; }
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 20px var(--space-3) 32px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+  }
 </style>
 </head>
 <body>
-<h1>UniQlo SG Products</h1>
-<div class="meta" id="meta">loading data/latest.json …</div>
-<div class="grid" id="grid"></div>
+<header>
+  <div class="masthead">
+    <div class="masthead-copy">
+      <p class="eyebrow">Singapore</p>
+      <h1>Product catalogue</h1>
+    </div>
+    <div class="meta" id="meta">loading data/latest.json …</div>
+    <div class="auth" id="auth-area">
+      <button type="button" class="chip" id="auth-btn">Sign in</button>
+      <span class="auth-form" id="auth-form" hidden>
+        <label class="vh" for="auth-email">Email address for sign-in link</label>
+        <input type="email" id="auth-email" placeholder="Email for sign-in link" autocomplete="email" />
+        <button type="button" class="chip primary" id="auth-send">Email me a link</button>
+      </span>
+      <span class="auth-user" id="auth-msg" role="status" aria-live="polite"></span>
+      <span class="auth-user" id="auth-user" hidden></span>
+      <button type="button" class="chip" id="auth-out" hidden>Sign out</button>
+    </div>
+  </div>
+  <div class="shelf" id="shelf" hidden>
+    <div class="tools">
+      <label class="vh" for="search">Search products by name</label>
+      <input type="search" id="search" placeholder="Search products" autocomplete="off" />
+      <span class="sep" aria-hidden="true"></span>
+      <label class="vh" for="sort">Sort products</label>
+      <select id="sort">
+        <option value="featured">Featured order</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="name">Name: A–Z</option>
+      </select>
+    </div>
+    <nav class="filters" id="filters" aria-label="Category filters">
+      <button type="button" class="chip" data-category="all" aria-pressed="true">All</button>
+      <button type="button" class="chip" data-category="women" aria-pressed="false">Women</button>
+      <button type="button" class="chip" data-category="men" aria-pressed="false">Men</button>
+      <button type="button" class="chip" data-category="kids" aria-pressed="false">Kids</button>
+      <button type="button" class="chip" data-category="baby" aria-pressed="false">Baby</button>
+      <button type="button" class="chip" id="instock-toggle" aria-pressed="false">In stock only</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="vh" id="announcer" aria-live="polite" aria-atomic="true"></p>
+  <div class="result-bar">
+    <p class="result-count" id="result-count">Catalogue loading</p>
+    <span class="result-note" id="result-note" aria-hidden="true"></span>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite">Loading catalogue…</p>
+  <div class="grid" id="grid"></div>
+  <details class="watchpanel" id="watchpanel" hidden>
+    <summary id="watchpanel-summary">Watchlist</summary>
+    <div id="watchlist-body" aria-live="polite"></div>
+  </details>
+  <details class="stores" id="stores" hidden>
+    <summary id="stores-summary">Stores</summary>
+    <ul class="store-list" id="store-list"></ul>
+  </details>
+</main>
+<footer>
+  Unofficial daily catalogue viewer built from the public UniQlo Singapore store. Not affiliated with Fast Retailing or UniQlo.
+  Prices include GST. Photos are packshots (no models).
+</footer>
+
+<dialog id="detail" aria-label="Product details" aria-labelledby="detail-name">
+  <div class="detail-inner" id="detail-inner"></div>
+</dialog>
+
 <script>
   const fmt = (n) => n == null ? "—" : "$" + Number(n).toFixed(2);
-  fetch("../data/latest.json")
-    .then((r) => r.json())
-    .then((data) => {
-      document.getElementById("meta").textContent =
-        `${data.products.length} products · updated ${data.generated_at} · counts ${JSON.stringify(data.counts)}`;
-      const grid = document.getElementById("grid");
-      for (const p of data.products) {
-        const inStock = p.variants.some((v) => v.statusCode === "IN_STOCK");
-        const price = p.variants.find((v) => v.price != null)?.promo ?? p.variants.find((v) => v.price != null)?.price;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          ${p.photo ? `<img loading="lazy" src="${p.photo}" alt="">` : ""}
-          <div class="name">${p.name ?? p.productId}</div>
-          <div class="price">${fmt(price)}</div>
-          <div class="stock ${inStock ? "in" : ""}">${inStock ? "In stock" : "Out of stock"}</div>`;
-        grid.appendChild(card);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let products = [];
+  let byId = new Map();
+  let category = "all";
+  let inStockOnly = false;
+  let searchTerm = "";
+  let sortMode = "featured";
+  let lastTrigger = null;
+  let searchTimer = null;
+  let catalogueReady = false;
+
+  const detail = document.getElementById("detail");
+  const detailInner = document.getElementById("detail-inner");
+
+  function priceOf(p) {
+    const withPrice = p.variants.find((v) => v.price != null);
+    if (!withPrice) return { now: null, was: null };
+    return { now: withPrice.promo ?? withPrice.price, was: withPrice.promo != null && withPrice.promo !== withPrice.price ? withPrice.price : null };
+  }
+
+  function colourLabel(v) {
+    return v.colorName ? `${esc(v.colorName)} (${esc(v.color)})` : `Colour ${esc(v.color)}`;
+  }
+  function sizeLabel(v, category) {
+    return (category === "kids" || category === "baby") && /^\d+$/.test(String(v.size)) ? `${esc(v.size)} cm` : esc(v.size);
+  }
+  let storeStockPromise = null;
+  let storeStockData = null;
+  let selectedStoreRows = [];
+  const storeStatusCodes = ["I", "L", "O", "N", "-"];
+  function loadStoreStock(retry = false) {
+    if (retry) { storeStockPromise = null; storeStockData = null; }
+    if (!storeStockPromise) {
+      storeStockPromise = fetchData(["../data/store-stock.json", "./data/store-stock.json", "/data/store-stock.json"]);
+    }
+    return storeStockPromise.then((data) => (storeStockData = data));
+  }
+
+  function storeStatusLabel(code) {
+    return ({ I: "in stock", L: "low stock", O: "out of stock", N: "not carried" })[code] || "unavailable";
+  }
+  function storeStatusClass(code) {
+    return ({ I: "i", L: "l", O: "o", N: "n" })[code] || "u";
+  }
+  function storeStatusCounts(rows) {
+    return rows.reduce((counts, row) => {
+      counts[storeStatusCodes.includes(row.code) ? row.code : "-"] += 1;
+      return counts;
+    }, { I: 0, L: 0, O: 0, N: 0, "-": 0 });
+  }
+  function storeStatusText(code, count) {
+    return `${count} store${count === 1 ? "" : "s"} ${storeStatusLabel(code)}`;
+  }
+
+  function priceHTML(now, was) {
+    return was != null
+      ? `<span class="was">${fmt(was)}</span><span class="sale">${fmt(now)}</span>`
+      : fmt(now);
+  }
+
+  function visibleProducts() {
+    const q = searchTerm.trim().toLowerCase();
+    const list = products.filter((p) =>
+      (category === "all" || p.category === category) &&
+      (!inStockOnly || p.variants.some((v) => v.statusCode === "IN_STOCK")) &&
+      (!q || String(p.name ?? "").toLowerCase().includes(q)));
+    if (sortMode === "featured") return list;
+    const val = (p) => priceOf(p).now;
+    return list.slice().sort((a, b) => {
+      if (sortMode === "name") return String(a.name ?? "").localeCompare(String(b.name ?? ""));
+      const av = val(a), bv = val(b);
+      if (av == null && bv == null) return 0;
+      if (av == null) return 1;
+      if (bv == null) return -1;
+      return sortMode === "price-desc" ? bv - av : av - bv;
+    });
+  }
+
+  function render() {
+    const grid = document.getElementById("grid");
+    const visible = visibleProducts();
+    const status = document.getElementById("status");
+    const count = document.getElementById("result-count");
+    const note = document.getElementById("result-note");
+    count.textContent = `${visible.length} result${visible.length === 1 ? "" : "s"}`;
+    note.textContent = visible.length === products.length ? "All live listings" : `${products.length} listings tracked`;
+    if (visible.length === 0 && products.length > 0) {
+      status.dataset.state = "empty";
+      status.innerHTML = `No products match these filters. <button type="button" class="chip" id="clear-filters">Clear filters</button>`;
+    } else {
+      delete status.dataset.state;
+      status.textContent = visible.length === products.length ? "" : `Showing ${visible.length} of ${products.length} products`;
+    }
+    const frag = document.createDocumentFragment();
+    for (const p of visible) {
+      const inStock = p.variants.filter((v) => v.statusCode === "IN_STOCK").length;
+      const { now, was } = priceOf(p);
+      const name = p.name ?? p.productId;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "card";
+      card.dataset.id = `${p.category}:${p.productId}:${p.priceGroup}`;
+      card.setAttribute("aria-label", `View details: ${name}, ${fmt(now)}`);
+      card.innerHTML = `
+        ${p.photo ? `<img loading="lazy" src="${esc(p.photo)}" alt="${esc(name)}">` : `<span class="no-photo" aria-hidden="true">No image</span>`}
+        <span class="body">
+          <span class="name">${esc(name)}</span>
+          <span class="category">${esc(p.category)}</span>
+          <span class="price">${priceHTML(now, was)}</span>
+          <span class="stock ${inStock ? "in" : ""}">${inStock ? `${inStock} variant${inStock === 1 ? "" : "s"} in stock` : "Out of stock"}</span>
+        </span>`;
+      frag.appendChild(card);
+    }
+    grid.replaceChildren(frag);
+    if (catalogueReady) document.getElementById("announcer").textContent = `${visible.length} catalogue results shown.`;
+  }
+
+  function onlineStockLabel(v) {
+    const qty = v.quantity != null ? ` (${esc(v.quantity)} online)` : "";
+    if (v.statusCode === "IN_STOCK") return `In stock${qty}`;
+    if (v.statusCode === "LOW_STOCK") return `Low stock${qty}`;
+    if (v.statusCode === "STOCK_OUT") return "Out of stock";
+    return String(v.statusCode ?? "Unavailable").replace(/_/g, " ").toLowerCase().replace(/^./, (c) => c.toUpperCase());
+  }
+
+  function renderStoreAvailability(v) {
+    const target = document.getElementById("store-availability");
+    if (!target) return;
+    if (!storeStockData?.stock || !storeStockData?.stores) {
+      target.innerHTML = `Store availability is not published yet. <button type="button" class="chip" data-retry-store-stock>Retry</button>`;
+      return;
+    }
+    const encoded = storeStockData.stock[String(v.l2Id)];
+    if (!encoded) {
+      target.textContent = "Store availability has not been collected for this variant yet.";
+      return;
+    }
+    selectedStoreRows = storeStockData.stores.map((store, index) => ({ ...store, code: storeStatusCodes.includes(encoded[index]) ? encoded[index] : "-" }));
+    renderStoreList();
+    const counts = storeStatusCounts(selectedStoreRows);
+    const availabilityText = storeStatusCodes.map((code) => storeStatusText(code, counts[code])).join(", ");
+    target.innerHTML = `<p class="availability-summary">Store statuses, updated ${esc(formatSingapore(storeStockData.generated_at))}.</p>
+      <div class="availability-bar" role="img" aria-label="Store availability: ${esc(availabilityText)}">${storeStatusCodes.map((code) => `<span class="availability-segment ${storeStatusClass(code)}" style="flex-grow:${counts[code]}" aria-hidden="true">${counts[code] ? `${esc(code)} ${counts[code]}` : ""}</span>`).join("")}</div>
+      <ul class="availability-counts" aria-label="Store status counts">${storeStatusCodes.map((code) => `<li><span class="status-key ${storeStatusClass(code)}" aria-hidden="true">${esc(code)}</span>${esc(storeStatusLabel(code))}: <strong>${counts[code]} store${counts[code] === 1 ? "" : "s"}</strong></li>`).join("")}</ul>
+      <div class="store-tools"><label for="store-sort">Store list</label><select id="store-sort"><option value="availability">Available first</option><option value="name">Store name A–Z</option></select></div>
+      <ul class="store-list" id="selected-store-list"></ul>
+      <details class="store-map" id="store-map"><summary>View these stores on a map</summary><div id="store-map-content"></div></details>`;
+    renderStoreList();
+  }
+
+  function renderStoreList() {
+    const list = document.getElementById("selected-store-list");
+    if (!list) return;
+    const sort = document.getElementById("store-sort")?.value || "availability";
+    const order = { I: 0, L: 1, O: 2, N: 3, "-": 4 };
+    const rows = selectedStoreRows.slice().sort((a, b) => sort === "name"
+      ? String(a.name).localeCompare(String(b.name))
+      : order[a.code] - order[b.code] || String(a.name).localeCompare(String(b.name)));
+    list.innerHTML = rows.map((row) => `<li><span class="store-name">${esc(row.name || "Unnamed store")}</span><span class="store-state ${row.code === "I" || row.code === "L" ? "available" : ""}">${storeStatusLabel(row.code)}</span></li>`).join("");
+  }
+
+  function loadLeafletAsset(id, tag, url, integrity) {
+    const existing = document.getElementById(id);
+    if (existing?.dataset.ready === "true") return Promise.resolve();
+    existing?.remove();
+    return new Promise((resolve, reject) => {
+      const asset = document.createElement(tag);
+      asset.id = id;
+      asset.integrity = integrity;
+      asset.crossOrigin = "anonymous";
+      if (tag === "link") { asset.rel = "stylesheet"; asset.href = url; } else asset.src = url;
+      asset.onload = () => { asset.dataset.ready = "true"; resolve(); };
+      asset.onerror = () => { asset.remove(); reject(new Error(`Could not load ${id}`)); };
+      document.head.appendChild(asset);
+    });
+  }
+
+  function loadLeaflet() {
+    if (window.__leafletPromise) return window.__leafletPromise;
+    window.__leafletPromise = Promise.all([
+      loadLeafletAsset("leaflet-css", "link", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="),
+      window.L ? Promise.resolve() : loadLeafletAsset("leaflet-js", "script", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="),
+    ]).then(() => {
+      if (!window.L) throw new Error("Leaflet did not initialize");
+      return window.L;
+    }).catch((error) => {
+      document.getElementById("leaflet-js")?.remove();
+      window.__leafletPromise = null;
+      throw error;
+    });
+    return window.__leafletPromise;
+  }
+
+  function showStoreMap() {
+    const content = document.getElementById("store-map-content");
+    if (!content || content.dataset.ready) return;
+    content.textContent = "Loading map…";
+    loadLeaflet().then((L) => {
+      const rows = selectedStoreRows.filter((row) => Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude)));
+      if (!rows.length) { content.textContent = "Map locations are unavailable for these stores."; return; }
+      content.innerHTML = `<div class="map-legend" aria-label="Map key">${storeStatusCodes.map((code) => `<span><span class="map-key ${storeStatusClass(code)}" aria-hidden="true">${esc(code)}</span>${esc(storeStatusLabel(code))}</span>`).join("")}</div><div id="store-map-canvas" role="region" aria-label="Map of selected variant store availability. Marker letters match the store list and map key."></div>`;
+      const map = L.map("store-map-canvas", { scrollWheelZoom: false });
+      const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+      const points = rows.map((row) => [Number(row.latitude), Number(row.longitude)]);
+      rows.forEach((row) => L.marker([Number(row.latitude), Number(row.longitude)], {
+        icon: L.divIcon({ className: "", html: `<span class="map-marker ${storeStatusClass(row.code)}" aria-hidden="true">${esc(row.code)}</span>`, iconSize: [24, 24], iconAnchor: [12, 12] }),
+        title: `${row.name || "Unnamed store"}: ${storeStatusLabel(row.code)}`,
+      }).addTo(map).bindPopup(`${esc(row.name)}: ${esc(storeStatusLabel(row.code))}`));
+      map.fitBounds(points, { padding: [20, 20], maxZoom: 13 });
+      let tileFailed = false;
+      tiles.on("tileerror", () => {
+        if (tileFailed) return;
+        tileFailed = true;
+        const retry = document.createElement("p");
+        retry.className = "table-note";
+        retry.innerHTML = 'Map tiles failed to load. Store availability is still listed above. <button type="button" class="chip" data-retry-map>Retry map</button>';
+        content.prepend(retry);
+      });
+      content._leafletMap = map;
+      content.dataset.ready = "true";
+      setTimeout(() => map.invalidateSize(), 0);
+    }).catch(() => { content.innerHTML = 'Map failed to load. Store availability is still listed above. <button type="button" class="chip" data-retry-map>Retry map</button>'; });
+  }
+
+  function renderSelection(p, l2Id) {
+    const selected = p.variants.find((v) => String(v.l2Id) === String(l2Id)) || p.variants[0];
+    const colourVariants = p.variants.filter((v) => String(v.color) === String(selected.color));
+    const colours = [...new Map(p.variants.map((v) => [String(v.color), v])).values()];
+    detail.dataset.variantId = selected.l2Id;
+    document.getElementById("selected-variant").innerHTML = `<p class="table-note">Selected: ${colourLabel(selected)} · ${sizeLabel(selected, p.category)} · <strong>${onlineStockLabel(selected)}</strong></p>`;
+    document.getElementById("colour-options").innerHTML = colours.map((v) => `<button type="button" class="chip" data-colour="${esc(v.color)}" aria-pressed="${String(String(v.color) === String(selected.color))}">${colourLabel(v)}</button>`).join("");
+    document.getElementById("size-options").innerHTML = colourVariants.map((v) => `<button type="button" class="chip" data-variant="${esc(v.l2Id)}" aria-pressed="${String(String(v.l2Id) === String(selected.l2Id))}">${sizeLabel(v, p.category)}</button>`).join("");
+    const target = document.getElementById("store-availability");
+    target.textContent = "Loading store availability…";
+    loadStoreStock().then(() => renderStoreAvailability(selected)).catch(() => {
+      storeStockPromise = null;
+      target.innerHTML = `Store availability failed to load. <button type="button" class="chip" data-retry-store-stock>Retry</button>`;
+    });
+  }
+
+  function openDetail(p, trigger) {
+    lastTrigger = trigger;
+    const { now, was } = priceOf(p);
+    const name = p.name ?? p.productId;
+    const selected = p.variants.find((v) => v.statusCode === "IN_STOCK") || p.variants[0];
+    detail.dataset.productKey = `${p.category}:${p.productId}:${p.priceGroup}`;
+    detailInner.innerHTML = `
+      <div class="detail-top"><div><h2 class="detail-name" id="detail-name">${esc(name)}</h2><p class="detail-cat">${esc(p.category)}</p></div><button type="button" class="close" id="detail-close" aria-label="Close details">×</button></div>
+      <p class="detail-price">${priceHTML(now, was)}</p>
+      ${p.photo ? `<img class="detail-img" src="${esc(p.photo)}" alt="${esc(name)}">` : `<div class="detail-img no-photo" aria-hidden="true">No image</div>`}
+      <section class="variant-picker" aria-labelledby="variant-heading"><h3 id="variant-heading">Choose a colour and size</h3><span class="picker-label">Colour</span><div class="picker-options" id="colour-options"></div><span class="picker-label">Size</span><div class="picker-options" id="size-options"></div><div id="selected-variant"></div></section>
+      <section class="availability" aria-labelledby="availability-heading"><h3 id="availability-heading">Store availability</h3><div id="store-availability" aria-live="polite"></div></section>
+      <div class="watch-row"><input type="number" id="watch-target" placeholder="Target price $ (optional)" min="0" step="0.10" aria-label="Target price in dollars (optional)" /><label><input type="checkbox" id="watch-store" /> Also alert on in-store stock</label><button type="button" class="chip primary watch-btn" id="watch-add" data-key="${p.category}:${p.productId}:${p.priceGroup}">Watch this product</button></div>`;
+    detail.showModal();
+    renderSelection(p, selected?.l2Id);
+  }
+
+  document.getElementById("grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const p = byId.get(card.dataset.id);
+    if (p) openDetail(p, card);
+  });
+
+  detail.addEventListener("click", (e) => { if (e.target === detail) detail.close(); });
+  detail.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
+  detailInner.addEventListener("click", (e) => {
+    if (e.target.closest("#detail-close")) detail.close();
+    if (e.target.closest("[data-retry-map]")) {
+      const content = document.getElementById("store-map-content");
+      if (content) {
+        content._leafletMap?.remove();
+        delete content._leafletMap;
+        delete content.dataset.ready;
+        showStoreMap();
       }
-    })
-    .catch((e) => { document.getElementById("meta").textContent = "failed to load data: " + e; });
+      return;
+    }
+    if (e.target.closest("[data-retry-store-stock]")) {
+      const p = byId.get(detail.dataset.productKey);
+      if (p) {
+        storeStockData = null;
+        loadStoreStock(true).then(() => renderStoreAvailability(p.variants.find((v) => String(v.l2Id) === String(detail.dataset.variantId)))).catch(() => {
+          const target = document.getElementById("store-availability");
+          if (target) target.innerHTML = `Store availability failed to load. <button type="button" class="chip" data-retry-store-stock>Retry</button>`;
+        });
+      }
+      return;
+    }
+    const p = byId.get(detail.dataset.productKey);
+    const colour = e.target.closest("[data-colour]");
+    if (p && colour) { const next = p.variants.find((v) => String(v.color) === String(colour.dataset.colour)); if (next) renderSelection(p, next.l2Id); return; }
+    const size = e.target.closest("[data-variant]");
+    if (p && size) renderSelection(p, size.dataset.variant);
+  });
+  detailInner.addEventListener("change", (e) => { if (e.target.id === "store-sort") renderStoreList(); });
+  detailInner.addEventListener("toggle", (e) => { if (e.target.id === "store-map" && e.target.open) showStoreMap(); }, true);
+
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const chip = e.target.closest("button");
+    if (!chip) return;
+    if (chip.id === "instock-toggle") {
+      inStockOnly = chip.getAttribute("aria-pressed") !== "true";
+      chip.setAttribute("aria-pressed", String(inStockOnly));
+    } else {
+      category = chip.dataset.category;
+      document.querySelectorAll("[data-category]").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c === chip)));
+    }
+    render();
+  });
+
+  document.getElementById("search").addEventListener("input", (e) => {
+    clearTimeout(searchTimer);
+    const value = e.target.value;
+    searchTimer = setTimeout(() => { searchTerm = value; render(); }, 120);
+  });
+
+  document.getElementById("sort").addEventListener("change", (e) => {
+    sortMode = e.target.value;
+    render();
+  });
+
+  document.getElementById("status").addEventListener("click", (e) => {
+    if (!e.target.closest("#clear-filters")) return;
+    searchTerm = ""; category = "all"; inStockOnly = false; sortMode = "featured";
+    document.getElementById("search").value = "";
+    document.getElementById("sort").value = "featured";
+    document.getElementById("instock-toggle").setAttribute("aria-pressed", "false");
+    document.querySelectorAll("[data-category]").forEach((c) =>
+      c.setAttribute("aria-pressed", String(c.dataset.category === "all")));
+    render();
+  });
+
+  const DATA_URLS = ["../data/latest.json", "./data/latest.json", "/data/latest.json"];
+  function formatSingapore(value) {
+    if (!value || Number.isNaN(new Date(value).valueOf())) return "an unknown time";
+    return new Intl.DateTimeFormat("en-SG", { timeZone: "Asia/Singapore", dateStyle: "medium", timeStyle: "short", hour12: false }).format(new Date(value));
+  }
+  function fetchData(urls) {
+    if (!urls.length) return Promise.reject(new Error("catalogue data not found"));
+    return fetch(urls[0]).then((r) => (r.ok ? r.json() : fetchData(urls.slice(1)))).catch(() => fetchData(urls.slice(1)));
+  }
+  function loadCatalogue() {
+    catalogueReady = false;
+    document.getElementById("status").dataset.state = "loading";
+    document.getElementById("status").textContent = "Loading catalogue…";
+    document.getElementById("result-count").textContent = "Catalogue loading";
+    document.getElementById("result-note").textContent = "";
+    document.getElementById("shelf").hidden = true;
+    fetchData(DATA_URLS).then((data) => {
+      products = data.products || [];
+      window.__uqProducts = products;
+      byId = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));
+      document.getElementById("meta").textContent =
+        `${products.length} products · updated ${formatSingapore(data.generated_at)} Singapore time`;
+      document.getElementById("shelf").hidden = false;
+      document.getElementById("status").textContent = "";
+
+      const stores = data.stores || [];
+      document.getElementById("stores-summary").textContent = `Stores (${stores.length})`;
+      // shortcut: cap at 30, raise if the store-locator limit changes.
+      document.getElementById("store-list").innerHTML = stores.slice(0, 30).map((s) => {
+        const q = encodeURIComponent(`UNIQLO ${s.name ?? ""} ${s.latitude ?? ""} ${s.longitude ?? ""}`);
+        return `<li><span class="store-name">${esc(s.name ?? "Unnamed store")}</span><span class="store-addr">${esc(s.address ?? "")} <a href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Map</a></span></li>`;
+      }).join("") || `<li class="store-addr">No store locations are available in this snapshot.</li>`;
+      document.getElementById("stores").hidden = false;
+
+      catalogueReady = true;
+      render();
+      document.dispatchEvent(new Event("catalogue-loaded"));
+    }).catch(() => {
+      const status = document.getElementById("status");
+      status.dataset.state = "error";
+      status.innerHTML = `Catalogue failed to load. <button type="button" class="chip" id="retry-catalogue">Retry</button>`;
+      document.getElementById("result-count").textContent = "Catalogue unavailable";
+      document.getElementById("meta").textContent = "catalogue unavailable";
+    });
+  }
+  document.getElementById("status").addEventListener("click", (e) => {
+    if (e.target.closest("#retry-catalogue")) loadCatalogue();
+  });
+  loadCatalogue();
+</script>
+<script type="module">
+  // Accounts + watchlist (ticket T17). The publishable key is public by
+  // design — RLS (owner-only policies) is the access control. If the CDN or
+  // Supabase is unreachable this module fails soft and the catalogue viewer
+  // above keeps working untouched.
+  const SB_URL = "https://ezcduvruziaypcdzqigh.supabase.co";
+  const SB_KEY = "sb_publishable_UvjGBCVb71-E6A4FM5hGvA_p1Ro8mAp";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const money = (n) => n == null ? "—" : "$" + Number(n).toFixed(2);
+  const $ = (id) => document.getElementById(id);
+  let sb = null, user = null, watchlistLoading = false;
+
+  function setMsg(t) { const el = $("auth-msg"); if (el) el.textContent = t || ""; }
+  function renderAuth() {
+    const signedIn = !!user;
+    $("auth-btn").hidden = signedIn;
+    if (signedIn) $("auth-form").hidden = true;
+    $("auth-user").hidden = !signedIn;
+    $("auth-out").hidden = !signedIn;
+    if (!signedIn) $("watchpanel").hidden = true;
+    else { $("auth-user").textContent = user.email || ""; setMsg(""); }
+  }
+  async function loadWatchlist() {
+    if (!sb || !user || watchlistLoading) return;
+    watchlistLoading = true;
+    $("watchpanel").hidden = false;
+    $("watchpanel-summary").textContent = "Watchlist";
+    $("watchlist-body").textContent = "Loading watchlist…";
+    const products = window.__uqProducts || [];
+    const byKey = new Map(products.map((p) => [`${p.category}:${p.productId}:${p.priceGroup}`, p]));
+    try {
+      const [wl, al] = await Promise.all([
+        sb.from("watchlist").select("*").order("created_at", { ascending: false }),
+        sb.from("alert_events").select("*").order("created_at", { ascending: false }).limit(20),
+      ]);
+      if (wl.error || al.error) throw new Error("watchlist request failed");
+      const watches = wl.data || [];
+      const alerts = al.data || [];
+      const unread = alerts.filter((a) => !a.read_at).length;
+      $("watchpanel-summary").textContent = `Watchlist (${watches.length}) · Alerts (${unread})`;
+      const watchHtml = watches.map((w) => {
+        const p = byKey.get(`${w.category}:${w.product_id}:${w.price_group}`);
+        const scope = p ? p.variants.filter((v) => !w.l2_id || String(v.l2Id) === String(w.l2_id)) : [];
+        const prices = scope.map((v) => v.promo ?? v.price).filter((v) => v != null);
+        const cur = prices.length ? Math.min(...prices) : null;
+        const name = p ? (p.name ?? w.product_id) : w.product_id;
+        return `<div class="watch-item"><span>${esc(name)} — now ${money(cur)}${w.target_price != null ? ` · target ${money(w.target_price)}` : ""}${w.store_alert ? " · store alerts on" : ""}</span><button type="button" class="chip" data-remove-watch="${esc(w.id)}">Remove</button></div>`;
+      }).join("");
+      const alertHtml = alerts.map((a) => `<div class="alert-item${a.read_at ? "" : " unread"}">${esc(a.message)} <span class="store-addr">${esc((a.created_at || "").slice(0, 10))}</span></div>`).join("");
+      $("watchlist-body").innerHTML =
+        (watchHtml || `<p class="table-note">Nothing watched yet. Open a product and choose “Watch this product”.</p>`) +
+        (alertHtml ? `<p class="table-note"><strong>Alerts</strong></p>${alertHtml}` : "");
+      if (unread) sb.from("alert_events").update({ read_at: new Date().toISOString() }).is("read_at", null).then(() => {});
+    } catch {
+      $("watchpanel-summary").textContent = "Watchlist unavailable";
+      $("watchlist-body").innerHTML = `Watchlist failed to load. <button type="button" class="chip" data-retry-watchlist>Retry</button>`;
+    } finally {
+      watchlistLoading = false;
+    }
+  }
+  document.addEventListener("click", async (e) => {
+    if (e.target.closest("[data-retry-watchlist]")) { loadWatchlist(); return; }
+    const rm = e.target.closest("[data-remove-watch]");
+    if (rm && sb && user) { await sb.from("watchlist").delete().eq("id", rm.dataset.removeWatch); loadWatchlist(); return; }
+    const add = e.target.closest("#watch-add");
+    if (!add) return;
+    if (!sb || !user) {
+      $("auth-form").hidden = false;
+      $("auth-email")?.focus();
+      setMsg("Sign in first, then watch.");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const [category, product_id, price_group] = add.dataset.key.split(":");
+    const t = document.getElementById("watch-target")?.value;
+    const row = {
+      user_id: user.id, category, product_id, price_group,
+      target_price: t ? parseFloat(t) : null,
+      store_alert: !!document.getElementById("watch-store")?.checked,
+    };
+    add.disabled = true;
+    add.textContent = "Saving…";
+    const { error } = await sb.from("watchlist").insert(row);
+    add.disabled = false;
+    add.textContent = error ? "Watch failed — retry" : "Watched ✓";
+    if (!error) loadWatchlist();
+  });
+  $("auth-btn")?.addEventListener("click", () => {
+    const f = $("auth-form");
+    f.hidden = !f.hidden;
+    if (!f.hidden) $("auth-email")?.focus();
+  });
+  $("auth-send")?.addEventListener("click", async () => {
+    const emailInput = $("auth-email");
+    const email = emailInput?.value.trim();
+    if (!sb || !email || !emailInput.reportValidity()) return;
+    const send = $("auth-send");
+    send.disabled = true;
+    send.textContent = "Sending…";
+    const { error } = await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } });
+    send.disabled = false;
+    send.textContent = "Email me a link";
+    setMsg(error ? "Could not send link — try again" : "Check your email for the sign-in link");
+  });
+  $("auth-out")?.addEventListener("click", async () => { if (sb) await sb.auth.signOut(); });
+  document.addEventListener("catalogue-loaded", () => { if (user) loadWatchlist(); });
+  try {
+    setMsg("Loading account tools…");
+    const { createClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    sb = createClient(SB_URL, SB_KEY);
+    const { data } = await sb.auth.getSession();
+    user = data.session?.user ?? null;
+    renderAuth();
+    if (user) loadWatchlist();
+    sb.auth.onAuthStateChange((_event, session) => {
+      user = session?.user ?? null;
+      renderAuth();
+      if (user) loadWatchlist();
+    });
+  } catch (err) {
+    console.warn("auth unavailable", err);
+    $("auth-btn").disabled = true;
+    setMsg("Account tools unavailable");
+  }
 </script>
 </body>
 </html>

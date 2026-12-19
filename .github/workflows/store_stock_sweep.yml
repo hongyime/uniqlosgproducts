@@ -1,0 +1,89 @@
+name: Store Stock Sweep
+
+# Full per-store catalogue sweep (ticket T16, chunked design 2026-12-15):
+# 210 parallel shards (30 stores x 7 l2Id-chunks of 4,000), serial inside
+# each shard at courtesy pace (~90 min/job). The merge job runs always(),
+# refuses <50% coverage, combines shards into data/store-stock.json and
+# opens a data-sync PR, which checked-bot-merge merges when Build+Vercel pass.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: store-stock-sweep
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk-index: [0, 1, 2, 3, 4, 5, 6]
+        store-index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Fetch store stock shard
+        run: |
+          python scripts/fetch_store_stock_shard.py \
+            --store-index ${{ matrix.store-index }} \
+            --chunk-index ${{ matrix.chunk-index }} \
+            --chunk-size 4000 \
+            --out "shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.jsonl" \
+            --meta-out "shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.meta.json"
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-stock-${{ matrix.store-index }}-${{ matrix.chunk-index }}
+          path: |
+            shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.jsonl
+            shard-${{ matrix.store-index }}-${{ matrix.chunk-index }}.meta.json
+          retention-days: 3
+
+  merge:
+    needs: sweep
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: store-stock-*
+          merge-multiple: true
+          path: shards
+      - name: Merge shards into data/store-stock.json
+        run: python scripts/merge_store_stock.py --shards-dir shards --out data/store-stock.json
+      - name: Commit and open PR
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/store-stock.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "data: store stock sweep $(date +%Y-%m-%d)"
+          git pull --rebase origin main
+          BRANCH="data-sync/store-stock-$(date +%Y-%m-%d)"
+          git push --force origin HEAD:refs/heads/$BRANCH
+          gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]' \
+            || gh pr create --base main --head "$BRANCH" --title "Auto-sync store stock $(date +%Y-%m-%d)" \
+                 --body "Full per-store stock sweep (30 stores x catalogue, chunked). Merges via checked-bot-merge when Build and Vercel checks pass on the exact head. Coverage recorded in data/store-stock.json coverage_fraction."
