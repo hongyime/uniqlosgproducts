@@ -115,6 +115,11 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   group), so sweeps roll continuously once landed. CI PR paths now include
   `.agents/**` so docs PRs get the required Build check (this PR bootstrap
   admin-merged once, see JOURNAL).
+- Sweep LANDED 2026-12-16: 210/210 shards, 0 failed (~830k store checks);
+  PR #17 data merged (coverage_fraction 1.0, 27,640 l2Ids × 30 stores,
+  I 127,883 / L 57,915 / N 643,370 / unknown 32). Viewer lazy-loads
+  store-stock.json in the detail dialog. Next scheduled sweep queued behind
+  concurrency group picks up NG-skip + trimmed delay code (merged pre-start).
 - Sweep optimisation (owner-directed 2026-12-16): store-endpoint delay trimmed
   0.7s→0.2s in shard jobs only (latency-bound ~0.6s; retries still absorb
   refusals); NG_STORE pairs (71.8% of sampled rows) skipped on non-Monday
