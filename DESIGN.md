@@ -32,10 +32,14 @@ variant and supplies only one status character per store: `I` in stock, `L` low
 stock, `O` out of stock, and `N` not carried. The UI never presents those
 statuses as quantities.
 
-The selected variant gets an honest count summary plus an accessible sortable
-store list. Its collapsed map uses Leaflet with OpenStreetMap tiles and the
-required attribution, has no API key, and is initialized only when opened. It
-is a supporting panel rather than a mobile-first destination.
+The selected variant gets an accessible segmented status bar and visible counts
+of stores in each `I`/`L`/`O`/`N`/`-` state, plus an accessible sortable store
+list. These are status counts, never inventory quantities. Its collapsed map
+uses Leaflet with OpenStreetMap tiles and the required attribution, has no API
+key, and is initialized only when opened. The SRI-pinned map assets and failed
+tile loads can be retried; its lettered, shape-differentiated markers and text
+legend repeat the store-list status rather than relying on colour. It is a
+supporting panel rather than a mobile-first destination.
 
 Colour names/codes and adult numeric size codes are source labels; the viewer
 does not infer colour hex values or translate `002`/`003` into letter sizes.

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Singapore product catalogue</title>
 <meta name="description" content="A daily Singapore product catalogue with packshot photos, prices and availability." />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
 <style>
   /* Original light retail utility system. See DESIGN.md. */
   :root {
@@ -125,12 +124,33 @@
   .availability { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
   .availability h3 { font-size: 16px; margin: 0 0 8px; }
   .availability-summary { margin: 0 0 12px; color: var(--body); font-size: 13px; }
+  .availability-bar { display: flex; min-height: 36px; overflow: hidden; border: 1px solid var(--ink); margin: 12px 0 8px; }
+  .availability-segment { display: flex; min-width: 0; align-items: center; justify-content: center; padding: 3px; color: var(--canvas); font: 700 11px/1 var(--mono); }
+  .availability-segment.i { background: var(--success); }
+  .availability-segment.l { background: var(--ink); background-image: repeating-linear-gradient(135deg, transparent 0 4px, rgba(255,255,255,.3) 4px 6px); }
+  .availability-segment.o { background: var(--danger); background-image: repeating-linear-gradient(45deg, transparent 0 4px, rgba(255,255,255,.3) 4px 6px); }
+  .availability-segment.n { background: var(--faint); background-image: repeating-linear-gradient(90deg, transparent 0 2px, rgba(255,255,255,.35) 2px 4px); }
+  .availability-segment.u { background: var(--muted); background-image: repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,.35) 2px 4px); }
+  .availability-counts, .map-legend { display: flex; gap: 6px 12px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+  .availability-counts strong { font-family: var(--mono); }
+  .status-key, .map-key { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; min-height: 18px; margin-right: 4px; border: 1px solid currentColor; border-radius: 50%; font: 700 11px/1 var(--mono); }
+  .status-key.l, .map-key.l { border-radius: 2px; }
+  .status-key.o, .map-key.o { border-radius: 9px; }
+  .status-key.n, .map-key.n { border-style: dashed; border-radius: 0; }
+  .status-key.u, .map-key.u { border-style: dotted; border-radius: 0; }
   .store-tools { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 12px 0 0; }
   .store-tools select { min-height: 40px; border: 1px solid var(--border); background: #fff; color: var(--ink); padding: 6px 8px; }
   .store-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
   .store-state { font-size: 12px; color: var(--muted); text-transform: capitalize; }
   .store-state.available { color: var(--success); font-weight: 700; }
   #store-map-canvas { height: min(240px, 56vw); margin-top: 12px; border: 1px solid var(--line); }
+  .map-legend { margin-top: 12px; }
+  .map-marker { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 2px solid var(--ink); background: var(--canvas); color: var(--ink); font: 700 11px/1 var(--mono); }
+  .map-marker.i { border-radius: 50%; }
+  .map-marker.l { border-radius: 2px; }
+  .map-marker.o { border-radius: 12px; }
+  .map-marker.n { border-style: dashed; border-radius: 0; }
+  .map-marker.u { border-style: dotted; border-radius: 0; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; padding: 20px var(--space-3) 32px; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
@@ -238,6 +258,7 @@
   let storeStockPromise = null;
   let storeStockData = null;
   let selectedStoreRows = [];
+  const storeStatusCodes = ["I", "L", "O", "N", "-"];
   function loadStoreStock(retry = false) {
     if (retry) { storeStockPromise = null; storeStockData = null; }
     if (!storeStockPromise) {
@@ -248,6 +269,18 @@
 
   function storeStatusLabel(code) {
     return ({ I: "in stock", L: "low stock", O: "out of stock", N: "not carried" })[code] || "unavailable";
+  }
+  function storeStatusClass(code) {
+    return ({ I: "i", L: "l", O: "o", N: "n" })[code] || "u";
+  }
+  function storeStatusCounts(rows) {
+    return rows.reduce((counts, row) => {
+      counts[storeStatusCodes.includes(row.code) ? row.code : "-"] += 1;
+      return counts;
+    }, { I: 0, L: 0, O: 0, N: 0, "-": 0 });
+  }
+  function storeStatusText(code, count) {
+    return `${count} store${count === 1 ? "" : "s"} ${storeStatusLabel(code)}`;
   }
 
   function priceHTML(now, was) {
@@ -333,10 +366,13 @@
       target.textContent = "Store availability has not been collected for this variant yet.";
       return;
     }
-    selectedStoreRows = storeStockData.stores.map((store, index) => ({ ...store, code: encoded[index] || "-" }));
+    selectedStoreRows = storeStockData.stores.map((store, index) => ({ ...store, code: storeStatusCodes.includes(encoded[index]) ? encoded[index] : "-" }));
     renderStoreList();
-    const counts = selectedStoreRows.reduce((all, row) => ({ ...all, [row.code]: (all[row.code] || 0) + 1 }), {});
-    target.innerHTML = `<p class="availability-summary">${counts.I || 0} in stock · ${counts.L || 0} low stock · ${counts.O || 0} out of stock · ${counts.N || 0} not carried · ${counts["-"] || 0} unavailable. Updated ${esc(formatSingapore(storeStockData.generated_at))}.</p>
+    const counts = storeStatusCounts(selectedStoreRows);
+    const availabilityText = storeStatusCodes.map((code) => storeStatusText(code, counts[code])).join(", ");
+    target.innerHTML = `<p class="availability-summary">Store statuses, updated ${esc(formatSingapore(storeStockData.generated_at))}.</p>
+      <div class="availability-bar" role="img" aria-label="Store availability: ${esc(availabilityText)}">${storeStatusCodes.map((code) => `<span class="availability-segment ${storeStatusClass(code)}" style="flex-grow:${counts[code]}" aria-hidden="true">${counts[code] ? `${esc(code)} ${counts[code]}` : ""}</span>`).join("")}</div>
+      <ul class="availability-counts" aria-label="Store status counts">${storeStatusCodes.map((code) => `<li><span class="status-key ${storeStatusClass(code)}" aria-hidden="true">${esc(code)}</span>${esc(storeStatusLabel(code))}: <strong>${counts[code]} store${counts[code] === 1 ? "" : "s"}</strong></li>`).join("")}</ul>
       <div class="store-tools"><label for="store-sort">Store list</label><select id="store-sort"><option value="availability">Available first</option><option value="name">Store name A–Z</option></select></div>
       <ul class="store-list" id="selected-store-list"></ul>
       <details class="store-map" id="store-map"><summary>View these stores on a map</summary><div id="store-map-content"></div></details>`;
@@ -354,17 +390,34 @@
     list.innerHTML = rows.map((row) => `<li><span class="store-name">${esc(row.name || "Unnamed store")}</span><span class="store-state ${row.code === "I" || row.code === "L" ? "available" : ""}">${storeStatusLabel(row.code)}</span></li>`).join("");
   }
 
+  function loadLeafletAsset(id, tag, url, integrity) {
+    const existing = document.getElementById(id);
+    if (existing?.dataset.ready === "true") return Promise.resolve();
+    existing?.remove();
+    return new Promise((resolve, reject) => {
+      const asset = document.createElement(tag);
+      asset.id = id;
+      asset.integrity = integrity;
+      asset.crossOrigin = "anonymous";
+      if (tag === "link") { asset.rel = "stylesheet"; asset.href = url; } else asset.src = url;
+      asset.onload = () => { asset.dataset.ready = "true"; resolve(); };
+      asset.onerror = () => { asset.remove(); reject(new Error(`Could not load ${id}`)); };
+      document.head.appendChild(asset);
+    });
+  }
+
   function loadLeaflet() {
-    if (window.L) return Promise.resolve(window.L);
     if (window.__leafletPromise) return window.__leafletPromise;
-    window.__leafletPromise = new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-      script.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=";
-      script.crossOrigin = "anonymous";
-      script.onload = () => resolve(window.L);
-      script.onerror = reject;
-      document.head.appendChild(script);
+    window.__leafletPromise = Promise.all([
+      loadLeafletAsset("leaflet-css", "link", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="),
+      window.L ? Promise.resolve() : loadLeafletAsset("leaflet-js", "script", "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="),
+    ]).then(() => {
+      if (!window.L) throw new Error("Leaflet did not initialize");
+      return window.L;
+    }).catch((error) => {
+      document.getElementById("leaflet-js")?.remove();
+      window.__leafletPromise = null;
+      throw error;
     });
     return window.__leafletPromise;
   }
@@ -376,15 +429,28 @@
     loadLeaflet().then((L) => {
       const rows = selectedStoreRows.filter((row) => Number.isFinite(Number(row.latitude)) && Number.isFinite(Number(row.longitude)));
       if (!rows.length) { content.textContent = "Map locations are unavailable for these stores."; return; }
-      content.innerHTML = '<div id="store-map-canvas" aria-label="Map of selected variant store availability"></div>';
+      content.innerHTML = `<div class="map-legend" aria-label="Map key">${storeStatusCodes.map((code) => `<span><span class="map-key ${storeStatusClass(code)}" aria-hidden="true">${esc(code)}</span>${esc(storeStatusLabel(code))}</span>`).join("")}</div><div id="store-map-canvas" role="region" aria-label="Map of selected variant store availability. Marker letters match the store list and map key."></div>`;
       const map = L.map("store-map-canvas", { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+      const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
       const points = rows.map((row) => [Number(row.latitude), Number(row.longitude)]);
-      rows.forEach((row) => L.marker([Number(row.latitude), Number(row.longitude)]).addTo(map).bindPopup(`${esc(row.name)}: ${esc(storeStatusLabel(row.code))}`));
+      rows.forEach((row) => L.marker([Number(row.latitude), Number(row.longitude)], {
+        icon: L.divIcon({ className: "", html: `<span class="map-marker ${storeStatusClass(row.code)}" aria-hidden="true">${esc(row.code)}</span>`, iconSize: [24, 24], iconAnchor: [12, 12] }),
+        title: `${row.name || "Unnamed store"}: ${storeStatusLabel(row.code)}`,
+      }).addTo(map).bindPopup(`${esc(row.name)}: ${esc(storeStatusLabel(row.code))}`));
       map.fitBounds(points, { padding: [20, 20], maxZoom: 13 });
+      let tileFailed = false;
+      tiles.on("tileerror", () => {
+        if (tileFailed) return;
+        tileFailed = true;
+        const retry = document.createElement("p");
+        retry.className = "table-note";
+        retry.innerHTML = 'Map tiles failed to load. Store availability is still listed above. <button type="button" class="chip" data-retry-map>Retry map</button>';
+        content.prepend(retry);
+      });
+      content._leafletMap = map;
       content.dataset.ready = "true";
       setTimeout(() => map.invalidateSize(), 0);
-    }).catch(() => { content.textContent = "Map failed to load. Store availability is still listed above."; });
+    }).catch(() => { content.innerHTML = 'Map failed to load. Store availability is still listed above. <button type="button" class="chip" data-retry-map>Retry map</button>'; });
   }
 
   function renderSelection(p, l2Id) {
@@ -431,6 +497,16 @@
   detail.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
   detailInner.addEventListener("click", (e) => {
     if (e.target.closest("#detail-close")) detail.close();
+    if (e.target.closest("[data-retry-map]")) {
+      const content = document.getElementById("store-map-content");
+      if (content) {
+        content._leafletMap?.remove();
+        delete content._leafletMap;
+        delete content.dataset.ready;
+        showStoreMap();
+      }
+      return;
+    }
     if (e.target.closest("[data-retry-store-stock]")) {
       const p = byId.get(detail.dataset.productKey);
       if (p) {
