@@ -11,7 +11,7 @@ on:
     paths:
       - "**.py"
       - "requirements.txt"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
       - ".github/scripts/**"
       - ".github/branch-heartbeat.json"
       - "data/**"
@@ -21,7 +21,7 @@ on:
     paths:
       - "**.py"
       - "requirements.txt"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
       - ".github/scripts/**"
       - ".github/branch-heartbeat.json"
 

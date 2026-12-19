@@ -33,3 +33,4 @@
 - 2026-12-18: Repaired Daily Data Sync watchlist evaluation after identity-only Supabase removed `stores`: use committed `data/stores.json` names, retaining the bounded five-store fallback when that source is unavailable.
 - 2026-12-19: Chose a light, selection-first retail utility with source-labelled colour/size controls and status-only store availability; avoided colour hex and adult-size inference because committed data does not prove either mapping.
 - 2026-12-19: Added an availability status bar and map legend/shape markers; counts are store statuses, not inventory, with no size or colour inference.
+- 2026-12-19: Widened CI workflow paths so workflow-only PRs get Build, because branch protection requires it.
