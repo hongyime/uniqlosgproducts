@@ -6,13 +6,8 @@ name: Daily Data Sync
 # exact head. GITHUB_TOKEN-authored PRs do not trigger checks, so GH_PAT is
 # used when configured (owner-managed secret; see plan ticket T2/O2).
 on:
-  # Schedule intentionally disabled until a valid GH_PAT secret is set (owner
-  # action O2 in the plan): without it, PRs created by GITHUB_TOKEN do not
-  # trigger CI checks and can never pass the checked-merge gate. The legacy
-  # daily-scrape direct-push workflow remains the scheduled freshness path
-  # until cutover. Restore the cron below when GH_PAT is valid:
-  #   schedule:
-  #     - cron: "17 3 * * *"
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       smoke:
@@ -80,6 +75,7 @@ jobs:
             BRANCH="data-sync/$(date +%Y-%m-%d)"
             TITLE="Auto-sync UniQlo SG catalogue $(date +%Y-%m-%d)"
           fi
+          git pull --rebase origin main
           git push --force origin HEAD:refs/heads/$BRANCH
           gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]' \
             || gh pr create --base main --head "$BRANCH" --title "$TITLE" \
@@ -95,4 +91,17 @@ jobs:
             exit 0
           fi
           git commit -m "data: checkpoint progress $(date +%Y-%m-%d)"
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/data-sync/$(date +%Y-%m-%d)
+      - name: Evaluate watchlist alerts (optional, if configured)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_URL" ]; then
+            echo "supabase secrets not configured; skipping alerts"
+            exit 0
+          fi
+          python scripts/eval_watchlist.py

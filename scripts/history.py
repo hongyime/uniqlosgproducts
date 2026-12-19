@@ -3,7 +3,8 @@
 
 Pure delta computation between two ``data/latest.json`` payloads plus an
 idempotent, append-only ``data/history.jsonl`` store. Products are keyed by
-(productId, priceGroup); variants by l2Id. Only three per-variant fields are
+(category, productId, priceGroup) — the same listing can appear under both
+women and men; variants by l2Id. Only three per-variant fields are
 tracked (price, promo, statusCode) plus product_added/product_removed.
 
 Stdlib only and deliberately independent of scrape_uniqlo: that module imports
@@ -16,12 +17,12 @@ import os
 from pathlib import Path
 
 FIELDS = ("price", "promo", "statusCode")
-_KEY_FIELDS = ("date", "productId", "priceGroup", "l2Id", "field")
+_KEY_FIELDS = ("date", "category", "productId", "priceGroup", "l2Id", "field")
 
 
-def _product_map(payload: dict) -> dict[tuple[str, str], dict]:
+def _product_map(payload: dict) -> dict[tuple[str, str, str], dict]:
     return {
-        (str(p.get("productId")), str(p.get("priceGroup"))): p
+        (str(p.get("category") or ""), str(p.get("productId")), str(p.get("priceGroup"))): p
         for p in payload.get("products") or []
     }
 
@@ -32,14 +33,15 @@ def _variant_map(product: dict) -> dict[str, dict]:
 
 def _entry(
     run_date: str,
-    key: tuple[str, str],
+    key: tuple[str, str, str],
     field: str,
     l2_id: str | None = None,
     old: object = None,
     new: object = None,
 ) -> dict:
-    product_id, price_group = key
-    entry: dict = {"date": run_date, "productId": product_id, "priceGroup": price_group}
+    category, product_id, price_group = key
+    entry: dict = {"date": run_date, "category": category,
+                   "productId": product_id, "priceGroup": price_group}
     if l2_id is not None:
         entry["l2Id"] = l2_id
     entry["field"] = field

@@ -3,6 +3,13 @@ name: Dependency Review
 on:
   pull_request:
     branches: [main, master]
+    paths:
+      - "**/requirements*.txt"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/pyproject.toml"
+      - "**/*.lock"
+      - ".github/workflows/dependency-review.yml"
 
 permissions: read-all
 

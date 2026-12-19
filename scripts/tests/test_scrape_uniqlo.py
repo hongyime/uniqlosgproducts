@@ -70,6 +70,60 @@ class PackshotTests(unittest.TestCase):
     def test_none_when_no_images(self):
         self.assertIsNone(sq.packshot({}))
 
+    def test_chip_fallback_when_only_on_model_shots(self):
+        # Measured 2026-12-13: 9 listings have only model[] main/sub shots but
+        # do have garment-only chip swatches; chip is the human-free fallback.
+        item = {"images": {"main": {"09": {"image": "m.jpg", "model": [{}]}},
+                           "sub": [{"image": "s.jpg", "model": [{}]}],
+                           "chip": {"09": "https://x/chip.jpg"}}}
+        self.assertEqual(sq.packshot(item), "https://x/chip.jpg")
+
+
+class VariantColourTests(unittest.TestCase):
+    def test_fetch_variants_merges_listing_colour_names(self):
+        payload = {"status": "ok", "result": {
+            "l2s": [{"l2Id": "L1", "color": {"code": "COL22", "displayCode": "22"},
+                     "size": {"displayCode": "110"}}],
+            "stocks": {"L1": {"statusCode": "IN_STOCK", "quantity": 9}},
+            "prices": {"L1": {"guest": {"base": {"value": 19.9}}}},
+        }}
+
+        class OneShot:
+            def get(self, url, headers=None, timeout=None):
+                return FakeResponse(payload)
+
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            variants = sq.fetch_variants(OneShot(), "E1", "00", {"22": "ORANGE"})
+        self.assertEqual(variants[0]["color"], "22")
+        self.assertEqual(variants[0]["colorName"], "ORANGE")
+
+
+class StoreStockTests(unittest.TestCase):
+    def test_merges_keywords_dedupes_and_sorts_by_store_name(self):
+        by_keyword = {
+            "ION Orchard": [{"storeId": "101518", "storeName": "ION Orchard", "stockStatus": "LOW_STOCK"}],
+            "Bugis+": [{"storeId": "106863", "storeName": "Bugis+", "stockStatus": "IN_STOCK"},
+                       {"storeId": "101518", "storeName": "ION Orchard", "stockStatus": "LOW_STOCK"}],
+        }
+
+        class KeywordSession:
+            def get(self, url, headers=None, timeout=None):
+                import urllib.parse as up
+                kw = up.unquote_plus(url.split("keyword=")[1].split("&")[0])
+                return FakeResponse({"status": "ok", "result": {"stores": by_keyword.get(kw, [])}})
+
+        with patch.object(sq.time, "sleep", lambda *_: None):
+            got = sq.fetch_store_stock(KeywordSession(), "L1", "00", ("ION Orchard", "Bugis+"))
+        self.assertEqual([s["storeName"] for s in got], ["Bugis+", "ION Orchard"])
+        self.assertEqual(got[1]["stockStatus"], "LOW_STOCK")
+
+    def test_no_keywords_makes_no_calls(self):
+        class Exploding:
+            def get(self, url, headers=None, timeout=None):
+                raise AssertionError("must not be called")
+
+        self.assertEqual(sq.fetch_store_stock(Exploding(), "L1", "00", ()), [])
+
 
 class DedupeTests(unittest.TestCase):
     def test_drops_repeat_product_and_price_group(self):
@@ -128,12 +182,13 @@ class CheckpointTests(unittest.TestCase):
     def test_roundtrip_and_corrupt_tail_tolerated(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "checkpoint.jsonl"
-            sq.append_checkpoint(path, {"productId": "E1", "priceGroup": "00", "name": "a"})
-            sq.append_checkpoint(path, {"productId": "E2", "priceGroup": "01", "name": "b"})
+            sq.append_checkpoint(path, {"category": "women", "productId": "E1", "priceGroup": "00", "name": "a"})
+            sq.append_checkpoint(path, {"category": "men", "productId": "E1", "priceGroup": "00", "name": "b"})
             with path.open("a", encoding="utf-8") as fh:  # simulate crash mid-append
                 fh.write('{"productId": "E3", "price')
             done = sq.load_checkpoint(path)
-            self.assertEqual(sorted(done), [("E1", "00"), ("E2", "01")])
+            # Same (productId, priceGroup) in two departments both survive resume.
+            self.assertEqual(sorted(done), [("men", "E1", "00"), ("women", "E1", "00")])
 
     def test_missing_checkpoint_is_empty(self):
         self.assertEqual(sq.load_checkpoint(Path("/nonexistent/ckpt.jsonl")), {})

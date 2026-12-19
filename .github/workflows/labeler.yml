@@ -1,7 +1,11 @@
 # .github/workflows/labeler.yml
 name: "Pull Request Labeler"
 on:
-  pull_request_target: # This trigger is generally safer for labeler actions
+  # pull_request, not pull_request_target: since 2026-12-02 GitHub blocks
+  # pull_request_target on public repos by default unless an admin configures
+  # an Actions event policy (the labeler died at startup with no jobs).
+  # Limit: fork PRs get a read-only token and are not labelled here.
+  pull_request:
     types:
       - opened
       - reopened

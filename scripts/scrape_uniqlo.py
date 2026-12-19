@@ -22,6 +22,7 @@ import json
 import os
 import random
 import time
+import urllib.parse
 from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -31,6 +32,7 @@ from curl_cffi import requests
 import history
 
 API = "https://www.uniqlo.com/sg/api/commerce/v5/en/products"
+STORES_API = "https://www.uniqlo.com/sg/api/commerce/v5/en/l2s"
 STORES_URL = "https://map.uniqlo.com/sg/api/storelocator/v1/en/stores"
 # Only the API client-id header is set manually. curl_cffi's impersonate
 # target supplies a self-consistent fingerprint + header set (UA, Accept,
@@ -91,11 +93,28 @@ def packshot(item: dict) -> str | None:
     for entry in images.get("sub") or []:
         if isinstance(entry, dict) and entry.get("image") and not entry.get("model"):
             return entry["image"]
+    # Last resort (measured 2026-12-13: 9 listings have only on-model main/sub
+    # shots): colour chip crops are garment-only swatches, still human-free.
+    chip = images.get("chip") or {}
+    entries = chip.values() if isinstance(chip, dict) else chip if isinstance(chip, list) else []
+    for entry in entries:
+        if isinstance(entry, str) and entry:
+            return entry
+        if isinstance(entry, dict) and entry.get("image"):
+            return entry["image"]
     return None
 
 
 def product_key(item: dict) -> tuple[str, str]:
     return (str(item.get("productId")), str(item.get("priceGroup")))
+
+
+def catalogue_key(category: object, item: dict) -> tuple[str, str, str]:
+    # Catalogue identity includes department: the same (productId, priceGroup)
+    # can be listed under both women and men (308 shared listings measured
+    # 2026-12-13); keying without category silently drops the later copies.
+    pid, pg = product_key(item)
+    return (str(category), pid, pg)
 
 
 def dedupe_listing(items: list[dict]) -> list[dict]:
@@ -137,7 +156,8 @@ def fetch_listing(
             return items, total
 
 
-def fetch_variants(session: requests.Session, product_id: str, price_group: str) -> list[dict]:
+def fetch_variants(session: requests.Session, product_id: str, price_group: str,
+                   color_names: dict[str, str] | None = None) -> list[dict]:
     result = get_result(
         session,
         f"{API}/{product_id}/price-groups/{price_group}/l2s"
@@ -150,10 +170,12 @@ def fetch_variants(session: requests.Session, product_id: str, price_group: str)
         l2_id = v.get("l2Id")
         stock = stocks.get(l2_id) or {}
         guest = (prices.get(l2_id) or {}).get("guest") or {}
+        color_code = (v.get("color") or {}).get("displayCode")
         variants.append(
             {
                 "l2Id": l2_id,
-                "color": (v.get("color") or {}).get("displayCode"),
+                "color": color_code,
+                "colorName": (color_names or {}).get(str(color_code)) if color_code is not None else None,
                 "size": (v.get("size") or {}).get("displayCode"),
                 "statusCode": stock.get("statusCode"),
                 "quantity": stock.get("quantity"),
@@ -165,24 +187,51 @@ def fetch_variants(session: requests.Session, product_id: str, price_group: str)
     return variants
 
 
+SAMPLE_STORE_KEYWORDS = ("ION Orchard", "Orchard Central", "Bugis+", "VivoCity", "Tampines Mall")
+
+
+def fetch_store_stock(session: requests.Session, l2_id: str, price_group: str,
+                      keywords: tuple[str, ...] = SAMPLE_STORE_KEYWORDS) -> list[dict]:
+    # Per-store availability (resolved 2026-12-14, see research doc §7):
+    # GET /l2s/{l2Id}/stores?keyword={full store name}&unit=km&priceGroup={pg}
+    # keyword is REQUIRED and must be a full store name (absent, single-char,
+    # or substring keywords return HTTP 400). Response stores carry
+    # storeId in storelocator locationId space — join stores.json on that.
+    merged: dict[str, dict] = {}
+    for keyword in keywords:
+        url = (
+            f"{STORES_API}/{l2_id}/stores"
+            f"?keyword={urllib.parse.quote_plus(keyword)}&unit=km&priceGroup={price_group}&limit=5&httpFailure=true"
+        )
+        result = get_result(session, url)
+        for st in result.get("stores") or []:
+            store_id = str(st.get("storeId"))
+            merged[store_id] = {
+                "storeId": store_id,
+                "storeName": st.get("storeName"),
+                "stockStatus": st.get("stockStatus"),
+            }
+    return [merged[k] for k in sorted(merged, key=lambda s: str(merged[s]["storeName"]))]
+
+
 def checkpoint_path(data_dir: Path, *, smoke: bool) -> Path:
     suffix = ".smoke" if smoke else ""
     return data_dir / f"checkpoint-{date.today().isoformat()}{suffix}.jsonl"
 
 
-def load_checkpoint(path: Path) -> dict[tuple[str, str], dict]:
+def load_checkpoint(path: Path) -> dict[tuple[str, str, str], dict]:
     """Load finished products from a previous interrupted run.
 
     A trailing partial line (crash mid-append) is skipped, never fatal.
     """
-    done: dict[tuple[str, str], dict] = {}
+    done: dict[tuple[str, str, str], dict] = {}
     if not path.exists():
         return done
     for line in path.read_text(encoding="utf-8").splitlines():
         try:
             record = json.loads(line)
-            done[product_key(record)] = record
-        except (json.JSONDecodeError, KeyError, TypeError):
+            done[catalogue_key(record.get("category"), record)] = record
+        except (json.JSONDecodeError, KeyError, TypeError, AttributeError):
             continue
     return done
 
@@ -228,38 +277,60 @@ def record_history(data_dir: Path, previous: dict | None, current: dict, run_dat
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--max-products", type=int, default=None, help="per-category smoke limit")
+    parser.add_argument("--store-stock-sample", type=int, default=0,
+                        help="also fetch per-store stock for the first N products per category (sampled flagship stores; default off)")
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parents[1] / "data")
     args = parser.parse_args()
 
     smoke = args.max_products is not None
     ckpt = checkpoint_path(args.data_dir, smoke=smoke)
-    done: dict[tuple[str, str], dict] = {} if smoke else load_checkpoint(ckpt)
+    done: dict[tuple[str, str, str], dict] = {} if smoke else load_checkpoint(ckpt)
     if done:
         print(f"resuming: {len(done)} products already checkpointed")
 
     session = requests.Session(impersonate="chrome")
-    kept: dict[tuple[str, str], dict] = {}
+    kept: dict[tuple[str, str, str], dict] = {}
+    store_cache: dict[str, list[dict]] = {}
+    global_color_names: dict[str, str] = {}
     totals: dict[str, int] = {}
     category_order = {name: i for i, name in enumerate(CATEGORIES)}
     for category, path_id in CATEGORIES.items():
         items, total = fetch_listing(session, path_id, args.max_products)
         totals[category] = total
+        sampled_in_category = 0
         for item in dedupe_listing(items):
-            key = product_key(item)
+            key = catalogue_key(category, item)
             if key in kept:
                 continue
             if key in done:
                 kept[key] = done[key]
                 continue
+            # Listing colors[] is a subset per product, but codes repeat
+            # catalogue-wide: accumulate globally so later products inherit
+            # names learned from earlier listings (measured subset gaps
+            # affected 233 products when keyed per-product, 2026-12-14).
+            global_color_names.update({
+                str(c.get("displayCode")): c.get("name")
+                for c in (item.get("colors") or [])
+                if isinstance(c, dict) and c.get("displayCode") and c.get("name")
+            })
             product = {
-                "productId": key[0],
-                "priceGroup": key[1],
+                "productId": key[1],
+                "priceGroup": key[2],
                 "name": item.get("name"),
                 "category": category,
                 "photo": packshot(item),
                 "storeStockOnly": item.get("storeStockOnly"),
-                "variants": fetch_variants(session, key[0], key[1]),
+                "variants": fetch_variants(session, key[1], key[2], global_color_names),
             }
+            if args.store_stock_sample and sampled_in_category < args.store_stock_sample:
+                sampled_in_category += 1
+                for variant in product["variants"]:
+                    l2_id = str(variant["l2Id"])
+                    if l2_id not in store_cache:
+                        store_cache[l2_id] = fetch_store_stock(session, l2_id, key[2])
+                    if store_cache[l2_id]:
+                        variant["storeStock"] = store_cache[l2_id]
             kept[key] = product
             append_checkpoint(ckpt, product)
 
@@ -272,6 +343,7 @@ def main() -> None:
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "counts": counts,
+        "listing_totals": totals,
         "stores": stores,
         "products": products,
     }
