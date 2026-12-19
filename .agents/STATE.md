@@ -158,8 +158,8 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   PR creation but alert evaluation failed after the identity-only migration
   removed Supabase `stores`. `eval_watchlist.py` now reads committed
   `data/stores.json` names, with the documented five-store fallback if absent,
-  malformed, or empty. Next: confirm the next scheduled run completes alert
-  evaluation.
+  malformed, or empty. Scheduled Daily Data Sync run 50267995985 completed
+  successfully on 2026-12-18, confirming alert evaluation.
 
 ## Update 2026-12-19 — approved light retail viewer redesign
 
