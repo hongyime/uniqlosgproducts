@@ -65,6 +65,15 @@ Evidence gathered:
 
 Next probe (needs an interactive browser session): select a specific store in the PDP picker and capture the resulting request host/path; `/stock` with candidate params is the first thing to try once that capture exists. Until then the tracker ships online stock + the 30-store locator list, with store stock behind a feature flag in the scraper.
 
+**Resolution (2026-12-14, stealth-browser capture + curl_cffi replication): the endpoint EXISTS.**
+
+- PDP → "Find in store" navigates to `/sg/en/products/{id}/{pg}/store-inventory?colorDisplayCode=..&sizeDisplayCode=..`; searching a store name ("ION Orchard") fires exactly one stock call (the nearby-stores accordion on the PDP fires none — it filters already-loaded data and showed "No store matches" without geolocation):
+  `GET https://www.uniqlo.com/sg/api/commerce/v5/en/l2s/{l2Id}/stores?keyword={full store name}&unit=km&priceGroup={pg}&limit=5&httpFailure=true`
+- `{l2Id}` is the *variant* id (colour×size SKU, e.g. `09797327` = E491292-000 colour 09 size 004 — the PDP's selected variant). Response: `{pagination:{total,count,offset}, stores:[{storeId, g1ImsStoreId6, storeName, distance, orderAndPickFlag, businessStatus, kidsFlag/babyFlag/maternityFlag/menFlag/womenFlag, stockStatus}]}`. `stockStatus` ∈ `IN_STOCK|LOW_STOCK|STOCK_OUT` (observed LOW_STOCK at ION Orchard, IN_STOCK at Tampines Mall for the same variant).
+- `keyword` is **required and must be a full store name**: absent, single-char (`a`), and substring (`Orchard`) keywords all return HTTP 400; full names (`ION Orchard`, `Tampines Mall`) return 200. `storeId` is in storelocator **locationId** space (ION Orchard `101518`, Tampines Mall `121308`) — join `data/stores.json` on `locationId`, not on the 8-digit storelocator `id`.
+- Works with plain `curl_cffi` + `x-fr-clientid` session (no browser needed): replicated both responses outside the browser.
+- Volume math: one call per (variant × store-name). Unique l2Ids across the catalogue are ~26k (women/men copies share l2Ids), so full 30-store coverage is ~26k calls/day-equivalent even before the ×30 store dimension — a sampled/rotating or watchlist-driven design is required (plan ticket T16). Implemented `fetch_store_stock()` + `--store-stock-sample N` (first N products/category × 5 flagship store names, l2Id cache shared across women/men copies, default OFF); viewer detail renders sampled per-store rows when present.
+
 ## 8. Anti-bot posture
 
 - Akamai Bot Manager (`_abck`, `bm_sz`) + TLS/JA3 fingerprinting: `httpx`/plain curl are blocked on the API regardless of UA; **`curl_cffi` with Chrome impersonation works** (confirmed live for listing, l2s, stock, storelocator). RSSHub's UniQlo route similarly uses plain requests + client-id header.
