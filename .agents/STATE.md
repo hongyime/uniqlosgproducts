@@ -183,5 +183,10 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
 ## Update 2026-12-19 — availability status refinement
 
 - Added an accessible selected-variant status bar and matching map legend and
-  lettered shape markers; verified locally at desktop and 390px. Pending
-  protected merge from a local commit; daily-sync outcome is not asserted here.
+  lettered shape markers; verified locally at desktop and 390px. PR #30
+  merged; production verification pending.
+
+## Update 2026-12-19 — current handover
+
+- CI workflow-path filter fix is ready for protected merge. Daily Data Sync
+  run 50448266719 is in progress; outcome not yet known.
