@@ -160,3 +160,17 @@ executable in-repo since 2026-12-14; pre-commit enforces this file ≤12 KB).
   `data/stores.json` names, with the documented five-store fallback if absent,
   malformed, or empty. Next: confirm the next scheduled run completes alert
   evaluation.
+
+## Update 2026-12-19 — approved light retail viewer redesign
+
+- `web/index.html` and `DESIGN.md` now use an original light, mobile-first
+  catalogue layout. Detail selects source-labelled colour then size before
+  showing that variant's online status and honest, sortable per-store status
+  list; an optional collapsed Leaflet/OpenStreetMap map uses the same stores.
+  Freshness is formatted in Asia/Singapore without seconds; no colour hex or
+  adult numeric-size inference was added. Leaflet 1.9.4 assets are SRI-pinned.
+- Verified: inline JS parse, `git diff --check`, 76/76 tests in an isolated
+  temporary venv, committed-data validation, desktop 1280px/mobile 390px with
+  no overflow or console errors, dialog focus restoration, map attribution,
+  temporary-artifact cleanup, and lead Ponytail re-vet PASS. Awaiting final
+  commit approval.
