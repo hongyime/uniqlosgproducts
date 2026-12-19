@@ -16,3 +16,11 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+  # curl-cffi is the fragile Akamai fingerprint dependency: review its bumps
+  # monthly (CI tests + maintainer --max-products 5 smoke before merge).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    labels:
+      - "dependencies"

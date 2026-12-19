@@ -1,0 +1,61 @@
+name: Auto-merge Data Sync PRs
+
+# No pull_request trigger: merge credentials never run PR-owned code.
+# No polling runner: build/status completion or an explicit sweep re-evaluates.
+on:
+  workflow_run:
+    workflows: ["CI", "Bandit", "CodeQL Analysis", "Dependency Review", "LFS Guard", "Semgrep", "TruffleHog Secret Scan"]
+    types: [completed]
+  status:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: "PR number to inspect (dry-run recommended first)"
+        type: string
+        required: false
+      dry_run:
+        description: "Dry run only (decide, do not merge)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: checked-bot-merge-data-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  checked-merge:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'status' && github.event.state == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      checks: read
+      actions: read
+      statuses: read
+    steps:
+      - name: Read trusted default-branch merge policy
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+          sparse-checkout: .github/scripts
+      - name: Check required results and merge the exact head
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ inputs.pr }}" ]; then
+            if [ "${{ inputs.dry_run }}" = "true" ]; then
+              python3 .github/scripts/checked-bot-merge.py --group data-sync --dry-run --pr "${{ inputs.pr }}"
+            else
+              python3 .github/scripts/checked-bot-merge.py --group data-sync --pr "${{ inputs.pr }}"
+            fi
+          else
+            python3 .github/scripts/checked-bot-merge.py --group data-sync
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT || secrets.GITHUB_TOKEN }}

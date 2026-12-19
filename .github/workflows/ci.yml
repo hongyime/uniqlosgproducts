@@ -11,22 +11,37 @@ on:
     paths:
       - "**.py"
       - "requirements.txt"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
+      - ".github/scripts/**"
+      - ".github/branch-heartbeat.json"
+      - "data/**"
+      - ".agents/**"
   push:
     branches: [main]
     paths:
       - "**.py"
       - "requirements.txt"
-      - ".github/workflows/ci.yml"
+      - ".github/workflows/**"
+      - ".github/scripts/**"
+      - ".github/branch-heartbeat.json"
 
 jobs:
   check:
+    name: Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -m py_compile scripts/scrape_uniqlo.py
+      - run: python -m py_compile scripts/scrape_uniqlo.py scripts/validate_latest.py
+      - run: python -m unittest discover -s scripts/tests
+      - run: python scripts/validate_latest.py data/latest.json
+      - name: Live smoke scrape (5/category) + schema validation
+        run: |
+          python scripts/scrape_uniqlo.py --max-products 5 --data-dir /tmp/smoke-data
+          python scripts/validate_latest.py --skip-totals /tmp/smoke-data/latest.json
+      - run: python3 .github/scripts/branch-heartbeat.py --validate-config .github/branch-heartbeat.json
+      - run: python3 -m compileall -q .github/scripts
       - run: python scripts/scrape_uniqlo.py --help
