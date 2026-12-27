@@ -29,6 +29,17 @@ MIN_PRODUCTS = 500
 REQUIRED_BY_GROUP = {'data-sync': ('Build', 'Vercel')}
 
 
+def required_contexts(contexts, group):
+    """Protection contexts, falling back to the group's required checks.
+
+    Repos without classic branch protection (protection API 404) report no
+    contexts; the decision still requires the group's checks to pass on the
+    exact head, so this stays fail-closed.
+    """
+    wanted = REQUIRED_BY_GROUP.get(group, ('Build',))
+    return list(contexts) if contexts else list(wanted)
+
+
 def is_data_path(filename):
     return filename in ALLOWED_DATA_FILES or (
         filename.startswith('data/checkpoint-') and filename.endswith('.jsonl')
@@ -151,6 +162,7 @@ def inspect_and_merge(repo, number, allowed, event_head=None, dry_run=False, gro
         contexts = (protection.get('required_status_checks') or {}).get('contexts') or []
     except RuntimeError:
         contexts = []
+    contexts = required_contexts(contexts, group)
     runs = gh('api', f'repos/{repo}/commits/{head}/check-runs?per_page=100')
     combined = gh('api', f'repos/{repo}/commits/{head}/status')
     by_name = {}
