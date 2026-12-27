@@ -17,7 +17,7 @@
   contexts; decision remains fail-closed on the exact head. Tests 78/78;
   dry-run inspect on PRs #53/#54/#42 = eligible, no merge performed.
 - Supabase Auth config-as-code: desired production site_url + 4 redirect
-  patterns are in supabase/config.jsonc (local commit following this one,
+  patterns are in supabase/config.jsonc (committed locally 2026-12-27,
   not pushed). Live Auth remains http://localhost:3000 with no allowlist:
   Dec 20-21 attempts (CLI config push, Management API, dashboard session,
   Vercel env) all failed because the L390 identity lacks
