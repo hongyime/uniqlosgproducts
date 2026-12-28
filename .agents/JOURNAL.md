@@ -39,3 +39,4 @@
 - 2026-12-28: Aligned codeql-action analyze pin to the init/autobuild SHA because Dependabot bumped those components separately and the version mismatch failed every CodeQL run; backlog sweep merged #53/#54 + #38-42 and closed superseded data PRs, while live Supabase Auth apply remains blocked because both pasted PATs and the fleet CLI login lack auth_config_write (403 on PATCH, verified by GET read-back).
 - 2026-12-28 Applied Supabase Auth config after the fleet login became Administrator; verified sign-in and watchlist on production. Owner declined token rotation.
 - 2026-12-28: applied Supabase Auth URL config via T14's env token; the earlier 403s came from other credentials, not a missing Owner login.
+- 2026-12-28: correction to the line above: the Auth URL config was already live (054c675); that PATCH rewrote identical values.
