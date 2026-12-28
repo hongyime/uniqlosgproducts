@@ -12,35 +12,21 @@
   Zero open PRs. Tests 78/78, validate_latest green on Dec 27 data.
 - CodeQL: analyze pin aligned to the same action SHA as init/autobuild
   (Dependabot never bumped analyze; version mismatch failed every run).
-- Supabase Auth config-as-code is on main (supabase/config.jsonc: prod
-  site_url + 4 redirect patterns). Live Auth is STILL
-  http://localhost:3000 with an empty allowlist. On 2026-12-28 both
-  chat-pasted PATs were tried via Management API (read-only GET only;
-  token never printed): PATCH config/auth -> 403 "does not have the
-  necessary privileges" for both, same as the L390 CLI login Dec 20-21.
-  The production magic-link/watchlist signed-in test therefore remains
-  blocked; the Dec 21 test proved the redirect lands on localhost.
-  Exposed/disposable test users were hard-deleted 2026-12-21 (read-back
-  empty; not re-read since).
+- Supabase Auth: live config applied 2026-12-28 from supabase/config.jsonc
+  (prod site_url + 4 redirect patterns, read back). The fleet login is now
+  Administrator in the org. Production test with a disposable user passed:
+  admin-generated magic link lands on prod signed in; watchlist add, reload,
+  remove, sign-out OK; user deleted (read-back 404). Not tested: delivery of
+  the emailed link from the Sign in form.
 - Daily Data Sync run 50469518131 completed successfully (verified Dec 27).
 
 ## Next
 
-1. Apply the Supabase Auth config. Root cause (verified via Management API):
-   the fleet's Supabase login and PATs belong to an account with the Developer
-   role in this org; the Owner is a different account of Bryan's. Do not retry
-   these tokens. From the Owner account: raise the Developer to Administrator
-   (or set the URLs in the Dashboard), then
-   `supabase config push --project-ref ezcduvruziaypcdzqigh`, read back, and
-   retest production magic-link + watchlist, deleting the test user.
-2. Rotate chat-pasted secrets: owner marked assume-done 2026-12-19;
-   record only. Note the pasted PATs are read-only for Auth config but
-   still broadly readable - rotate/revoke them in account settings.
+No open tasks. Owner declined rotating the chat-pasted tokens (2026-12-28).
 
 ## Waiting on Bryan
 
-- Owner-account role change (or dashboard paste); then rerun the
-  production magic-link/watchlist test.
+Nothing.
 
 ## History
 
