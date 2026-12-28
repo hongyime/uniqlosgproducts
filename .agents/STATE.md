@@ -26,21 +26,21 @@
 
 ## Next
 
-1. Apply the Supabase Auth config with an Owner/Admin-scoped identity
-   (auth_config_write/project_admin_write): either a new PAT from an
-   org Owner/Admin account -> `supabase config push --project-ref
-   ezcduvruziaypcdzqigh` then pull read-back, or paste site_url +
-   4 patterns in Dashboard > Authentication > URL Configuration.
-   Then retest production magic-link + watchlist add/reload/remove
-   and delete the disposable test user.
+1. Apply the Supabase Auth config. Root cause (verified via Management API):
+   the fleet's Supabase login and PATs belong to an account with the Developer
+   role in this org; the Owner is a different account of Bryan's. Do not retry
+   these tokens. From the Owner account: raise the Developer to Administrator
+   (or set the URLs in the Dashboard), then
+   `supabase config push --project-ref ezcduvruziaypcdzqigh`, read back, and
+   retest production magic-link + watchlist, deleting the test user.
 2. Rotate chat-pasted secrets: owner marked assume-done 2026-12-19;
    record only. Note the pasted PATs are read-only for Auth config but
    still broadly readable - rotate/revoke them in account settings.
 
 ## Waiting on Bryan
 
-- Owner/Admin Supabase identity (or dashboard paste), then an OK to
-  rerun the production magic-link/watchlist test.
+- Owner-account role change (or dashboard paste); then rerun the
+  production magic-link/watchlist test.
 
 ## History
 
