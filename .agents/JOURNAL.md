@@ -34,3 +34,5 @@
 - 2026-12-19: Chose a light, selection-first retail utility with source-labelled colour/size controls and status-only store availability; avoided colour hex and adult-size inference because committed data does not prove either mapping.
 - 2026-12-19: Added an availability status bar and map legend/shape markers; counts are store statuses, not inventory, with no size or colour inference.
 - 2026-12-19: Widened CI workflow paths so workflow-only PRs get Build, because branch protection requires it.
+- 2026-12-27: Decided checked-merge should fall back to its group-required checks when classic branch protection is absent, because the protection API 404 left every Dec 22-27 data/Dependabot PR unmerged despite passing checks; fail-closed exact-head decision unchanged.
+- 2026-12-27: Committed the desired Supabase Auth config-as-code locally on resume (production site_url + 4 redirect patterns, validated, no literal secrets); live apply still waits for an auth_config_write identity, and the interrupted Dec 21 staged scope was repaired (duplicate .env.tpl dropped, truncated STATE restored in compact form).

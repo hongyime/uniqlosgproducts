@@ -103,6 +103,16 @@ class DataSyncDecisionTests(unittest.TestCase):
         self.assertIn("mergeability", self.decide(pr=pr))
 
 
+class RequiredContextsTests(unittest.TestCase):
+    def test_fallback_when_no_protection(self):
+        self.assertEqual(cbm.required_contexts([], "data-sync"), ["Build", "Vercel"])
+        self.assertEqual(cbm.required_contexts(None, "other"), ["Build"])
+        self.assertEqual(cbm.required_contexts([], "dependabot"), ["Build"])
+
+    def test_protection_contexts_preserved(self):
+        self.assertEqual(cbm.required_contexts(["Build"], "data-sync"), ["Build"])
+
+
 class OtherGroupRegressionTests(unittest.TestCase):
     def test_dependabot_eligible_with_build_only(self):
         pr = make_pr()
