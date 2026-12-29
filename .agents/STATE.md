@@ -16,8 +16,8 @@
   (prod site_url + 4 redirect patterns, read back). The fleet login is now
   Administrator in the org. Production test with a disposable user passed:
   admin-generated magic link lands on prod signed in; watchlist add, reload,
-  remove, sign-out OK; user deleted (read-back 404). Not tested: delivery of
-  the emailed link from the Sign in form.
+  remove, sign-out OK; user deleted (read-back 404). Emailed sign-up link from
+  the Sign in form confirmed by the owner (verified in auth.users).
 - Daily Data Sync run 50469518131 completed successfully (verified Dec 27).
 
 ## Next

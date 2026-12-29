@@ -40,3 +40,4 @@
 - 2026-12-28 Applied Supabase Auth config after the fleet login became Administrator; verified sign-in and watchlist on production. Owner declined token rotation.
 - 2026-12-28: applied Supabase Auth URL config via T14's env token; the earlier 403s came from other credentials, not a missing Owner login.
 - 2026-12-28: correction to the line above: the Auth URL config was already live (054c675); that PATCH rewrote identical values.
+- 2026-12-28: owner signed up through the production form; email delivery and confirmation link work.
