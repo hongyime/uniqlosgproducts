@@ -7,3 +7,4 @@ data/checkpoint-*.smoke.jsonl
 .vercel
 .env*
 .omo/
+lefthook-local.yml
